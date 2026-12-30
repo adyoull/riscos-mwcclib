@@ -1,5 +1,6 @@
 # RISC OS sources have no extensions, and nothing here may have its line ends changed
 * -text
 *,ffd binary
+*,ff8 binary
 *.png binary
 *.svg linguist-generated

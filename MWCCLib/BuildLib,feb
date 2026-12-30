@@ -1,5 +1,5 @@
 | Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
-| Makes o.MWCCLib. Run the DDE's !SetPaths first.
+| Makes o.MWCCLib, and CheckObjs. Run the DDE's !SetPaths first.
 Set MWCCLib$Path <Obey$Dir>.
 Dir <Obey$Dir>
 WimpSlot -min 16000K -max 16000K
@@ -50,3 +50,5 @@ objasm -apcs 3/32bit s.mwxfmisc o.mwxfmisc
 objasm -apcs 3/32bit s.mwxroute o.mwxroute
 objasm -apcs 3/32bit/softfp s.mwxcfn o.mwxcfn
 libfile -c -o o.MWCCLib o.mwcstart o.mwcstub1 o.mwcstub2 o.mwcstub3 o.mwcstub4 o.mwcstub5 o.mwcstub6 o.mwcstub7 o.mwcstub8 o.mwchuge o.mwcnarrow o.mwcmisc99 o.mwctrig99 o.mwcexp99 o.mwcspec99 o.mwccore o.mwcmisc o.mwctrig o.mwcexp o.mwcspec o.mwcdec o.mwcsoft o.mwcfcore o.mwcfmisc o.mwcftrig o.mwcfexp o.mwcfspec o.mwccxfn o.mwccxop o.mwccxcmp o.mwcmore o.mwcinit o.mwcexit o.mwcprintf o.mwcfpprint o.mwcscanf o.mwxroute o.mwxcfn o.mwxcore o.mwxmisc o.mwxsoft o.mwxfpa o.mwxfcore o.mwxfmisc o.mwcfpe o.mwxmath
+cc -c -c99 -Otime -apcs 3/32bit -IC: -o o.checkobjs c.checkobjs
+link -aif -o CheckObjs o.checkobjs C:o.stubs

@@ -51,7 +51,7 @@ cc -c -c99 -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.prog c.prog
 link -aif -o prog o.prog MWCCLib:o.MWCCLib
 ```
 
-Delete all your old object files first: a mixture links without an error and gives wrong answers.
+Delete all your old object files first: a mixture links without an error and gives wrong answers. `MWCCLib:CheckObjs o` looks through your `o` directory and names any that still use FPA.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/which-dark.svg">
@@ -88,7 +88,7 @@ Programs must be recompiled. It can't speed up one that you only have as a binar
 
 | Folder | What it is |
 | --- | --- |
-| `MWCCLib` | The library, ready built, with its headers, source, `ReadMe` and `BuildLib` |
+| `MWCCLib` | The library, ready built, with its headers, source, `ReadMe` and `BuildLib`, and `CheckObjs`, which finds objects that still use FPA |
 | `docs` | The developer guide, and the real programs built with MWCCLib |
 | `examples` | The guide's six examples, and smallpt, a ray tracer on every core |
 | `test`, `results` | The tests, and what they gave |

@@ -34,6 +34,15 @@ Using it
   about MWCCLib's own functions. The program was tested with them there.
   Libraries of your own that use float or double go before MWCCLib's.
 
+  Before you link, check for objects left from an ordinary build. The linker
+  doesn't, and the program then gives wrong answers:
+
+    MWCCLib:CheckObjs o C:o.mylib
+
+  Give it object files, libraries or directories. It names each one that still
+  has FPA instructions in it. Its return code is 1 if there are any, 2 if it
+  couldn't check something, and otherwise 0.
+
 Fast, or CLib's own answers
   It's one library, and one link line. A macro chooses:
 
@@ -145,7 +154,7 @@ What to know
   - Every part of the program that uses float or double must be compiled this
     way. An object or library built for FPA that takes or returns them, or that
     calls a maths function, strtod, atof or one of <fenv.h>'s, gives wrong
-    answers with it, and the linker doesn't always say so.
+    answers with it, and the linker doesn't always say so. CheckObjs does.
   - A program can have its own round, fmin, erf and so on. But if it also uses
     another of C99's from the same one of s.mwcmisc99, mwctrig99, mwcexp99 and
     mwcspec99, it won't link ("multiply defined"). C:o.stubs has the same

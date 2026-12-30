@@ -82,6 +82,7 @@ Two lines change in most makefiles: the options for cc, and the libraries for li
 ```
 
 - **Delete the old object files first.** `amu` doesn’t know that the options changed, and a mixture links without an error and gives wrong answers. The linker’s usual warnings don’t tell you about it: worked example 2 shows what happens. The object files are in your `o` directory; keep any library there that you can’t rebuild.
+- **Check before you link.** `MWCCLib:CheckObjs o` names every object file in your `o` directory that still uses FPA. Give it your libraries too: [Finding objects that still use FPA](#finding-objects-that-still-use-fpa) shows how.
 - **Compile your own libraries this way too,** if any function in them takes, returns or works with `float` or `double`. They go before `MWCCLib:o.MWCCLib` in the link.
 - **Libraries that use only whole numbers are fine as they are.** That covers WimpLib, Toolbox libraries and most others, but check anything you only have as an object file.
 - **If cc stops with an internal error,** such as “corrupted register”, use `-Ospace` in place of `-Otime`, with `-zpz0` still last. One of Fireworkz’s files needed that, so its makefile uses it for all of them.
@@ -348,7 +349,30 @@ mean 0.000, deviation 1.869
 
 The old `mean`, compiled for FPA, leaves its answer in an FPA register, and the caller looks in r0 and r1. The linker gives no warning about `mean`, so delete every object when you change over.
 
-`decaof` is the DDE’s tool for looking inside object files. `decaof -c` shows whether one still has FPA instructions in it. Look for instructions such as `LDFD`, `ADFD`, `MVFD` and `DVFD`:
+### Finding objects that still use FPA
+
+`CheckObjs` comes with MWCCLib from version 0.08, in the same folder as `ReadMe`. Give it object files, libraries or directories:
+
+```
+*MWCCLib:CheckObjs o
+o.stats: 13 FPA instructions, first in mean
+2 object files checked: 1 still uses FPA. Compile it again before you link with MWCCLib
+```
+
+- **It gives a return code:** 0 if there’s no FPA, 1 if there is, and 2 if it couldn’t check something, whatever else it found.
+- **In a library,** it names each member that uses FPA. That does no harm if your program doesn’t use that member. If it does, the member must not pass a `float` or `double` to or from your program, or call a maths function, `atof` or `strtod` itself. Some of the DDE’s own libraries have a few of these: RISC_OSLib’s font selector calls `atof`, so it needs recompiling. Don’t call one from a worker core.
+- **It only reads object files and libraries,** not finished programs. Those always have some FPA code in them: MWCCLib’s own, for machines without VFP.
+- **It can’t see a missing `-zpz0`,** so check that in the makefile.
+
+To check on every build, put it in the makefile, before the link. If it finds any FPA, `amu` stops there. Leave out any library that you’ve already checked and know is safe:
+
+```makefile
+Report: o.report $(LIBS)
+        MWCCLib:CheckObjs o.report $(LIBS)
+        link -aif -o $@ o.report $(LIBS)
+```
+
+To see the instructions themselves, use `decaof -c`, from the DDE. Look for instructions such as `LDFD`, `ADFD`, `MVFD` and `DVFD`:
 
 ```
 *decaof -c o.stats
@@ -637,7 +661,7 @@ Keep the CLib build and compare the two programs’ answers as files, not by eye
 4. Look into anything else. If step 2 passed and step 3 shows a big difference, check the table of CLib’s mistakes below first.
 5. Print numbers with `%.17g` when you compare. Fewer digits hide small differences.
 
-A difference that’s larger than a last digit in step 2 usually means an object is still compiled for FPA. `decaof -c` finds it.
+A difference that’s larger than a last digit in step 2 usually means an object is still compiled for FPA. `MWCCLib:CheckObjs` finds it.
 
 Leave clocks and random numbers out of the comparison: they change on every run.
 
@@ -651,7 +675,7 @@ This is how Fireworkz and PipeDream 4 were checked. PipeDream’s CLib and `-DMW
 | Linker: “Attribute conflict between AREA ... {VFP}” | Expected when you link VFP assembler |
 | Linker: “multiply defined” | `C:o.stubs` comes before MWCCLib: remove it. Or your program has its own `round`, `fmin` or similar and also uses another C99 function that comes with it: rename yours |
 | cc: “corrupted register” or another internal error | A fault in cc 5.97. If the line has complex numbers in it, see worked example 5. Otherwise use `-Ospace` in place of `-Otime`, with `-zpz0` still last |
-| Answers are 0 or nonsense, with no error | An object or library is still compiled for FPA. Delete all the objects and rebuild. Check with `decaof -c` |
+| Answers are 0 or nonsense, with no error | An object or library is still compiled for FPA. `MWCCLib:CheckObjs o` names it. Delete all the objects and rebuild |
 | Some sums are wrong, in a function with several `static const double` values | `-zpz0` is missing, or comes before `-Otime` |
 | A complex number loses its imaginary part | A compiler fault: see worked example 5 |
 | `inf` or `nan` where the program used to stop | The fast build doesn’t stop at errors. Check for them, or use `-DMWC_FPA` |
@@ -727,7 +751,7 @@ The `ReadMe` says when each one happens. There may be others.
 
 | In the download | What it is |
 | --- | --- |
-| `MWCCLib` | The library, headers and source, with `ReadMe` and `BuildLib` |
+| `MWCCLib` | The library, headers and source, with `ReadMe`, `BuildLib` and `CheckObjs` |
 | `examples/guide` | The worked examples in this guide, with `BuildAll` |
 | `examples/smallpt` | A ray tracer on every core |
 | `test`, `results` | The tests, and what they gave. This guide’s timings are in the two folders whose names start with `bench` |

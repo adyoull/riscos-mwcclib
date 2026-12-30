@@ -3,6 +3,10 @@
 
 Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
 
+## 0.08 (not released yet)
+
+- New: `CheckObjs`, in the `MWCCLib` folder. It names the object files and libraries that still use FPA, so that a mixture is found before you link. The library itself hasn't changed.
+
 ## 0.07 (30 December 2026)
 
 The first version in this repository. Earlier builds were tests.

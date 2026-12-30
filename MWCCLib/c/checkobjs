@@ -1,0 +1,294 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* CheckObjs: which object files and libraries still have FPA instructions in them?
+   Run it before you link with MWCCLib: an object left from an ordinary build links without an error,
+   and the program gives wrong answers.
+
+   CheckObjs <file or directory> ...
+
+   It gives 0 if there's no FPA, 1 if there is, and 2 if it couldn't check something (whatever else it found).
+
+   It follows each function's instructions from its start, so that constants and text, which can look like
+   FPA, aren't taken for it. The file format is AOF's (and ALF's, for libraries): see the DDE's
+   Assembler manual. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#ifdef __riscos
+#include "kernel.h"
+#endif
+
+typedef unsigned int word;
+typedef struct { const unsigned char *p; word size; } bytes;
+
+static int checked, bad, failed;
+
+static word rd (const unsigned char *p) { return p[0] | p[1] << 8 | p[2] << 16 | (word) p[3] << 24; }
+
+/* ---- chunk files ---- */
+#define MAGIC 0xC3CBC6C5u
+
+/* chunk number i's contents: 0 if it isn't used or isn't all in the file */
+static int chunk_at (bytes f, word i, bytes *c)
+{
+  word o, n;
+  if (f.size < 12 || i >= rd (f.p + 8) || i >= (f.size - 12) / 16) return 0;
+  o = rd (f.p + 12 + 16 * i + 8); n = rd (f.p + 12 + 16 * i + 12);
+  if (!o || o > f.size || n > f.size - o) return 0;
+  c->p = f.p + o; c->size = n;
+  return 1;
+}
+
+static int chunk (bytes f, const char *id, bytes *c)
+{
+  word i, n;
+  if (f.size < 12 || rd (f.p) != MAGIC) return 0;
+  n = rd (f.p + 8);
+  for (i = 0; i < n && i < (f.size - 12) / 16; i++)
+    if (!memcmp (f.p + 12 + 16 * i, id, 8) && chunk_at (f, i, c)) return 1;
+  return 0;
+}
+
+/* ---- one object file ---- */
+typedef struct { word name, attr, size, relocs, base; const unsigned char *p; } area;
+#define CODE 0x200
+#define ZERO 0x1000
+
+static word *stack; static int depth, room, no_memory;
+static void later (word i)
+{
+  if (depth == room)
+    {
+      word *s = realloc (stack, (room = room ? 2 * room : 1024) * sizeof *s);
+      if (!s) { no_memory = 1; room = depth; return; }
+      stack = s;
+    }
+  stack[depth++] = i;
+}
+
+static int is_fpa (word w)		/* an instruction for coprocessor 1 or 2 */
+{
+  word op = w >> 24, cp = w >> 8 & 15;
+  if ((op & 15) < 12 || (op & 15) == 15 || op >= 0xF0 || (cp != 1 && cp != 2)) return 0;
+  return op < 0x20 || op >= 0x80 || (w & 0x808080);	/* (else all four bytes are ASCII: it's text) */
+}
+
+static int starts (word w)		/* how cc begins a function: MOV ip,sp; STMFD sp!,{...}; STR r0,[sp,#-4]! */
+{
+  return w == 0xE1A0C00D || w >> 16 == 0xE92D || w == 0xE52D0004;
+}
+
+static int leaves (word w)		/* always goes somewhere else, that can't be told from here */
+{
+  if (w >> 28 != 14) return 0;
+  if ((w & 0x0E108000) == 0x08108000) return 1;					/* LDM ...pc */
+  if ((w & 0x0C10F000) == 0x0410F000) return 1;					/* LDR pc */
+  if ((w & 0x0FFFFFF0) == 0x012FFF10) return 1;					/* BX */
+  return (w & 0x0C00F000) == 0x0000F000 && (w >> 23 & 3) != 2;			/* MOV pc and the like */
+}
+
+/* follow the code from the places on the stack; seen: a byte for each word */
+static void follow (const unsigned char *p, word n, unsigned char *seen)
+{
+  while (depth)
+    {
+      word i = stack[--depth];
+      for (; i < n && !seen[i]; i++)
+	{
+	  word w = rd (p + 4 * i);
+	  if (w >> 28 == 15) break;
+	  seen[i] = 1;
+	  if ((w >> 25 & 7) == 5)	/* B, BL */
+	    {
+	      word o = w & 0xFFFFFF;
+	      if (o & 0x800000) o |= 0xFF000000u;
+	      if (i + 2 + o < n) later (i + 2 + o);
+	      if (w >> 24 == 0xEA) break;
+	    }
+	  else if ((w & 0x0FFFFFF0) == 0x008FF100)	/* ADD pc,pc,Rn,LSL #2: a table of branches */
+	    {
+	      word j;
+	      for (j = i + 2; j < n && rd (p + 4 * j) >> 24 == 0xEA; j++) later (j);
+	      if (w >> 28 == 14) break;
+	    }
+	  else if (leaves (w)) break;
+	}
+    }
+}
+
+static void complain (const char *file, const char *member, const char *why)
+{
+  printf ("%s%s%s%s: %s\n", file, *member ? "(" : "", member, *member ? ")" : "", why);
+  failed++;
+}
+
+static void object (const char *file, const char *member, bytes f)
+{
+  bytes head, str, sym, body; area *a; word na, ns, i, k, at, count = 0; int whole = 1;
+  char where[80]; const char *text = "";
+  where[0] = 0;
+  if (!chunk (f, "OBJ_HEAD", &head) || head.size < 24) { complain (file, member, "not an AOF object file"); return; }
+  na = rd (head.p + 8); ns = rd (head.p + 12);
+  if (na > (head.size - 24) / 20) { complain (file, member, "damaged"); return; }
+  if (!chunk (f, "OBJ_AREA", &body)) body.size = 0;
+  if (!chunk (f, "OBJ_STRT", &str) || !str.size || str.p[str.size - 1]) str.size = 0;
+  if (!chunk (f, "OBJ_SYMT", &sym)) sym.size = 0;
+  if (ns > sym.size / 16) ns = sym.size / 16;
+  text = (const char *) str.p;
+  a = malloc ((na + 1) * sizeof *a);
+  if (!a) { complain (file, member, "not enough memory"); return; }
+  for (i = 0, at = 0; i < na; i++)
+    {
+      const unsigned char *h = head.p + 24 + 20 * i;
+      a[i].name = rd (h); a[i].attr = rd (h + 4); a[i].size = rd (h + 8); a[i].relocs = rd (h + 12);
+      a[i].p = NULL;
+      if (a[i].attr & ZERO) continue;
+      if (a[i].size > body.size - at || a[i].relocs > (body.size - at - a[i].size) / 8)
+	{		/* cut short: it matters only if there's code from here on (one of Desk's has none) */
+	  for (; i < na; i++) { if (rd (head.p + 24 + 20 * i + 4) & CODE) whole = 0; a[i].p = NULL; a[i].relocs = 0; a[i].size = 0; a[i].name = 0; a[i].attr = 0; }
+	  break;
+	}
+      a[i].p = body.p + at; at += a[i].size + 8 * a[i].relocs;
+    }
+  for (i = 0; whole && i < na; i++)
+    {
+      word n = a[i].size / 4, first = 0, found = 0; unsigned char *seen;
+      if (!(a[i].attr & CODE) || !a[i].p || !n) continue;
+      if (a[i].name < str.size && !strcmp (text + a[i].name, "C$$code$$MWCOld")) continue;	/* MWCCLib's own, for machines without VFP */
+      seen = calloc (n, 1);
+      if (!seen) { no_memory = 1; break; }
+      depth = 0;
+      for (k = 0; k < n; k++) if (starts (rd (a[i].p + 4 * k))) later (k);
+      for (k = 0; k < ns; k++)		/* what's defined in this area, and isn't data */
+	{
+	  const unsigned char *s = sym.p + 16 * k; word t = rd (s + 4), v = rd (s + 8);
+	  if ((t & 1) && !(t & 0x104) && rd (s + 12) == a[i].name && !(v & 3)) later (v / 4);
+	}
+      for (k = 0; k < na; k++)		/* addresses of its functions, kept anywhere in the file */
+	{
+	  word j; const unsigned char *r;
+	  if (!a[k].p) continue;
+	  for (j = 0, r = a[k].p + a[k].size; j < a[k].relocs; j++, r += 8)
+	    {
+	      word o = rd (r), t = rd (r + 4), v;	/* a whole word, relative to an area's start */
+	      if (t >> 24 != 0x82 || (t & 0xFFFFFF) != i || (o & 3) || a[k].size < 4 || o > a[k].size - 4) continue;
+	      v = rd (a[k].p + o);
+	      if (!(v & 3)) later (v / 4);
+	    }
+	}
+      follow (a[i].p, n, seen);
+      for (k = 0; k < n; k++) if (seen[k] && is_fpa (rd (a[i].p + 4 * k))) { if (!found++) first = 4 * k; }
+      if (found && !count)		/* the name before the first one */
+	{
+	  word best = 0; const char *name = NULL;
+	  for (k = 0; k < ns; k++)
+	    {
+	      const unsigned char *s = sym.p + 16 * k; word t = rd (s + 4), v = rd (s + 8), o = rd (s);
+	      if (!(t & 1) || (t & 0x104) || rd (s + 12) != a[i].name || v > first || o >= str.size) continue;
+	      if (text[o] == '$' || strstr (text + o, "$$") || (name && v < best)) continue;
+	      best = v; name = text + o;
+	    }
+	  if (name) sprintf (where, ", first in %.60s", name);
+	}
+      count += found;
+      free (seen);
+    }
+  free (a);
+  if (no_memory) { complain (file, member, "not enough memory"); no_memory = 0; return; }
+  if (!whole) { complain (file, member, "damaged"); return; }
+  checked++;
+  if (!count) return;
+  bad++;
+  printf ("%s%s%s%s: %u FPA instruction%s%s\n", file, *member ? "(" : "", member, *member ? ")" : "",
+	  count, count == 1 ? "" : "s", where);
+}
+
+/* ---- a file: an object, or a library of them ---- */
+static void library (const char *file, bytes f, bytes dir)
+{
+  word at, len;
+  for (at = 0; at + 12 <= dir.size; at += len)
+    {
+      const unsigned char *e = dir.p + at; word i = rd (e); bytes m;
+      len = rd (e + 4);
+      if (len < 12 || len > dir.size - at || !memchr (e + 12, 0, len - 12)) { complain (file, "", "damaged library"); return; }
+      if (!i) continue;
+      if (!chunk_at (f, i, &m)) complain (file, (const char *) e + 12, "damaged");
+      else object (file, (const char *) e + 12, m);
+    }
+}
+
+static void check (const char *file, int named)
+{
+  FILE *h = fopen (file, "rb"); long n; unsigned char *p; bytes f, dir; unsigned char start[4];
+  if (!h) { complain (file, "", "can't open it"); return; }
+  if (fread (start, 1, 4, h) != 4 || rd (start) != MAGIC)
+    {
+      fclose (h);
+      if (named) complain (file, "", "not an object file or library");
+      return;
+    }
+  if (fseek (h, 0, SEEK_END) || (n = ftell (h)) < 0 || fseek (h, 0, SEEK_SET)) { fclose (h); complain (file, "", "can't read it"); return; }
+  p = malloc ((size_t) n + 4);
+  if (!p) { fclose (h); complain (file, "", "not enough memory: give the task window or WimpSlot more"); return; }
+  if (fread (p, 1, (size_t) n, h) != (size_t) n) { fclose (h); free (p); complain (file, "", "can't read it"); return; }
+  fclose (h);
+  f.p = p; f.size = (word) n;
+  if (chunk (f, "LIB_DIRY", &dir)) library (file, f, dir);
+  else object (file, "", f);
+  free (p);
+}
+
+#ifdef __riscos
+static int kind (const char *name)		/* 0 nothing there, 1 a file, 2 a directory */
+{
+  _kernel_osfile_block b;
+  int t = _kernel_osfile (17, name, &b);
+  return t < 0 ? 0 : t == 3 ? 1 : t;		/* (3: an image file, such as an archive) */
+}
+
+static void directory (const char *name)
+{
+  _kernel_swi_regs r; int next = 0;
+  while (next != -1)
+    {
+      struct { int load, exec, length, attr, type; char name[256]; } e; char *full;
+      r.r[0] = 10; r.r[1] = (int) name; r.r[2] = (int) &e; r.r[3] = 1; r.r[4] = next; r.r[5] = sizeof e; r.r[6] = 0;
+      if (_kernel_swi (0x0C, &r, &r)) { complain (name, "", "can't read the directory"); return; }	/* OS_GBPB */
+      next = r.r[4];
+      if (r.r[3] == 0) continue;
+      full = malloc (strlen (name) + strlen (e.name) + 2);
+      if (!full) { complain (name, "", "not enough memory"); return; }
+      sprintf (full, "%s.%s", name, e.name);
+      if (e.type == 2) directory (full); else check (full, 0);
+      free (full);
+    }
+}
+#else
+static int kind (const char *name) { (void) name; return 1; }
+static void directory (const char *name) { (void) name; }
+#endif
+
+int main (int argc, char **argv)
+{
+  int i;
+  if (argc < 2)
+    {
+      printf ("CheckObjs 1.00 (30 Dec 2026) (c) Andrew Youll\n"
+	      "Finds object files and libraries that still use FPA. Check them before you link with MWCCLib.\n"
+	      "Syntax: CheckObjs <file or directory> ...\n");
+      return 2;
+    }
+  for (i = 1; i < argc; i++)
+    switch (kind (argv[i]))
+      {
+      case 0: complain (argv[i], "", "not found"); break;
+      case 2: directory (argv[i]); break;
+      default: check (argv[i], 1);
+      }
+  free (stack);
+  printf ("%d object file%s checked: ", checked, checked == 1 ? "" : "s");
+  if (bad) printf ("%d still use%s FPA. Compile %s again before you link with MWCCLib\n", bad, bad == 1 ? "s" : "", bad == 1 ? "it" : "them");
+  else printf ("no FPA found%s\n", failed ? " in those" : "");
+  if (failed) printf ("%d couldn't be checked\n", failed);
+  return failed ? 2 : bad ? 1 : 0;
+}
