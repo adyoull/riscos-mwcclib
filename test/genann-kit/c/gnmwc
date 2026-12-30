@@ -1,0 +1,72 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. */
+/* Trains twelve GenANN networks on the Iris data, each from its own starting
+   weights: on core 0, then one to a job on MWC's workers. The two sets of
+   weights must be the same to the bit.
+   gnmwc log dump loops   GenANN: Lewis Van Winkle, Paolo Fabio Zaino (zlib). */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include "genann.h"
+#include "mwcjobs.h"
+#define NETS 12
+static double in[150 * 4], out[150 * 3]; static int samples, loops; static genann *net[2][NETS];
+static const char *names[] = { "Iris-setosa", "Iris-versicolor", "Iris-virginica" };
+
+static void train (void *arg, int n)
+{
+  genann *a = ((genann **) arg)[n]; int i, j;
+  for (i = 0; i < loops; i++) for (j = 0; j < samples; j++) genann_train (a, in + j * 4, out + j * 3, 0.01);
+}
+static int right (genann *a)
+{
+  int j, ok = 0;
+  for (j = 0; j < samples; j++)
+    {
+      const double *g = genann_run (a, in + j * 4), *c = out + j * 3; int b = g[1] > g[0] ? 1 : 0;
+      if (g[2] > g[b]) b = 2;
+      ok += c[b] == 1.0;
+    }
+  return ok;
+}
+int main (int argc, char **argv)
+{
+  FILE *o, *f, *d; char line[256], *p; int i, k, t, left, bad = 0, workers = 0, best = 0; mwcj_job *j;
+  if (argc < 4 || !(o = fopen (argv[1], "w"))) return 1;
+  loops = atoi (argv[3]);
+  if (!(f = fopen ("<GnTest$Dir>.irisdata", "r"))) { fprintf (o, "no data\n"); return 1; }
+  while (samples < 150 && fgets (line, sizeof line, f))
+    {
+      if (!(p = strtok (line, ",\n\r"))) continue;
+      for (i = 0; i < 4; i++) { in[samples * 4 + i] = atof (p); p = strtok (0, ",\n\r"); }
+      for (i = 0; i < 3; i++) out[samples * 3 + i] = p && !strcmp (p, names[i]);
+      samples++;
+    }
+  fclose (f);
+  srand (1);
+  for (i = 0; i < NETS; i++) { net[0][i] = genann_init (4, 1, 4, 3); net[1][i] = genann_copy (net[0][i]); }
+  fprintf (o, "%d flowers, %d networks, %d loops, %d worker cores\n", samples, NETS, loops, mwcj_cores ());
+  t = clock (); for (i = 0; i < NETS; i++) train (net[0], i);
+  fprintf (o, "core 0: %d cs\n", (int) ((clock () - t) * 100 / CLOCKS_PER_SEC)); fflush (o);
+#ifdef __SOFTFP__
+  { extern int __mwc_fpa; workers = mwcj_cores () && !__mwc_fpa; if (__mwc_fpa) fprintf (o, "(no VFP: core 0 only)\n"); }
+#endif
+  if (workers)
+    {
+      t = clock (); j = mwcj_start (train, net[1], NETS, 0); left = j ? 1 : -2;
+      if (j) { k = ((int *) j)[9]; while ((left = mwcj_poll (j, 5)) > 0) ; mwcj_end (j); fprintf (o, "%d threads: ", k); }
+      fprintf (o, "%d cs, result %d\n", (int) ((clock () - t) * 100 / CLOCKS_PER_SEC), left); if (left) bad++;
+      for (i = 0; i < NETS; i++) if (memcmp (net[0][i]->weight, net[1][i]->weight, net[0][i]->total_weights * sizeof (double))) { bad++; fprintf (o, "network %d DIFFERS\n", i); }
+      fprintf (o, bad ? "FAILED\n" : "all %d networks the same to the bit\n", NETS);
+    }
+  d = fopen (argv[2], "wb");
+  for (i = 0; i < NETS; i++)
+    {
+      if ((k = right (net[0][i])) > best) best = k;
+      if (d) fwrite (net[0][i]->weight, sizeof (double), net[0][i]->total_weights, d);
+      fprintf (o, "network %d: %d of %d right\n", i + 1, k, samples);
+    }
+  if (d) fclose (d);
+  fprintf (o, "best %d (%.1f%%)\ndone\n", best, 100.0 * best / samples); fclose (o);
+  return bad;
+}

@@ -1,0 +1,735 @@
+<!-- Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). -->
+# MWCCLib developer guide
+
+## What MWCCLib does
+
+MWCCLib makes floating point much quicker in C programs built with ROOL’s DDE. It uses the processor’s own floating-point unit, VFP, in place of FPA, which RISC OS has to emulate. You change the makefile, not the source. The one exception is some code with complex numbers, because of faults in the compiler: see worked example 5.
+
+- **Speed:** in the fast build, maths functions such as sin run about 75 times quicker than CLib’s on a Pi 4 and 31 times on an ARMX6, on average.
+- **More than one core:** your program can do floating point on every core, with MWC. FPA only works on core 0.
+- **Nothing to replace on the machine:** the Shared C Library stays as it is. MWCCLib takes the place of `C:o.stubs` when you link.
+
+Use it when your program does real floating-point work, or needs `float` or `double` on a worker core. A program that only uses whole numbers gains nothing from it.
+
+It was tested with Norcroft C 5.92 on a Pi 4 and C 5.97 on an ARMX6. The timed programs were built once, with C 5.97, and the same files were run on both machines. This guide is for version 0.07. The number goes up by 0.01 with every build, and it’s on the first line of the library’s ReadMe.
+
+### Where to start
+
+- **To try it:** [Quick start](#quick-start) builds and runs a small example.
+- **To convert a program you have:** [Moving an existing makefile over](#moving-an-existing-makefile-over), then [Checking your port](#checking-your-port-against-the-clib-build).
+- **To choose between speed and exactly the old answers:** [Fast, or CLib’s own answers](#fast-or-clibs-own-answers).
+- **To use the other cores:** [Worked example 4](#worked-example-4-using-the-worker-cores).
+- **If something goes wrong:** [Troubleshooting](#troubleshooting).
+
+### Words used in this guide
+
+| Word | What it means |
+| --- | --- |
+| FPA | The kind of floating point that the DDE’s compiler normally uses. Today’s machines have no FPA chip, so the FPEmulator module works out each instruction |
+| VFP | The floating-point unit built into newer ARM processors |
+| CLib (FPA) | The ordinary build: linked with `C:o.stubs`, so its maths is done by CLib and FPA |
+| Fast | The quickest build with MWCCLib |
+| `-DMWC_FPA` | The build with MWCCLib that gives CLib’s own answers |
+| MWC, worker core | MWC is the module that runs work on the processor’s other cores, the worker cores. RISC OS itself runs on core 0. MWCCLib doesn’t need MWC |
+| Stubs | The small library that joins your program to the C library in the ROM |
+| Sum | Any +, -, \* or /, or a compare, on a float or double |
+| Trap | The processor stops at an instruction it doesn’t have, and a module does the work instead |
+| VFPv3 | The version of VFP that MWCCLib needs to be quick. The Pi 2 and later, ARMX6 and Titanium have it |
+| APCS | The rules for how functions pass values to each other. The -apcs option chooses a version of them |
+
+## Quick start
+
+You need ROOL’s DDE and the MWCCLib zip, from [its releases page](https://github.com/adyoull/riscos-mwcclib/releases). Make a folder called MWCCLib and unpack the download into it. Inside you’ll find another folder called `MWCCLib`, with `c`, `h`, `o` and `ReadMe` in it. That inner one is the library. Nothing is installed in `!Boot`, and the programs you give out need no extra files.
+
+1. Double-click `!SetPaths` in the DDE, so that `C:` works.
+2. Press Ctrl-F12 to open a task window.
+3. Type these commands, with your own path in the first two. The dot on the end of the first one matters.
+
+```
+Set MWCCLib$Path ADFS::HardDisc4.$.Dev.MWCCLib.MWCCLib.
+Dir ADFS::HardDisc4.$.Dev.MWCCLib.examples.guide.1-first
+WimpSlot -min 8000K -max 8000K
+cc -c -c99 -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.first c.first
+link -aif -o first o.first MWCCLib:o.MWCCLib
+Run first
+```
+
+The program prints pi and the time it took. The linker’s “calling standard” warnings are expected. For a program of your own, put its name in place of `first`.
+
+These are the options that matter. Of the others, `-c` compiles without linking, `-c99` allows C99, and `-aif` makes an ordinary RISC OS program.
+
+| Option | What it does |
+| --- | --- |
+| `-apcs 3/32bit/softfp` | Makes cc call functions for sums, in place of FPA instructions |
+| `-jMWCCLib:,C:` | Finds MWCCLib’s headers before the DDE’s. It must be `-j`: with `-I`, cc would use its own copies of the standard headers |
+| `-zpz0` | Turns off an optimisation that goes wrong with `/softfp`. It must come after any `-O` option, which turns it back on |
+| `MWCCLib:o.MWCCLib` | Takes the place of `C:o.stubs` in the link |
+
+`-Otime` is optional, and doesn’t help every program. In a separate test of the fast build on one core, GenANN, a neural network library, ran about 3% slower with it on a Pi 4 and 5% slower on an ARMX6. Time your program both ways, and keep `-zpz0` in both.
+
+To rebuild the library itself, run `BuildLib` in its folder.
+
+## Moving an existing makefile over
+
+Two lines change in most makefiles: the options for cc, and the libraries for link. Take out the lines marked -, and put in the ones marked +, without the signs. Keep any other folders that your `-I` had, such as `@`.
+
+```diff
+-CFLAGS = -c -c99 -apcs 3/32bit -Otime -IC:
++CFLAGS = -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0
+-LIBS   = o.mylib C:o.stubs
++LIBS   = o.mylib MWCCLib:o.MWCCLib
+```
+
+- **Delete the old object files first.** `amu` doesn’t know that the options changed, and a mixture links without an error and gives wrong answers. The linker’s usual warnings don’t tell you about it: worked example 2 shows what happens. The object files are in your `o` directory; keep any library there that you can’t rebuild.
+- **Compile your own libraries this way too,** if any function in them takes, returns or works with `float` or `double`. They go before `MWCCLib:o.MWCCLib` in the link.
+- **Libraries that use only whole numbers are fine as they are.** That covers WimpLib, Toolbox libraries and most others, but check anything you only have as an object file.
+- **If cc stops with an internal error,** such as “corrupted register”, use `-Ospace` in place of `-Otime`, with `-zpz0` still last. One of Fireworkz’s files needed that, so its makefile uses it for all of them.
+- **`C:o.stubs` isn’t needed.** If your makefile insists on it, put it after MWCCLib. Before it, the linker says “multiply defined”.
+
+Two large programs, the Fireworkz document processor (221 C files) and the PipeDream 4 spreadsheet, were built this way. [Real programs built with MWCCLib](REAL-PROGRAMS.md) has the test results for these and others, and the exact changes for Fireworkz.
+
+## Fast, or CLib’s own answers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/which-dark.svg">
+  <img src="images/which.svg" alt="Leave a program alone if it does little floating point, and none on a worker core; use -DMWC_FPA if it needs CLib's own answers; otherwise use Fast">
+</picture>
+
+Start with the fast build. Add `-DMWC_FPA` only if your program has to give exactly the answers it gave before, or relies on errors such as 1/0 stopping it.
+
+|  | -DMWC_FPA | Fast |
+| --- | --- | --- |
+| Answers | The same as CLib. In complex functions the last digits can differ | Right to the last digit or two |
+| CLib’s mistakes | **Copied on purpose** | Right |
+| 1/0 | Stops the program with SIGFPE | Gives infinity |
+| `log(-1)` | -DBL_MAX, as CLib | NaN |
+| `HUGE_VAL` | DBL_MAX, as CLib | Infinity |
+| `errno` | Set | Set |
+| Size | Adds 95 KB to 130 KB more than Fast: about 95 KB in the same examples | Adds about 45 KB to 105 KB in this guide’s worked examples |
+
+SIGFPE is C’s signal for a floating-point error. DBL_MAX is the largest `double`, about 1.8E308.
+
+It’s one library and one link line. You choose when you compile:
+
+```
+cc -c -c99 -DMWC_FPA -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.prog c.prog
+```
+
+The choice is for the whole program. If any one file has `-DMWC_FPA` and includes one of MWCCLib’s headers, all of the program gets CLib’s answers.
+
+## How it works
+
+### Building
+
+With `/softfp`, cc turns every `float` or `double` sum into a call to a small function. MWCCLib supplies those functions, along with the maths, `printf` and `scanf`, and CLib’s stubs.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/program-dark.svg">
+  <img src="images/program.svg" alt="Your C files and makefile go through cc and link, with MWCCLib, to make your program">
+</picture>
+
+### One sum
+
+An FPA instruction stops the processor and is worked out by FPEmulator, which only runs on core 0. MWCCLib’s version is a call and one VFP instruction, on whichever core is running.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/sum-dark.svg">
+  <img src="images/sum.svg" alt="Where a multiplication goes with CLib and with MWCCLib, on core 0 and on a worker core">
+</picture>
+
+### Starting up
+
+Before `main`, MWCCLib looks at the machine and at how the program was built, and picks the routines to use, once. Your program calls nothing to set this up.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/start-dark.svg">
+  <img src="images/start.svg" alt="At start-up MWCCLib checks for VFPv3, then for -DMWC_FPA, and picks its routines before main">
+</picture>
+
+### Which library answers each call
+
+Floating-point calls stay inside your program. Everything else, such as `malloc` and files, still goes to the Shared C Library in the ROM.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/calls-dark.svg">
+  <img src="images/calls.svg" alt="Which calls MWCCLib answers itself, and which go on to the Shared C Library">
+</picture>
+
+### MWCCLib compared with CLib
+
+MWCCLib exports the same names as CLib, so your source still calls `sin`, `printf` and `strtod`. It has its own copy of CLib’s stubs, made from ROOL’s source, in which the floating-point entries have new names such as `__clib_sin`. That leaves the plain names free for MWCCLib’s own functions.
+
+Its headers are CLib’s own with a small block added for `/softfp`. A program built the ordinary way with them is unaffected.
+
+|  | CLib (FPA) | -DMWC_FPA | Fast |
+| --- | --- | --- | --- |
+| A double sum | FPA instruction, trapped by FPEmulator | A call to a VFP instruction, with FPA’s errors | A call to a VFP instruction |
+| sin, exp, pow | FPA instructions, trapped | FPA’s own methods on VFP | musl’s methods on VFP |
+| Answers | CLib’s | The same bits as CLib, except for complex functions | Right to the last digit or two |
+| 1/0 | Stops the program | Stops the program | Infinity |
+| printf and strtod digits | 17, and the last ones can be wrong | As CLib | Right to 18 digits (printf); strtod exact |
+| On MWC’s worker cores | Stops: no FPEmulator there | Works | Works |
+| Without VFPv3 | FPA | Whole numbers for sums and most maths functions | Whole-number sums; maths functions are CLib’s |
+| Files, heap, strings | CLib in the ROM | CLib in the ROM | CLib in the ROM |
+
+## Performance
+
+The four charts read the same way. Each dot is a time, and further left is quicker. CLib (FPA) is the ordinary build; `-DMWC_FPA` and Fast are the two builds with MWCCLib. The columns give the same times, with how many times quicker than CLib each one was. Where `-DMWC_FPA` and Fast took nearly the same time, `-DMWC_FPA` is the ring round the Fast dot.
+
+**The two machines ran at different clock speeds:** the Pi 4 at 1800 MHz and the ARMX6 at 852 MHz, read that evening after the runs. That’s one reason why the ARMX6’s times are longer. The other is its older processor, a Cortex-A9 against the Pi 4’s Cortex-A72. Compare the builds on one machine, not one machine with the other.
+
+### Whole programs
+
+This is what each program does in the charts:
+
+- **Square roots:** worked example 1, with two million square roots.
+- **Area of exp(-x²):** worked example 4, with four million sums and `exp` calls.
+- **Mandelbrot:** draws the well-known fractal at 640 by 480.
+- **GenANN:** trains 12 small neural networks, going over its data 100 times.
+- **smallpt:** a ray tracer, which draws a scene by following rays of light. The picture is 256 by 192, with 4 samples a pixel.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chart-programs-pi4-dark.svg">
+  <img src="images/chart-programs-pi4.svg" alt="On a Pi 4 the fast build runs 15 to 83 times quicker than CLib on one core">
+</picture>
+
+*Timed on a Pi 4, 30 December 2026.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chart-programs-armx6-dark.svg">
+  <img src="images/chart-programs-armx6.svg" alt="On an ARMX6 the fast build runs 13 to 47 times quicker than CLib on one core">
+</picture>
+
+*Timed on an ARMX6, 30 December 2026.*
+
+- “One core” is core 0. “4 cores” is core 0 and MWC’s three workers; “3 workers” leaves core 0 out.
+- CLib’s time is always for one core, in the rows for more cores too, because FPA can’t run on the others.
+- All the MWCCLib builds were made with this version of the library.
+- The clock counts in 0.01 s, so the shortest times are rough.
+
+MWC lowers the ARMX6’s clock while any program has MWC threads: to 852 MHz as this one was set up, or 948 MHz if you leave MWC 1.27 as it comes. Without them it can run at 1020 MHz, so its times can vary between runs. Compare times taken together.
+
+How much you gain depends on what the program does. Programs full of `exp`, `sin` and `pow` gain most from the fast build, because `-DMWC_FPA` has to follow FPA’s own methods step by step. Programs that mostly add, multiply and take square roots gain about as much from either on the Pi 4, and up to about a fifth less from `-DMWC_FPA` on the ARMX6.
+
+### Single calls
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chart-calls-pi4-dark.svg">
+  <img src="images/chart-calls-pi4.svg" alt="On a Pi 4 the fast build runs sin 131 times quicker than CLib">
+</picture>
+
+*Timed on one core of a Pi 4, 30 December 2026. Each time includes fetching the numbers from memory and storing the answer.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chart-calls-armx6-dark.svg">
+  <img src="images/chart-calls-armx6.svg" alt="On an ARMX6 the fast build runs sin 45 times quicker than CLib">
+</picture>
+
+*Timed on one core of an ARMX6, 30 December 2026. Each time includes fetching the numbers from memory and storing the answer.*
+
+A few calls aren’t quicker than CLib’s:
+
+- **`sprintf` with `%g`** is slower in the fast build on the ARMX6, because it works out every digit exactly.
+- **`sqrtf`** is slower with `-DMWC_FPA`, on both machines.
+- **`hypot`** is slower with `-DMWC_FPA` on the ARMX6.
+- **`sprintf` with `%d`** takes the same time on the ARMX6, and is no slower on the Pi 4.
+
+Only `sprintf` with `%g` is in the charts. The times for the others are in [Real programs built with MWCCLib](REAL-PROGRAMS.md#single-functions). To time them yourself, use `speed` in the `test` folder.
+
+## The worked examples
+
+The full source of all six is in the download, in `examples/guide`. Run `BuildAll` there to build them, after !SetPaths and the Set MWCCLib$Path line from Quick start. It builds example 2 with MakeMWC only. The listings below show only the parts that matter.
+
+## Worked example 1: a small maths program
+
+This finds pi from the area of a quarter circle, with two million square roots. The source is the same for all three builds.
+
+```c
+#include <stdio.h>
+#include <math.h>
+#include <time.h>
+
+int main (void)
+{
+  const int n = 2000000;
+  double sum = 0, x;
+  clock_t start = clock ();
+  int i;
+  for (i = 0; i < n; i++)               /* the area of a quarter circle, times 4 */
+  {
+    x = (i + 0.5) / n;
+    sum += sqrt (1 - x * x);
+  }
+  printf ("pi is about %.12f (off by %.1e)\n", 4 * sum / n, 4 * sum / n - acos (-1.0));
+  printf ("exp (1) = %.17g, sin (1) = %.17g\n", exp (1), sin (1));
+  printf ("%.2f seconds\n", (double) (clock () - start) / CLOCKS_PER_SEC);
+  return 0;
+}
+```
+
+The three builds:
+
+```
+| CLib (FPA)
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.firstA c.first
+link -aif -o firstA o.firstA C:o.stubs
+
+| -DMWC_FPA
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.firstP c.first
+link -aif -o firstP o.firstP MWCCLib:o.MWCCLib
+
+| Fast
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.firstF c.first
+link -aif -o firstF o.firstF MWCCLib:o.MWCCLib
+```
+
+All three print the same answers, on a Pi 4 and an ARMX6:
+
+```
+pi is about 3.141592653712 (off by 1.2e-10)
+exp (1) = 2.7182818284590451, sin (1) = 0.8414709848078965
+```
+
+Only the time changes. This is on one core:
+
+| Build | Pi 4 | ARMX6 |
+| --- | --- | --- |
+| CLib (FPA) | 2.95 s | 5.28 s |
+| -DMWC_FPA | 0.11 s | 0.40 s |
+| Fast | 0.11 s | 0.36 s |
+
+## Worked example 2: a makefile project with its own library
+
+`Report` prints the mean and deviation of some temperatures. The sums are in a second file, `c.stats`, whose functions return `double`:
+
+```c
+double mean (const double *a, int n)
+{
+  double t = 0; int i;
+  for (i = 0; i < n; i++) t += a[i];
+  return t / n;
+}
+```
+
+This is `MakeMWC`, the new makefile, in `examples/guide/2-makefile`. `MakeFPA`, beside it, is the old one. Only the `CFLAGS` and `LIBS` lines are different:
+
+```makefile
+CC      = cc
+CFLAGS  = -c -c99 -depend !Depend -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -I@
+LIBS    = o.stats MWCCLib:o.MWCCLib
+
+Report: o.report $(LIBS)
+        link -aif -o $@ o.report $(LIBS)
+
+o.report: c.report h.stats
+        $(CC) $(CFLAGS) -o $@ c.report
+o.stats: c.stats h.stats
+        $(CC) $(CFLAGS) -o $@ c.stats
+```
+
+It was `-apcs 3/32bit -Otime -IC:,@` and `o.stats C:o.stubs` before. If you’ve built it with MakeFPA, delete its two object files first. Then run the new makefile:
+
+```
+Delete o.report
+Delete o.stats
+amu -f MakeMWC
+```
+
+Both builds print `mean 20.833, deviation 1.869`.
+
+### What happens if one object is missed
+
+With `o.stats` left over from the CLib build and `o.report` compiled for MWCCLib, the program links and runs. It prints this:
+
+```
+mean 0.000, deviation 1.869
+```
+
+The old `mean`, compiled for FPA, leaves its answer in an FPA register, and the caller looks in r0 and r1. The linker gives no warning about `mean`, so delete every object when you change over.
+
+`decaof` is the DDE’s tool for looking inside object files. `decaof -c` shows whether one still has FPA instructions in it. Look for instructions such as `LDFD`, `ADFD`, `MVFD` and `DVFD`:
+
+```
+*decaof -c o.stats
+  0x00001c:  ed93b100  .... : LDFD     f3,[r3]
+  0x000020:  ee030180  .... : ADFD     f0,f3,f0
+```
+
+An object compiled for MWCCLib has calls such as `BL _dadd` there instead.
+
+## Worked example 3: handling floating-point errors
+
+Errors are the main thing that behaves differently between the fast build and CLib. This example tries 1/0 twice, and then two maths functions that fail.
+
+```c
+static jmp_buf back;
+static void stopped (int sig) { sig = sig; signal (SIGFPE, stopped); longjmp (back, 1); }
+
+static double divide (double a, double b) { return a / b; }
+
+int main (void)
+{
+  volatile double x;
+  fenv_t env;
+
+  /* 1: let it happen. FPA stops the program here; signal catches that */
+  signal (SIGFPE, stopped);
+  if (setjmp (back) == 0) { x = divide (1, 0); printf ("1/0 went on: %s\n", kind (x)); }
+  else printf ("1/0 stopped with SIGFPE\n");
+
+  /* 2: ask for no stops, then look at the flags: the same in every build */
+  feholdexcept (&env);
+  x = divide (1, 0);
+  printf ("1/0 with feholdexcept: %s, divide-by-zero flag %s\n", kind (x),
+          fetestexcept (FE_DIVBYZERO) ? "set" : "clear");
+  fesetenv (&env);
+
+  /* 3: a maths function's own error */
+  errno = 0; x = log (-1);
+  printf ("log (-1): %s, errno %s\n", kind (x), errno == EDOM ? "EDOM" : "0");
+  ...
+```
+
+`kind` returns “NaN”, “infinity” or “a number”. What each build prints:
+
+| Test | CLib (FPA), and -DMWC_FPA | Fast |
+| --- | --- | --- |
+| 1/0 | Stopped with SIGFPE | Went on: infinity |
+| 1/0 after `feholdexcept` | Infinity, flag set | Infinity, flag set |
+| `log (-1)` | A number (-DBL_MAX), `EDOM` | NaN, `EDOM` |
+| `exp (1000)` | A number (DBL_MAX), `ERANGE` | Infinity, `ERANGE` |
+| `exp (1000) == HUGE_VAL` | Yes | Yes |
+
+To write code that behaves the same in every build:
+
+- **Check before you divide,** or call `feholdexcept` first and look at the flags after.
+- **Test `errno`,** not the value, after a maths function.
+- **Compare with `HUGE_VAL`,** never with a number such as `1e308`.
+- **If a user can see the result,** test it with `isfinite` before you print it. The fast build prints `inf` or `nan` where CLib would have stopped with an error.
+
+## Worked example 4: using the worker cores
+
+This finds the area under exp(-x²) with four million sums and `exp` calls, split into 200 strips. MWCJobs, two files that come with this example, hands the strips to the cores. The machine needs [MWC](https://github.com/adyoull/riscos-mwc); without it the program does all the work on core 0. The program prints how many worker cores it found, and 0 means that MWC isn’t running.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/cores-dark.svg">
+  <img src="images/cores.svg" alt="mwcj_start gives items to a thread on each worker core, core 0 helps in mwcj_wait, and each item writes its own result">
+</picture>
+
+### The work, as a function
+
+The function gets one pointer to what every strip needs, and the number of the strip to do. It’s ordinary C with `double` in it.
+
+```c
+#include "mwcjobs.h"
+
+#define STRIPS 200                      /* pieces of work */
+#define STEPS  20000                    /* sums in each */
+
+typedef struct { double from, width; double part[STRIPS]; } Work;
+
+static void strip (void *arg, int i)    /* runs on any core, for one piece */
+{
+  Work *w = arg;
+  double h = w->width / STEPS, x = w->from + i * w->width, sum = 0;
+  int n;
+  for (n = 0; n < STEPS; n++)
+  {
+    double m = x + (n + 0.5) * h;
+    sum += exp (-m * m) * h;
+  }
+  w->part[i] = sum;                     /* its own place: no lock needed */
+}
+```
+
+### Starting it and waiting
+
+```c
+static double area (Work *w, int threads, double *seconds)
+{
+  clock_t start = clock ();
+  mwcj_job *job = mwcj_start (strip, w, STRIPS, threads);
+  double total = 0;
+  int i, failed = !job || mwcj_wait (job) != 0;
+  if (job) mwcj_end (job);
+  if (failed) { fprintf (stderr, "The job failed\n"); exit (EXIT_FAILURE); }
+  for (i = 0; i < STRIPS; i++) total += w->part[i];     /* always in the same order */
+  *seconds = (double) (clock () - start) / CLOCKS_PER_SEC;
+  return total;
+}
+```
+
+`threads` is 0 for every worker core, or `MWCJ_CORE0` for core 0 alone. Adding the parts up in a fixed order makes the answer the same however the strips were shared out.
+
+### Building it
+
+```
+cc -c -apcs 3/32bit -Otime -IC: -o o.mwcjobs c.mwcjobs
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.cores c.cores
+link -aif -o cores o.cores o.mwcjobs MWCCLib:o.MWCCLib
+```
+
+`c.mwcjobs` has no floating point in it, so it’s compiled in the ordinary way. `MWCJobs:o.MWCJobsLib` works too, if you have the MWCJobs folder and have run its `SetPath`.
+
+### Results
+
+| Build | Pi 4, core 0 | Pi 4, 4 cores | ARMX6, core 0 | ARMX6, 4 cores |
+| --- | --- | --- | --- | --- |
+| CLib (FPA) | 24.16 s | “The job failed” | 40.65 s | “The job failed” |
+| -DMWC_FPA | 5.00 s | 1.26 s | 16.63 s | 4.15 s |
+| Fast | 0.29 s | 0.07 s | 0.87 s | 0.21 s |
+
+The answer was the same to the last bit on one core and on four. The CLib build prints “The job failed” when it tries the other cores, because there’s no FPEmulator there. Without MWC, the MWCCLib program still works, and does every strip on core 0.
+
+### In a desktop program
+
+`mwcj_wait` holds the desktop up, so poll the job on null events instead:
+
+```c
+    case 0:                                 /* null event */
+      if (job && (left = mwcj_poll (job, 5)) <= 0)
+        {
+          mwcj_end (job); job = 0;
+          if (left < 0) report ("The job failed"); else show_result ();
+        }
+      break;
+```
+
+### Rules for the function
+
+- **Fine on a worker:** sums, the maths functions, `sprintf`, `sscanf`, `strtod`, `memcpy` and `strlen`.
+- **Not on a worker:** `printf`, files, `malloc`, `_kernel_swi` and the Wimp.
+- **`errno` is one word for all the cores,** so don’t use it in the function. Check the value instead.
+- **Each item writes its own memory,** or takes a lock with `mwcj_lock`.
+- **The stack is 16 KB, of which 15 KB is yours,** and can’t grow. Put big arrays in the struct.
+- **With `-DMWC_FPA`, an error such as 1/0 on a worker makes the whole job fail,** and `mwcj_wait` or `mwcj_poll` gives -1. In the fast build it gives infinity and carries on.
+
+[The MWCJobs guide](https://github.com/adyoull/riscos-mwc/blob/main/jobs/MWCJobs/Guide.md) covers locks, SWIs, the poll word and BBC BASIC.
+
+## Worked example 5: complex numbers, and compiler faults to avoid
+
+`<complex.h>` works, but cc 5.97 makes wrong code for some complex sums with `/softfp`, mostly without saying so. The faults are the compiler’s, not MWCCLib’s. This program shows two of them:
+
+```c
+volatile double x = 3, y = 4;
+double complex z = CMPLX (x, y);
+show ("-z", -z, z * -1);
+show ("x - I * y", x - I * y, CMPLX (x, -y));
+```
+
+```
+-z                         -3+0i, should be -3-4i
+x - I * y                  3+0i, should be 3-4i
+```
+
+Write these instead:
+
+| Avoid | Write |
+| --- | --- |
+| `-z` | `z * -1` |
+| `x - I * y`, with x and y real | `CMPLX (x, -y)` |
+| Comparing a `float complex` with anything, or testing it with `if` or `!` | Cast it to `double complex` first |
+| A `float` times `I` | `CMPLX (0, f)` |
+| Imaginary variables | `CMPLX (0, y)` |
+
+Here are the first two in use, for a resistor, coil and capacitor in series, and for the roots of a quadratic:
+
+```c
+static double complex impedance (double r, double l, double c, double f)
+{
+  double w = 2 * acos (-1.0) * f;
+  return CMPLX (r, w * l - 1 / (w * c));        /* not r + I * (...) or r - I / (...) */
+}
+
+static void roots (double a, double b, double c, double complex *p, double complex *q)
+{
+  double complex s = csqrt (CMPLX (b * b - 4 * a * c, 0));
+  *p = (s - b) / (2 * a);
+  *q = (s * -1 - b) / (2 * a);                  /* s * -1, not -s */
+}
+```
+
+All three builds print the same:
+
+```
+ 100.0 Hz: |z| =  160.841 ohms, phase  -71.89 degrees
+ 503.3 Hz: |z| =   50.000 ohms, phase    0.00 degrees
+2000.0 Hz: |z| =  127.885 ohms, phase   66.98 degrees
+x*x + 2x + 5 = 0: -1.000+2.000i and -1.000-2.000i
+```
+
+`catan` and `catanh` are right in the fast build. With `-DMWC_FPA` they give CLib’s wrong answers, on purpose.
+
+## Worked example 6: calling your own assembler
+
+Each sum in C is a call, so a tight loop is quicker in VFP assembler. This is a dot product, called from C:
+
+```c
+double dot (const double *a, const double *b, int n);           /* s.dot */
+```
+
+```armasm
+; Doubles in memory, in r0-r3 and in the answer have the high word first, as FPA has them.
+; VFP has the low word first, so the two words are swapped on the way in and out.
+        AREA    |C$$code|, CODE, READONLY
+        ARM
+        EXPORT  dot
+dot
+        PUSH    {r4, r5, lr}
+        VMOV.I64 d0, #0                 ; the total
+        CMP     r2, #0
+        BLE     done
+next
+        LDMIA   r0!, {r3, r4}           ; high, low
+        VMOV    d1, r4, r3              ; VFP wants low, high
+        LDMIA   r1!, {r5, ip}
+        VMOV    d2, ip, r5
+        VMLA.F64 d0, d1, d2
+        SUBS    r2, r2, #1
+        BNE     next
+done
+        VMOV    r1, r0, d0              ; the answer: high in r0, low in r1
+        POP     {r4, r5, pc}
+        END
+```
+
+```
+objasm -apcs 3/32bit/softfp -CPU Cortex-A9 s.dot o.dot
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.usedot c.usedot
+link -aif -o usedot o.usedot o.dot MWCCLib:o.MWCCLib
+```
+
+These are the times for 20,000 dot products of 1,000 numbers, on one core. Both versions are in the same program, built with MWCCLib’s fast build, and give the same answer. It wasn’t timed with CLib.
+
+| Version | Pi 4 | ARMX6 |
+| --- | --- | --- |
+| C | 0.22 s | 0.74 s |
+| Assembler | 0.04 s | 0.26 s |
+
+### How values are passed
+
+| Value | Where it goes |
+| --- | --- |
+| First `double` | r0 (high word), r1 (low word) |
+| Second `double` | r2 (high), r3 (low). More go on the stack |
+| `float` | Passed as a double, in two registers, even with a prototype |
+| A `double` answer | r0 (high), r1 (low) |
+| A `float` answer | r0 |
+
+Arguments fill r0 to r3 in order, with no gaps, and then the stack. In `f (int n, double x)`, x is in r1 (high) and r2 (low). After three ints, a `double` is split between r3 and the stack.
+
+A `double` is two 32-bit words. The DDE keeps the high one first, and VFP wants the low one first.
+
+**Watch the word order.** `VLDR d0, [r0]` on a C `double` loads it with its halves swapped. A `float` in memory has one word, so `VLDR s0, [r0]` is fine.
+
+- **You can use d0 to d7 and d16 to d31 freely.** Keep d8 to d15 as you found them.
+- **MWCCLib has already made a VFP context,** so you don’t need to ask VFPSupport for one.
+- **This routine needs VFP and NEON.** On a machine without them, such as an Iyonix, call a C version instead.
+
+## Checking your port against the CLib build
+
+Keep the CLib build and compare the two programs’ answers as files, not by eye.
+
+1. Build with CLib first, and save its answers: a CSV export, a saved document or printed output.
+2. Build with `-DMWC_FPA` and compare. Ordinary sums and maths should match exactly. Only complex functions should differ, in their last digits.
+3. Make the fast build and compare again. Expect differences in the last digit or two, infinities where CLib stopped or gave a huge number, and right answers where CLib has a mistake.
+4. Look into anything else. If step 2 passed and step 3 shows a big difference, check the table of CLib’s mistakes below first.
+5. Print numbers with `%.17g` when you compare. Fewer digits hide small differences.
+
+A difference that’s larger than a last digit in step 2 usually means an object is still compiled for FPA. `decaof -c` finds it.
+
+Leave clocks and random numbers out of the comparison: they change on every run.
+
+This is how Fireworkz and PipeDream 4 were checked. PipeDream’s CLib and `-DMWC_FPA` builds saved the same files for 18 of 19 example sheets, apart from the random numbers in one. The nineteenth shows the time. GenANN’s trained networks are the same bit for bit too.
+
+## Troubleshooting
+
+| What you see | Why, and what to do |
+| --- | --- |
+| Linker: “Code/data or FP calling standard conflict for symbol ...” | Expected, from about ten to thousands of them, for `main`, `printf` and MWCCLib’s own functions, and for functions of yours that take or return `double` |
+| Linker: “Attribute conflict between AREA ... {VFP}” | Expected when you link VFP assembler |
+| Linker: “multiply defined” | `C:o.stubs` comes before MWCCLib: remove it. Or your program has its own `round`, `fmin` or similar and also uses another C99 function that comes with it: rename yours |
+| cc: “corrupted register” or another internal error | A fault in cc 5.97. If the line has complex numbers in it, see worked example 5. Otherwise use `-Ospace` in place of `-Otime`, with `-zpz0` still last |
+| Answers are 0 or nonsense, with no error | An object or library is still compiled for FPA. Delete all the objects and rebuild. Check with `decaof -c` |
+| Some sums are wrong, in a function with several `static const double` values | `-zpz0` is missing, or comes before `-Otime` |
+| A complex number loses its imaginary part | A compiler fault: see worked example 5 |
+| `inf` or `nan` where the program used to stop | The fast build doesn’t stop at errors. Check for them, or use `-DMWC_FPA` |
+| “The job failed”, or `mwcj_wait` gives -1 | FPA code ran on a worker core, or with `-DMWC_FPA` there was an error such as 1/0 |
+| `atan2 (0, 0)`, `log2f (8)` or `catan` is wrong | You’re using `-DMWC_FPA`, which copies CLib’s mistakes. The fast build is right |
+| `sprintf ("%g")` is slow | It’s exact in the fast build. Print less often, or scale to a whole number and use `%d` |
+
+To test the way that machines without VFP work, type `*Set MWCCLib$FPA 1` before you run the program, and `*Unset MWCCLib$FPA` after. Don’t use the worker cores while it’s set.
+
+## Reference
+
+### What’s covered
+
+- **Sums:** all of them, compares and conversions, with 64-bit whole numbers too.
+- **Headers:** `<math.h>`, `<complex.h>`, `<fenv.h>`, `<stdio.h>`, `<stdlib.h>` and `<time.h>`. Include them as usual.
+- **Not tested:** `<tgmath.h>`, and use inside a module.
+
+### Macros and settings
+
+| Name | Where | What it does |
+| --- | --- | --- |
+| `MWC_FPA` | `-DMWC_FPA`, or `#define` before the headers | CLib’s own answers, errors and mistakes, for the whole program |
+| `MWC_KEEP_CSE` | `#define` before the headers | Stops the headers from turning off the optimisation that `-zpz0` turns off |
+| `MWCCLib$Path` | System variable, when you build | Where the library is |
+| `MWCCLib$FPA` | System variable, when you run | Set to 1 to act as a machine without VFP, for a test |
+
+### Machines
+
+| Machine | What happens |
+| --- | --- |
+| Pi 2 and later, ARMX6, Titanium | Everything is VFP, on any core. Tested on a Pi 4 and an ARMX6 |
+| Iyonix, StrongARM Risc PC, Pi 1 and Zero | Sums are done in whole numbers. Maths functions are CLib’s, on FPA; with -DMWC_FPA, most are in whole numbers too. Tested in emulators only |
+| ARM610, ARM710, A7000 | Won’t run |
+
+The same program runs on all but the last row. It checks the machine each time it starts.
+
+VFP needs the VFPSupport module, which recent RISC OS 5 has in its ROM. If it isn’t there, the program still runs, but in whole numbers and much more slowly.
+
+### CLib’s mistakes, copied with -DMWC_FPA
+
+**With `-DMWC_FPA`, these answers are wrong on purpose.** They are CLib 6.23’s own, copied so that a program gives the answers it always has. The fast build has them right.
+
+| Call | CLib (FPA), and -DMWC_FPA | Fast, and right |
+| --- | --- | --- |
+| `catan(1+1i)` | 0.6662 + 1.0613i | 1.0172 + 0.4024i |
+| `catanh(-1-1i)` | -1.0613 - 0.6662i | -0.4024 - 1.0172i |
+| `log2f(8)` | -893; every power of 2 is 896 too small | 3 |
+| `llrintf(-0.7)`, `llroundf(-0.5)` | 4294967295 | -1 |
+| `round(4503599627370497)`, `roundf(8388609)` | One more | The same number |
+| `remquo(1, 1e10, &q)` | q isn’t set | q is 0 |
+| `tgamma(0.9999999999999993)` | 0.893 | 1.0000000000000004 |
+| `printf("%.20g", 1e18)` | 1 | 1000000000000000000 |
+| `strtod("1e")` | 0 | 1 |
+| `sqrt(-1)`, `log(-1)`, `acos(2)`, `asin(2)` | -DBL_MAX | NaN |
+| `sin(1e10)`, `cos(1e10)`, `tan(1e10)` | -DBL_MAX | The answer |
+| `exp(1000)` | DBL_MAX | Infinity |
+| `atan2(2, INFINITY)` | 2 | 0 |
+| `atan2(0, 0)` | -DBL_MAX | 0 |
+| `atan2(-1e-200, -1e200)` | π | -π |
+| `pow(1, INFINITY)`, `pow(-1, INFINITY)` | -DBL_MAX | 1 |
+| `modf(NAN, &i)` | 0 | NaN |
+
+The `ReadMe` says when each one happens. There may be others.
+
+### Limits
+
+- **`printf` and `scanf` always use a full stop** for the decimal point, whatever `setlocale` says.
+- **The fast `printf` gives 18 digits,** then zeros. With `-DMWC_FPA` it’s CLib’s 17.
+- **`feholdexcept` is for one thread,** not the whole program.
+- **Your program must be recompiled.** MWCCLib can’t speed up a program you only have as a binary.
+
+### The files
+
+| In the download | What it is |
+| --- | --- |
+| `MWCCLib` | The library, headers and source, with `ReadMe` and `BuildLib` |
+| `examples/guide` | The worked examples in this guide, with `BuildAll` |
+| `examples/smallpt` | A ray tracer on every core |
+| `test`, `results` | The tests, and what they gave. This guide’s timings are in the two folders whose names start with `bench` |
+| `docs` | This guide, and the real programs built and tested with MWCCLib |
+
+MWCCLib is copyright © 2026 Andrew Youll, under the MIT licence. Parts are from ROOL’s RISC_OSLib (Apache), musl (MIT), LLVM (Apache with exceptions) and FPEmulator (BSD). The `LICENSE` files come with the library, and your program should carry them too.

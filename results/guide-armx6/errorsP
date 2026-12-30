@@ -1,0 +1,5 @@
+1/0 stopped with SIGFPE
+1/0 with feholdexcept: infinity, divide-by-zero flag set
+log (-1): a number, errno EDOM
+exp (1000): a number, equal to HUGE_VAL: yes, errno ERANGE
+

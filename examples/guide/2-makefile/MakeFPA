@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+# Before: CLib (FPA)
+CC      = cc
+CFLAGS  = -c -c99 -depend !Depend -apcs 3/32bit -Otime -IC:,@
+LIBS    = o.stats C:o.stubs
+
+Report: o.report $(LIBS)
+        link -aif -o $@ o.report $(LIBS)
+
+o.report: c.report h.stats
+        $(CC) $(CFLAGS) -o $@ c.report
+o.stats: c.stats h.stats
+        $(CC) $(CFLAGS) -o $@ c.stats
+
+# Dynamic dependencies:
+o.report:	c.report
+o.report:	h.stats
+o.stats:	c.stats
+o.stats:	h.stats

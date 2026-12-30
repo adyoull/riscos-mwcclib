@@ -1,0 +1,1393 @@
+; Copyright 1996 Acorn Computers Ltd
+; Copyright (C) Acorn Computers Ltd., 1988.
+; Made by make/stubs.py from RISC_OSLib's clib.s.cl_stub (Apache licence: see LICENSE-RISC_OSLib). Do not edit.
+; Changed for MWCCLib by Andrew Youll, December 2026: the functions that MWCCLib has itself have new names
+; here (__clib_sin and so on), so that a program that calls sin gets MWCCLib's.
+        IMPORT  |__RelocCode|, WEAK
+        IMPORT  |Image$$RO$$Base|
+        IMPORT  |RTSK$$Data$$Base|
+        IMPORT  |RTSK$$Data$$Limit|
+        IMPORT  |Image$$RW$$Base|
+        IMPORT  |Image$$RW$$Limit|
+        IMPORT  |Image$$ZI$$Base|
+        IMPORT  |__root_stack_size|, WEAK
+        IMPORT  |_kernel_init_flags|, WEAK
+        IMPORT  |Stub$$Init$$Base|
+        IMPORT  |C$$ctorvec$$Base|, WEAK
+        IMPORT  |C$$ctorvec$$Limit|, WEAK
+        IMPORT  |C$$dtorvec$$Base|, WEAK
+        IMPORT  |C$$dtorvec$$Limit|, WEAK
+        IMPORT  |C$$code$$Base|
+        IMPORT  |C$$code$$Limit|
+        IMPORT  |C$$ctor$$Base|, WEAK
+        IMPORT  |C$$ctor$$Limit|, WEAK
+        IMPORT  |C$$dtor$$Base|, WEAK
+        IMPORT  |C$$dtor$$Limit|, WEAK
+        IMPORT  |main|, WEAK
+        EXPORT  |__SIG_DFL|
+|__SIG_DFL| * &FFFFFFFF
+        EXPORT  |__SIG_ERR|
+|__SIG_ERR| * &FFFFFFFE
+        EXPORT  |__SIG_IGN|
+|__SIG_IGN| * &FFFFFFFD
+        EXPORT  |_Lib$Reloc$Off|
+|_Lib$Reloc$Off| * &21C
+        EXPORT  |_Mod$Reloc$Off|
+|_Mod$Reloc$Off| * &218
+        EXPORT  |_Lib$Reloc$Off$DP|
+|_Lib$Reloc$Off$DP| * &F87
+        AREA    |Stub$$Code|, CODE, READONLY
+        ENTRY
+        DCD     &EF020010
+        DCD     &E1A0D001
+        DCD     &EB0000A0
+        DCD     &6F00002B
+        DCD     &E1A02001
+        DCD     &E59F144C
+        DCD     &E3E03000
+        DCD     &E3A04000
+        DCD     &E3E05000
+        DCD     &E59F0440
+        DCD     &E59F6440
+        DCD     &E3560000
+        DCD     &3A06A01
+        DCD     &15966000
+        DCD     &E1A06546
+        DCD     &E1A06806
+        DCD     &E1300000
+        DCD     &E13F000F
+        DCD     &3866001
+        DCD     &E59FE420
+        DCD     &E35E0000
+        DCD     &159EE000
+        DCD     &1186600E
+        DCD     &EF0A0683
+        DCD     &7A000004
+        DCD     &E590E000
+        DCD     &E59F6408
+        DCD     &E13E0006
+        DCD     &A000006
+        DCD     &6F00002B
+        DCD     &E1A06806
+        DCD     &E3560806
+        DCD     &A1A04000
+        DCD     &A28F0E3D
+        DCD     &A3A03000
+        BGE     |_kernel_init|
+        DCD     &E28F0084
+        DCD     &E1A03000
+        DCD     &E3A00006
+        DCD     &E3A01000
+        DCD     &E3A02050
+        DCD     &EF020058
+        DCD     &63A02000
+        DCD     &E3520000
+        DCD     &3A02EFF
+        DCD     &E1A00003
+        DCD     &E5921000
+        DCD     &E3310000
+        DCD     &F00002B
+        DCD     &E2800004
+        DCD     &E4D0E001
+        DCD     &E33E0000
+        DCD     &1AFFFFFC
+        DCD     &E2800003
+        DCD     &E3C00003
+        DCD     &E3A02000
+        DCD     &E3A04000
+        DCD     &E3A05000
+        DCD     &E3A06000
+        DCD     &E3A07000
+        DCD     &EF041506
+        DCD     &800E90
+        DCD     &72616853
+        DCD     &43206465
+        DCD     &62696C20
+        DCD     &79726172
+        DCD     &746F6E20
+        DCD     &616F6C20
+        DCD     &646564
+        DCD     &800E90
+        DCD     &323643
+        DCD     &800E91
+        DCD     &72616853
+        DCD     &43206465
+        DCD     &62696C20
+        DCD     &79726172
+        DCD     &20736920
+        DCD     &2074756F
+        DCD     &6420666F
+        DCD     &657461
+        DCD     &800E91
+        DCD     &333643
+        DCD     &E52DE004
+        DCD     &EB00004F
+        DCD     &E1A09000
+        DCD     &E59F0320
+        DCD     &E3300000
+        DCD     &3E00000
+        BLNE    |__RelocCode|
+        DCD     &E1A08000
+        DCD     &E3A04000
+        DCD     &E3E05000
+        DCD     &E3590000
+        DCD     &3A0300C
+        DCD     &159F4300
+        DCD     &159F52E4
+        DCD     &10453004
+        DCD     &1283300C
+        DCD     &E3A00006
+        DCD     &EF02001E
+        DCD     &649DF004
+        DCD     &E58C2000
+        DCD     &E5823000
+        DCD     &E1A0900C
+        DCD     &E59CC000
+        DCD     &E28C100C
+        DCD     &E59C2000
+        DCD     &E082200C
+        DCD     &E59F32CC
+        DCD     &E59F02B0
+        DCD     &E59F62B0
+        DCD     &E3560000
+        DCD     &3A06701
+        DCD     &15966000
+        DCD     &E1A06546
+        DCD     &E1A06806
+        DCD     &E1300000
+        DCD     &E13F000F
+        DCD     &3866001
+        DCD     &E59FE290
+        DCD     &E35E0000
+        DCD     &159EE000
+        DCD     &1186600E
+        DCD     &EF0A0684
+        DCD     &6A00001C
+        DCD     &E92D003E
+        DCD     &E59C1000
+        DCD     &E351000C
+        DCD     &A00000E
+        DCD     &E3780001
+        DCD     &A00000C
+        DCD     &E59F1274
+        DCD     &E59F2268
+        DCD     &E28C300C
+        DCD     &E0433002
+        DCD     &E0811003
+        DCD     &E4984004
+        DCD     &E1B04144
+        DCD     &4A000004
+        DCD     &3AFFFFFB
+        DCD     &E7915104
+        DCD     &E0855003
+        DCD     &E7815104
+        DCD     &EAFFFFF7
+        DCD     &E8BD003E
+        DCD     &E1A06806
+        DCD     &E3560806
+        DCD     &BAFFFF8F
+        DCD     &E2818014
+        DCD     &E8980180
+        DCD     &E98C0180
+        DCD     &E1A04000
+        DCD     &E28F0F7D
+        B       |_kernel_moduleinit|
+        DCD     &E1A01000
+        DCD     &E3A00007
+        DCD     &E1A0200C
+        DCD     &EF02001E
+        DCD     &E3A00000
+        DCD     &E5890000
+        DCD     &E1A00001
+        DCD     &E3500102
+        DCD     &73700102
+        DCD     &E49DF004
+        DCD     &E92D4003
+        DCD     &E28F0048
+        DCD     &EF020005
+        DCD     &728F0092
+        DCD     &7F020005
+        DCD     &6A00000C
+        DCD     &E59F01DC
+        DCD     &E59FE1DC
+        DCD     &E13E0000
+        DCD     &59F01D8
+        DCD     &59FE1D8
+        DCD     &13E0000
+        DCD     &28F00A8
+        DCD     &128F00DC
+        DCD     &2801070
+        DCD     &12801055
+        DCD     &EF020005
+        DCD     &71A00001
+        DCD     &7F020005
+        DCD     &658D0000
+        DCD     &E8BD8003
+        DCD     &6E454D52
+        DCD     &65727573
+        DCD     &69745520
+        DCD     &7974696C
+        DCD     &75646F4D
+        DCD     &3320656C
+        DCD     &2030372E
+        DCD     &6E454D52
+        DCD     &65727573
+        DCD     &6C614320
+        DCD     &5753416C
+        DCD     &2E302049
+        DCD     &52203230
+        DCD     &616F4C4D
+        DCD     &79532064
+        DCD     &6D657473
+        DCD     &646F4D3A
+        DCD     &73656C75
+        DCD     &6C61432E
+        DCD     &5753416C
+        DCD     &4D520049
+        DCD     &75736E45
+        DCD     &46206572
+        DCD     &756D4550
+        DCD     &6F74616C
+        DCD     &2E342072
+        DCD     &52203330
+        DCD     &616F4C4D
+        DCD     &79532064
+        DCD     &6D657473
+        DCD     &646F4D3A
+        DCD     &73656C75
+        DCD     &4550462E
+        DCD     &616C756D
+        DCD     &726F74
+        DCD     &6E454D52
+        DCD     &65727573
+        DCD     &61685320
+        DCD     &43646572
+        DCD     &7262694C
+        DCD     &20797261
+        DCD     &37312E35
+        DCD     &4C4D5220
+        DCD     &2064616F
+        DCD     &74737953
+        DCD     &4D3A6D65
+        DCD     &6C75646F
+        DCD     &432E7365
+        DCD     &62694C
+        DCD     &6E454D52
+        DCD     &65727573
+        DCD     &61685320
+        DCD     &43646572
+        DCD     &7262694C
+        DCD     &20797261
+        DCD     &30322E36
+        DCD     &4C4D5220
+        DCD     &2064616F
+        DCD     &74737953
+        DCD     &4D3A6D65
+        DCD     &6C75646F
+        DCD     &432E7365
+        DCD     &62694C
+        DCD     &6E454D52
+        DCD     &65727573
+        DCD     &61685320
+        DCD     &43646572
+        DCD     &7262694C
+        DCD     &20797261
+        DCD     &34332E35
+        DCD     &454D5200
+        DCD     &7275736E
+        DCD     &68532065
+        DCD     &64657261
+        DCD     &62694C43
+        DCD     &79726172
+        DCD     &322E3620
+        DCD     &30
+        EXPORT  |_clib_initialisemodule|
+|_clib_initialisemodule|
+        DCD     &E52DE004
+        DCD     &EBFFFF48
+        DCD     &649DF004
+        DCD     &E52D9004
+        DCD     &E59F0068
+        BL      |_clib_initialise|
+        DCD     &E2900000
+        DCD     &E8BD8001
+        EXPORT  |_clib_entermodule|
+|_clib_entermodule|
+        DCD     &E28F0018
+        DCD     &E1A0800C
+        DCD     &E3E0C000
+        DCD     &E59F6020
+        DCD     &E3560000
+        DCD     &3A06A01
+        DCD     &15966000
+        B       |_kernel_entermodule|
+        DCD     |Image$$RO$$Base|
+        DCD     |RTSK$$Data$$Base|
+        DCD     |RTSK$$Data$$Limit|
+        DCD     |Image$$RW$$Limit|
+        DCD     |Stub$$Init$$Base|
+        DCD     |__root_stack_size|
+        DCD     |_kernel_init_flags|
+        DCD     &800E85
+        DCD     |__RelocCode|
+        DCD     |Image$$RW$$Base|
+        DCD     |Image$$ZI$$Base|
+        DCD     |Image$$RO$$Base|
+        DCD     |C$$ctorvec$$Base|
+        DCD     |C$$ctorvec$$Limit|
+        DCD     |C$$dtorvec$$Base|
+        DCD     |C$$dtorvec$$Limit|
+        DCD     |RTSK$$Data|
+        AREA    |RTSK$$Data|, DATA, READONLY
+        EXPORT  |__rtskBase|
+|__rtskBase|
+        DCD     &54
+        DCD     |C$$code$$Base|
+        DCD     |C$$code$$Limit|
+        DCD     |C$$code|
+        DCD     |__main|
+        DCD     &0
+        DCD     |TrapHandler|
+        DCD     |UncaughtTrapHandler|
+        DCD     |EventHandler|
+        DCD     |UnhandledEventHandler|
+        DCD     &0
+        DCD     &0
+        DCD     &0
+        DCD     |C$$ctor$$Base|
+        DCD     |C$$ctor$$Limit|
+        DCD     |C$$dtor$$Base|
+        DCD     |C$$dtor$$Limit|
+        DCD     |C$$ctorvec$$Base|
+        DCD     |C$$ctorvec$$Limit|
+        DCD     |C$$dtorvec$$Base|
+        DCD     |C$$dtorvec$$Limit|
+        AREA    |C$$code|, CODE, READONLY
+        DCD     &43
+        EXPORT  |__main|
+|__main|
+        DCD     &E59F2040
+        DCD     &E51A1218
+        DCD     &E0822001
+        DCD     &E3A01001
+        DCD     &E5C21000
+        DCD     &E52DE004
+        BL      |_clib_initialise|
+        DCD     &E59F0028
+        DCD     &E3500000
+        DCD     &128F0000
+        DCD     &E49DF004
+        DCD     &E1A0C00D
+        DCD     &E92DD800
+        DCD     &E24CB004
+        BL      |_kernel_command_string|
+        DCD     &E59F1008
+        BL      |_main|
+        DCD     &E91BA800
+        DCD     |Stub$$Data| + &115
+        DCD     |main|
+        AREA    |Stub$$Init|, CODE, READONLY
+        DCD     &1
+        DCD     |Stub$$Entries|
+        DCD     |Stub$$Entries.C0|
+        DCD     |Stub$$Data|
+        DCD     |Stub$$Data| + &31C
+        DCD     &2
+        DCD     |TrapHandler|
+        DCD     |Stub$$Entries.464|
+        DCD     |Stub$$Data| + &31C
+        DCD     |Stub$$Data| + &E64
+        AREA    |Stub$$InitEnd|, CODE, READONLY
+        DCD     &FFFFFFFF
+        AREA    |Stub$$Entries|, CODE, READONLY
+        EXPORT  |_kernel_init|
+|_kernel_init|
+        MOV     pc, #0
+        EXPORT  |_kernel_exit|
+|_kernel_exit|
+        MOV     pc, #0
+        EXPORT  |_kernel_setreturncode|
+|_kernel_setreturncode|
+        MOV     pc, #0
+        EXPORT  |_kernel_exittraphandler|
+|_kernel_exittraphandler|
+        MOV     pc, #0
+        EXPORT  |_kernel_unwind|
+|_kernel_unwind|
+        MOV     pc, #0
+        EXPORT  |_kernel_procname|
+|_kernel_procname|
+        MOV     pc, #0
+        EXPORT  |_kernel_language|
+|_kernel_language|
+        MOV     pc, #0
+        EXPORT  |_kernel_command_string|
+|_kernel_command_string|
+        MOV     pc, #0
+        EXPORT  |_kernel_hostos|
+|_kernel_hostos|
+        MOV     pc, #0
+        EXPORT  |_kernel_swi|
+|_kernel_swi|
+        MOV     pc, #0
+        EXPORT  |_kernel_osbyte|
+|_kernel_osbyte|
+        MOV     pc, #0
+        EXPORT  |_kernel_osrdch|
+|_kernel_osrdch|
+        MOV     pc, #0
+        EXPORT  |_kernel_oswrch|
+|_kernel_oswrch|
+        MOV     pc, #0
+        EXPORT  |_kernel_osbget|
+|_kernel_osbget|
+        MOV     pc, #0
+        EXPORT  |_kernel_osbput|
+|_kernel_osbput|
+        MOV     pc, #0
+        EXPORT  |_kernel_osgbpb|
+|_kernel_osgbpb|
+        MOV     pc, #0
+        EXPORT  |_kernel_osword|
+|_kernel_osword|
+        MOV     pc, #0
+        EXPORT  |_kernel_osfind|
+|_kernel_osfind|
+        MOV     pc, #0
+        EXPORT  |_kernel_osfile|
+|_kernel_osfile|
+        MOV     pc, #0
+        EXPORT  |_kernel_osargs|
+|_kernel_osargs|
+        MOV     pc, #0
+        EXPORT  |_kernel_oscli|
+|_kernel_oscli|
+        MOV     pc, #0
+        EXPORT  |_kernel_last_oserror|
+|_kernel_last_oserror|
+        MOV     pc, #0
+        EXPORT  |_kernel_system|
+|_kernel_system|
+        MOV     pc, #0
+        EXPORT  |_kernel_getenv|
+|_kernel_getenv|
+        MOV     pc, #0
+        EXPORT  |_kernel_setenv|
+|_kernel_setenv|
+        MOV     pc, #0
+        EXPORT  |_kernel_register_allocs|
+|_kernel_register_allocs|
+        MOV     pc, #0
+        EXPORT  |_kernel_alloc|
+|_kernel_alloc|
+        MOV     pc, #0
+        EXPORT  |_kernel_stkovf_split_0frame|
+|_kernel_stkovf_split_0frame|
+        MOV     pc, #0
+        EXPORT  |_kernel_stkovf_split|
+|_kernel_stkovf_split|
+        MOV     pc, #0
+        EXPORT  |_kernel_stkovf_copyargs|
+|_kernel_stkovf_copyargs|
+        MOV     pc, #0
+        EXPORT  |_kernel_stkovf_copy0args|
+|_kernel_stkovf_copy0args|
+        MOV     pc, #0
+        EXPORT  |_kernel_udiv|
+|_kernel_udiv|
+        MOV     pc, #0
+        EXPORT  |_kernel_urem|
+|_kernel_urem|
+        MOV     pc, #0
+        EXPORT  |_kernel_udiv10|
+|_kernel_udiv10|
+        EXPORT  |__rt_udiv10|
+|__rt_udiv10|
+        MOV     pc, #0
+        EXPORT  |_kernel_sdiv|
+|_kernel_sdiv|
+        MOV     pc, #0
+        EXPORT  |_kernel_srem|
+|_kernel_srem|
+        MOV     pc, #0
+        EXPORT  |_kernel_sdiv10|
+|_kernel_sdiv10|
+        EXPORT  |__rt_sdiv10|
+|__rt_sdiv10|
+        MOV     pc, #0
+        EXPORT  |_kernel_fpavailable|
+|_kernel_fpavailable|
+        MOV     pc, #0
+        EXPORT  |_kernel_moduleinit|
+|_kernel_moduleinit|
+        MOV     pc, #0
+        EXPORT  |_kernel_irqs_on|
+|_kernel_irqs_on|
+        MOV     pc, #0
+        EXPORT  |_kernel_irqs_off|
+|_kernel_irqs_off|
+        MOV     pc, #0
+        EXPORT  |_kernel_irqs_disabled|
+|_kernel_irqs_disabled|
+        MOV     pc, #0
+        EXPORT  |_kernel_entermodule|
+|_kernel_entermodule|
+        MOV     pc, #0
+        EXPORT  |_kernel_escape_seen|
+|_kernel_escape_seen|
+        MOV     pc, #0
+        EXPORT  |_kernel_current_stack_chunk|
+|_kernel_current_stack_chunk|
+        MOV     pc, #0
+        EXPORT  |_kernel_swi_c|
+|_kernel_swi_c|
+        MOV     pc, #0
+        EXPORT  |_kernel_register_slotextend|
+|_kernel_register_slotextend|
+        MOV     pc, #0
+        EXPORT  |_kernel_raise_error|
+|_kernel_raise_error|
+        MOV     pc, #0
+|Stub$$Entries.C0|
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        EXPORT  |TrapHandler|
+|TrapHandler|
+        MOV     pc, #0
+        EXPORT  |UncaughtTrapHandler|
+|UncaughtTrapHandler|
+        MOV     pc, #0
+        EXPORT  |EventHandler|
+|EventHandler|
+        MOV     pc, #0
+        EXPORT  |UnhandledEventHandler|
+|UnhandledEventHandler|
+        MOV     pc, #0
+        EXPORT  |x$stack_overflow|
+|x$stack_overflow|
+        EXPORT  |__rt_stkovf_split_small|
+|__rt_stkovf_split_small|
+        MOV     pc, #0
+        EXPORT  |x$stack_overflow_1|
+|x$stack_overflow_1|
+        EXPORT  |__rt_stkovf_split_big|
+|__rt_stkovf_split_big|
+        MOV     pc, #0
+        EXPORT  |x$udivide|
+|x$udivide|
+        EXPORT  |__rt_udiv|
+|__rt_udiv|
+        MOV     pc, #0
+        EXPORT  |x$uremainder|
+|x$uremainder|
+        MOV     pc, #0
+        EXPORT  |x$divide|
+|x$divide|
+        EXPORT  |__rt_sdiv|
+|__rt_sdiv|
+        MOV     pc, #0
+        EXPORT  |x$divtest|
+|x$divtest|
+        EXPORT  |__rt_divtest|
+|__rt_divtest|
+        MOV     pc, #0
+        EXPORT  |x$remainder|
+|x$remainder|
+        MOV     pc, #0
+        EXPORT  |x$multiply|
+|x$multiply|
+        MOV     pc, #0
+        EXPORT  |_rd1chk|
+|_rd1chk|
+        EXPORT  |__rt_rd1chk|
+|__rt_rd1chk|
+        MOV     pc, #0
+        EXPORT  |_rd2chk|
+|_rd2chk|
+        EXPORT  |__rt_rd2chk|
+|__rt_rd2chk|
+        MOV     pc, #0
+        EXPORT  |_rd4chk|
+|_rd4chk|
+        EXPORT  |__rt_rd4chk|
+|__rt_rd4chk|
+        MOV     pc, #0
+        EXPORT  |_wr1chk|
+|_wr1chk|
+        EXPORT  |__rt_wr1chk|
+|__rt_wr1chk|
+        MOV     pc, #0
+        EXPORT  |_wr2chk|
+|_wr2chk|
+        EXPORT  |__rt_wr2chk|
+|__rt_wr2chk|
+        MOV     pc, #0
+        EXPORT  |_wr4chk|
+|_wr4chk|
+        EXPORT  |__rt_wr4chk|
+|__rt_wr4chk|
+        MOV     pc, #0
+        EXPORT  |_main|
+|_main|
+        MOV     pc, #0
+        EXPORT  |_exit|
+|_exit|
+        MOV     pc, #0
+        EXPORT  |_clib_initialise|
+|_clib_initialise|
+        MOV     pc, #0
+        EXPORT  |_backtrace|
+|_backtrace|
+        MOV     pc, #0
+        EXPORT  |_count|
+|_count|
+        MOV     pc, #0
+        EXPORT  |_count1|
+|_count1|
+        MOV     pc, #0
+        EXPORT  |_stfp|
+|_stfp|
+        MOV     pc, #0
+        EXPORT  |_ldfp|
+|_ldfp|
+        MOV     pc, #0
+        EXPORT  |__clib__printf|
+|__clib__printf|
+        MOV     pc, #0
+        EXPORT  |__clib__fprintf|
+|__clib__fprintf|
+        MOV     pc, #0
+        EXPORT  |__clib__sprintf|
+|__clib__sprintf|
+        MOV     pc, #0
+        EXPORT  |clock|
+|clock|
+        MOV     pc, #0
+        EXPORT  |__clib_difftime|
+|__clib_difftime|
+        MOV     pc, #0
+        EXPORT  |mktime|
+|mktime|
+        MOV     pc, #0
+        EXPORT  |time|
+|time|
+        MOV     pc, #0
+        EXPORT  |asctime|
+|asctime|
+        MOV     pc, #0
+        EXPORT  |ctime|
+|ctime|
+        MOV     pc, #0
+        EXPORT  |gmtime|
+|gmtime|
+        MOV     pc, #0
+        EXPORT  |localtime|
+|localtime|
+        MOV     pc, #0
+        EXPORT  |strftime|
+|strftime|
+        MOV     pc, #0
+        EXPORT  |memcpy|
+|memcpy|
+        MOV     pc, #0
+        EXPORT  |memmove|
+|memmove|
+        MOV     pc, #0
+        EXPORT  |strcpy|
+|strcpy|
+        MOV     pc, #0
+        EXPORT  |strncpy|
+|strncpy|
+        MOV     pc, #0
+        EXPORT  |strcat|
+|strcat|
+        MOV     pc, #0
+        EXPORT  |strncat|
+|strncat|
+        MOV     pc, #0
+        EXPORT  |memcmp|
+|memcmp|
+        MOV     pc, #0
+        EXPORT  |strcmp|
+|strcmp|
+        MOV     pc, #0
+        EXPORT  |strncmp|
+|strncmp|
+        MOV     pc, #0
+        EXPORT  |memchr|
+|memchr|
+        MOV     pc, #0
+        EXPORT  |strchr|
+|strchr|
+        MOV     pc, #0
+        EXPORT  |strcspn|
+|strcspn|
+        MOV     pc, #0
+        EXPORT  |strpbrk|
+|strpbrk|
+        MOV     pc, #0
+        EXPORT  |strrchr|
+|strrchr|
+        MOV     pc, #0
+        EXPORT  |strspn|
+|strspn|
+        MOV     pc, #0
+        EXPORT  |strstr|
+|strstr|
+        MOV     pc, #0
+        EXPORT  |strtok|
+|strtok|
+        MOV     pc, #0
+        EXPORT  |memset|
+|memset|
+        MOV     pc, #0
+        EXPORT  |strerror|
+|strerror|
+        MOV     pc, #0
+        EXPORT  |strlen|
+|strlen|
+        MOV     pc, #0
+        EXPORT  |__clib_atof|
+|__clib_atof|
+        MOV     pc, #0
+        EXPORT  |atoi|
+|atoi|
+        MOV     pc, #0
+        EXPORT  |atol|
+|atol|
+        MOV     pc, #0
+        EXPORT  |__clib_strtod|
+|__clib_strtod|
+        MOV     pc, #0
+        EXPORT  |strtol|
+|strtol|
+        MOV     pc, #0
+        EXPORT  |strtoul|
+|strtoul|
+        MOV     pc, #0
+        EXPORT  |rand|
+|rand|
+        MOV     pc, #0
+        EXPORT  |srand|
+|srand|
+        MOV     pc, #0
+        EXPORT  |calloc|
+|calloc|
+        MOV     pc, #0
+        EXPORT  |free|
+|free|
+        MOV     pc, #0
+        EXPORT  |malloc|
+|malloc|
+        MOV     pc, #0
+        EXPORT  |realloc|
+|realloc|
+        MOV     pc, #0
+        EXPORT  |__clib_abort|
+|__clib_abort|
+        MOV     pc, #0
+        EXPORT  |__clib_atexit|
+|__clib_atexit|
+        MOV     pc, #0
+        EXPORT  |exit|
+|exit|
+        MOV     pc, #0
+        EXPORT  |getenv|
+|getenv|
+        MOV     pc, #0
+        EXPORT  |system|
+|system|
+        MOV     pc, #0
+        EXPORT  |bsearch|
+|bsearch|
+        MOV     pc, #0
+        EXPORT  |qsort|
+|qsort|
+        MOV     pc, #0
+        EXPORT  |abs|
+|abs|
+        MOV     pc, #0
+        EXPORT  |div|
+|div|
+        MOV     pc, #0
+        EXPORT  |labs|
+|labs|
+        MOV     pc, #0
+        EXPORT  |ldiv|
+|ldiv|
+        MOV     pc, #0
+        EXPORT  |remove|
+|remove|
+        MOV     pc, #0
+        EXPORT  |rename|
+|rename|
+        MOV     pc, #0
+        EXPORT  |tmpfile|
+|tmpfile|
+        MOV     pc, #0
+        EXPORT  |__old_tmpnam|
+|__old_tmpnam|
+        MOV     pc, #0
+        EXPORT  |fclose|
+|fclose|
+        MOV     pc, #0
+        EXPORT  |fflush|
+|fflush|
+        MOV     pc, #0
+        EXPORT  |fopen|
+|fopen|
+        MOV     pc, #0
+        EXPORT  |freopen|
+|freopen|
+        MOV     pc, #0
+        EXPORT  |setbuf|
+|setbuf|
+        MOV     pc, #0
+        EXPORT  |setvbuf|
+|setvbuf|
+        MOV     pc, #0
+        EXPORT  |__clib_printf|
+|__clib_printf|
+        MOV     pc, #0
+        EXPORT  |__clib_fprintf|
+|__clib_fprintf|
+        MOV     pc, #0
+        EXPORT  |__clib_sprintf|
+|__clib_sprintf|
+        MOV     pc, #0
+        EXPORT  |__clib_scanf|
+|__clib_scanf|
+        MOV     pc, #0
+        EXPORT  |__clib_fscanf|
+|__clib_fscanf|
+        MOV     pc, #0
+        EXPORT  |__clib_sscanf|
+|__clib_sscanf|
+        MOV     pc, #0
+        EXPORT  |__clib_vprintf|
+|__clib_vprintf|
+        MOV     pc, #0
+        EXPORT  |__clib_vfprintf|
+|__clib_vfprintf|
+        MOV     pc, #0
+        EXPORT  |__clib_vsprintf|
+|__clib_vsprintf|
+        MOV     pc, #0
+        EXPORT  |__clib__vfprintf|
+|__clib__vfprintf|
+        MOV     pc, #0
+        EXPORT  |fgetc|
+|fgetc|
+        MOV     pc, #0
+        EXPORT  |fgets|
+|fgets|
+        MOV     pc, #0
+        EXPORT  |fputc|
+|fputc|
+        MOV     pc, #0
+        EXPORT  |fputs|
+|fputs|
+        MOV     pc, #0
+        EXPORT  |__filbuf|
+|__filbuf|
+        MOV     pc, #0
+        EXPORT  |getc|
+|getc|
+        MOV     pc, #0
+        EXPORT  |getchar|
+|getchar|
+        MOV     pc, #0
+        EXPORT  |gets|
+|gets|
+        MOV     pc, #0
+        EXPORT  |__flsbuf|
+|__flsbuf|
+        MOV     pc, #0
+        EXPORT  |putc|
+|putc|
+        MOV     pc, #0
+        EXPORT  |putchar|
+|putchar|
+        MOV     pc, #0
+        EXPORT  |puts|
+|puts|
+        MOV     pc, #0
+        EXPORT  |ungetc|
+|ungetc|
+        MOV     pc, #0
+        EXPORT  |fread|
+|fread|
+        MOV     pc, #0
+        EXPORT  |fwrite|
+|fwrite|
+        MOV     pc, #0
+        EXPORT  |fgetpos|
+|fgetpos|
+        MOV     pc, #0
+        EXPORT  |fseek|
+|fseek|
+        EXPORT  |_fseeko|
+|_fseeko|
+        MOV     pc, #0
+        EXPORT  |fsetpos|
+|fsetpos|
+        MOV     pc, #0
+        EXPORT  |ftell|
+|ftell|
+        EXPORT  |_ftello|
+|_ftello|
+        MOV     pc, #0
+        EXPORT  |rewind|
+|rewind|
+        MOV     pc, #0
+        EXPORT  |clearerr|
+|clearerr|
+        MOV     pc, #0
+        EXPORT  |feof|
+|feof|
+        MOV     pc, #0
+        EXPORT  |ferror|
+|ferror|
+        MOV     pc, #0
+        EXPORT  |perror|
+|perror|
+        MOV     pc, #0
+        EXPORT  |__ignore_signal_handler|
+|__ignore_signal_handler|
+        MOV     pc, #0
+        EXPORT  |__default_signal_handler|
+|__default_signal_handler|
+        MOV     pc, #0
+        EXPORT  |__error_signal_marker|
+|__error_signal_marker|
+        MOV     pc, #0
+        EXPORT  |signal|
+|signal|
+        MOV     pc, #0
+        EXPORT  |raise|
+|raise|
+        MOV     pc, #0
+        EXPORT  |setjmp|
+|setjmp|
+        MOV     pc, #0
+        EXPORT  |longjmp|
+|longjmp|
+        MOV     pc, #0
+        EXPORT  |__clib_acos|
+|__clib_acos|
+        MOV     pc, #0
+        EXPORT  |__clib_asin|
+|__clib_asin|
+        MOV     pc, #0
+        EXPORT  |__clib_atan|
+|__clib_atan|
+        MOV     pc, #0
+        EXPORT  |__clib_atan2|
+|__clib_atan2|
+        MOV     pc, #0
+        EXPORT  |__clib_cos|
+|__clib_cos|
+        MOV     pc, #0
+        EXPORT  |__clib_sin|
+|__clib_sin|
+        MOV     pc, #0
+        EXPORT  |__clib_tan|
+|__clib_tan|
+        MOV     pc, #0
+        EXPORT  |__clib_cosh|
+|__clib_cosh|
+        MOV     pc, #0
+        EXPORT  |__clib_sinh|
+|__clib_sinh|
+        MOV     pc, #0
+        EXPORT  |__clib_tanh|
+|__clib_tanh|
+        MOV     pc, #0
+        EXPORT  |__clib_exp|
+|__clib_exp|
+        MOV     pc, #0
+        EXPORT  |__clib_frexp|
+|__clib_frexp|
+        MOV     pc, #0
+        EXPORT  |__clib_ldexp|
+|__clib_ldexp|
+        MOV     pc, #0
+        EXPORT  |__clib_log|
+|__clib_log|
+        MOV     pc, #0
+        EXPORT  |__clib_log10|
+|__clib_log10|
+        MOV     pc, #0
+        EXPORT  |__clib_modf|
+|__clib_modf|
+        MOV     pc, #0
+        EXPORT  |__clib_pow|
+|__clib_pow|
+        MOV     pc, #0
+        EXPORT  |__clib_sqrt|
+|__clib_sqrt|
+        MOV     pc, #0
+        EXPORT  |__clib_ceil|
+|__clib_ceil|
+        MOV     pc, #0
+        EXPORT  |__clib_fabs|
+|__clib_fabs|
+        MOV     pc, #0
+        EXPORT  |__clib_floor|
+|__clib_floor|
+        MOV     pc, #0
+        EXPORT  |__clib_fmod|
+|__clib_fmod|
+        MOV     pc, #0
+        EXPORT  |setlocale|
+|setlocale|
+        MOV     pc, #0
+        EXPORT  |isalnum|
+|isalnum|
+        MOV     pc, #0
+        EXPORT  |isalpha|
+|isalpha|
+        MOV     pc, #0
+        EXPORT  |iscntrl|
+|iscntrl|
+        MOV     pc, #0
+        EXPORT  |isdigit|
+|isdigit|
+        MOV     pc, #0
+        EXPORT  |isgraph|
+|isgraph|
+        MOV     pc, #0
+        EXPORT  |islower|
+|islower|
+        MOV     pc, #0
+        EXPORT  |isprint|
+|isprint|
+        MOV     pc, #0
+        EXPORT  |ispunct|
+|ispunct|
+        MOV     pc, #0
+        EXPORT  |isspace|
+|isspace|
+        MOV     pc, #0
+        EXPORT  |isupper|
+|isupper|
+        MOV     pc, #0
+        EXPORT  |isxdigit|
+|isxdigit|
+        MOV     pc, #0
+        EXPORT  |tolower|
+|tolower|
+        MOV     pc, #0
+        EXPORT  |toupper|
+|toupper|
+        MOV     pc, #0
+        EXPORT  |__assert|
+|__assert|
+        MOV     pc, #0
+        EXPORT  |_memcpy|
+|_memcpy|
+        MOV     pc, #0
+        EXPORT  |_memset|
+|_memset|
+        MOV     pc, #0
+        EXPORT  |localeconv|
+|localeconv|
+        MOV     pc, #0
+        EXPORT  |mblen|
+|mblen|
+        MOV     pc, #0
+        EXPORT  |mbtowc|
+|mbtowc|
+        MOV     pc, #0
+        EXPORT  |wctomb|
+|wctomb|
+        MOV     pc, #0
+        EXPORT  |mbstowcs|
+|mbstowcs|
+        MOV     pc, #0
+        EXPORT  |wcstombs|
+|wcstombs|
+        MOV     pc, #0
+        EXPORT  |strxfrm|
+|strxfrm|
+        MOV     pc, #0
+        EXPORT  |strcoll|
+|strcoll|
+        MOV     pc, #0
+        EXPORT  |_clib_finalisemodule|
+|_clib_finalisemodule|
+        MOV     pc, #0
+        EXPORT  |_clib_version|
+|_clib_version|
+        MOV     pc, #0
+        EXPORT  |_CLib_Finalise|
+|_CLib_Finalise|
+        MOV     pc, #0
+        EXPORT  |tmpnam|
+|tmpnam|
+        MOV     pc, #0
+        EXPORT  |_swi|
+|_swi|
+        MOV     pc, #0
+        EXPORT  |_swix|
+|_swix|
+        MOV     pc, #0
+|Stub$$Entries.464|
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        AREA    |Stub$$Data|, DATA, NOINIT
+        %       704
+        EXPORT  |_swp_available|
+|_swp_available|
+        %       32
+        EXPORT  |disable_stack_extension|
+|disable_stack_extension|
+        %       60
+        EXPORT  |__errno|
+|__errno|
+        %       4
+        EXPORT  |__iob|
+|__iob|
+        %       640
+        EXPORT  |_interrupts_off|
+|_interrupts_off|
+        %       12
+        EXPORT  |__ctype|
+|__ctype|
+        %       256
+        EXPORT  |__huge_val|
+|__huge_val|
+        %       16
+        EXPORT  |__c_language_desc|
+|__c_language_desc|
+        %       1960
+        END

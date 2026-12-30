@@ -1,0 +1,16 @@
+150 flowers, 12 networks, 100 loops, 3 worker cores
+core 0: 1797 cs
+network 1: 102 of 150 right
+network 2: 100 of 150 right
+network 3: 110 of 150 right
+network 4: 102 of 150 right
+network 5: 105 of 150 right
+network 6: 50 of 150 right
+network 7: 101 of 150 right
+network 8: 105 of 150 right
+network 9: 101 of 150 right
+network 10: 101 of 150 right
+network 11: 100 of 150 right
+network 12: 105 of 150 right
+best 110 (73.3%)
+done

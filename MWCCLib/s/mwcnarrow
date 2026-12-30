@@ -1,0 +1,28 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; What <math.h>'s fpclassify, isnan, signbit and copysignf call for a float. It comes as one word, in r0
+; (__caller_narrow), not widened to a double. Whole-number instructions only, so for every machine.
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY, ALIGN=3
+        EXPORT  |__fpclassifyf|
+|__fpclassifyf|
+        BICS    r0, r0, #&80000000
+        MOVEQ   pc, lr                  ; 0: zero
+        CMP     r0, #&00800000
+        MOVCC   r0, #1                  ; subnormal
+        MOVCC   pc, lr
+        MOV     r0, r0, LSL #1
+        CMP     r0, #&FF000000
+        MOVCC   r0, #2                  ; normal
+        MOVEQ   r0, #3                  ; infinite
+        MOVHI   r0, #4                  ; not a number
+        MOV     pc, lr
+        EXPORT  |__signbitf|
+|__signbitf|
+        MOV     r0, r0, LSR #31
+        MOV     pc, lr
+        EXPORT  |__copysignf|
+|__copysignf|
+        BIC     r0, r0, #&80000000
+        AND     r1, r1, #&80000000
+        ORR     r0, r0, r1
+        MOV     pc, lr
+        END

@@ -1,0 +1,40 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; A run-time system of our own beside C's, so that CLib calls __mwc_start before main and
+; __mwc_stop at the end. (C$$ctorvec would do it too, but not with every version of the
+; DDE's stubs.) Every part of MWCCLib asks for this one.
+        IMPORT  |__mwc_start|
+        IMPORT  |__mwc_stop|
+        EXPORT  |__mwc_ctor|
+        AREA    |C$$code$$MWCStart|, CODE, READONLY
+name    DCB     "MWCCLib", 0
+        ALIGN
+; Where the tables of routines and what they become are (s.mwcf..., s.mwxf..., s.mwxroute), for c.mwcinit
+        IMPORT  |MWC$$Old$$Base|
+        IMPORT  |MWC$$Old$$Limit|
+        EXPORT  |__mwc_table|
+|__mwc_table|
+        DCD     |MWC$$Old$$Base|
+        DCD     |MWC$$Old$$Limit|
+        IMPORT  |MWC$$XOld$$Base|
+        IMPORT  |MWC$$XOld$$Limit|
+        DCD     |MWC$$XOld$$Base|
+        DCD     |MWC$$XOld$$Limit|
+        IMPORT  |MWC$$Route$$Base|
+        IMPORT  |MWC$$Route$$Limit|
+        DCD     |MWC$$Route$$Base|
+        DCD     |MWC$$Route$$Limit|
+; (an empty pair in each, so that they exist)
+        AREA    |MWC$$Old|, DATA, READONLY
+        DCD     0, 0
+        AREA    |MWC$$XOld|, DATA, READONLY
+        DCD     0, 0
+        AREA    |MWC$$Route|, DATA, READONLY
+        DCD     0, 0
+        AREA    |RTSK$$Data|, DATA, READONLY
+|__mwc_ctor|
+        DCD     24                      ; size
+        DCD     0, 0                    ; code base and limit
+        DCD     name
+        DCD     |__mwc_start|
+        DCD     |__mwc_stop|
+        END

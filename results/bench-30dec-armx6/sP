@@ -1,0 +1,80 @@
+loop 9.2
+0|add|20.6
+0|subtract|20.6
+0|multiply|22.9
+0|divide|45.6
+0|compare|17.6
+0|float add|50.4
+0|int to double|10.4
+0|double to int|10.4
+0|long long to double|20.6
+0|double to long long|67.1
+0|double to float|15.8
+1|acos|5941.7
+1|asin|6094.3
+1|atan|5483.9
+1|cos|3652.9
+1|sin|3500.3
+1|tan|4263.2
+1|acosh|6094.3
+1|asinh|10671.9
+1|atanh|7315.0
+1|cosh|4110.6
+1|sinh|3652.9
+1|tanh|4110.6
+1|exp|3958.0
+1|exp2|4263.2
+1|expm1|868.1
+1|log|5789.1
+1|log10|5636.5
+1|log1p|5789.1
+1|log2|5789.1
+1|logb|40.8
+1|cbrt|9756.4
+1|fabs|6.9
+1|sqrt|33.7
+1|erf|12503.0
+1|erfc|13113.3
+1|lgamma|13418.5
+1|tgamma|18301.3
+1|ceil|55.1
+1|floor|62.3
+1|nearbyint|52.8
+1|rint|42.0
+1|round|100.4
+1|trunc|48.0
+1|atan2|6552.0
+1|hypot|4263.2
+1|pow|9756.4
+1|fmod|238.7
+1|remainder|152.9
+1|copysign|12.8
+1|nextafter|64.7
+1|fdim|57.5
+1|fmax|48.0
+1|fmin|45.6
+1|ldexp|95.7
+1|scalbn|36.1
+1|frexp|48.0
+1|modf|69.4
+1|remquo|601.1
+1|fma|419.9
+1|ilogb|20.6
+1|lrint|79.0
+1|lround|172.0
+1|llrint|162.4
+1|llround|181.5
+1|sinf|3805.5
+1|cosf|3958.0
+1|tanf|4568.4
+1|expf|4263.2
+1|logf|5789.1
+1|sqrtf|3042.5
+1|atanf|7315.0
+1|powf|10061.6
+1|isnan|15.2
+2|sprintf %g|2355.9
+2|sprintf %.15g|2584.8
+2|sprintf %d|810.9
+2|strtod|3347.7
+2|sscanf %lf|3347.7

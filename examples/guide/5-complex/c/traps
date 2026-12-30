@@ -1,0 +1,14 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+/* What cc 5.97 does with /softfp: each pair should print the same thing twice */
+#include <stdio.h>
+#include <complex.h>
+static void show (const char *what, double complex wrong, double complex right)
+{ printf ("%-26s %g%+gi, should be %g%+gi\n", what, creal (wrong), cimag (wrong), creal (right), cimag (right)); }
+int main (void)
+{
+  volatile double x = 3, y = 4;
+  double complex z = CMPLX (x, y);
+  show ("-z", -z, z * -1);
+  show ("x - I * y", x - I * y, CMPLX (x, -y));
+  return 0;
+}

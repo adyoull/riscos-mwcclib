@@ -1,0 +1,262 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/fallback.py. Do not edit.
+; For machines without VFPv3 (Iyonix, Risc PC, Pi 1): what s.mwcexp's routines become there:
+; whole-number sums (s.mwcsoft), and CLib's own functions, which use FPA. A double is in a register pair as FPA has it in memory. The table at the end pairs each
+; routine with the one here; c.mwcinit puts a branch at the start of each if they're needed.
+        AREA    |C$$code$$MWCOld|, CODE, READONLY
+        IMPORT  |__clib_acosh|
+        IMPORT  |__clib_acoshf|
+        IMPORT  |__clib_asinh|
+        IMPORT  |__clib_asinhf|
+        IMPORT  |__clib_atanh|
+        IMPORT  |__clib_atanhf|
+        IMPORT  |__clib_cosh|
+        IMPORT  |__clib_coshf|
+        IMPORT  |__clib_exp|
+        IMPORT  |__clib_exp2|
+        IMPORT  |__clib_exp2f|
+        IMPORT  |__clib_expf|
+        IMPORT  |__clib_expm1|
+        IMPORT  |__clib_expm1f|
+        IMPORT  |__clib_log|
+        IMPORT  |__clib_log10|
+        IMPORT  |__clib_log10f|
+        IMPORT  |__clib_log1p|
+        IMPORT  |__clib_log1pf|
+        IMPORT  |__clib_log2|
+        IMPORT  |__clib_logf|
+        IMPORT  |__clib_pow|
+        IMPORT  |__clib_powf|
+        IMPORT  |__clib_sinh|
+        IMPORT  |__clib_sinhf|
+        IMPORT  |__clib_tanh|
+        IMPORT  |__clib_tanhf|
+|o$exp|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_exp|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$expf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_expf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$log|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_log|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$logf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_logf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$log10|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_log10|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$log10f|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_log10f|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$pow|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_pow|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$powf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_powf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$sinh|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_sinh|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$sinhf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_sinhf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$cosh|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_cosh|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$coshf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_coshf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$tanh|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_tanh|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$tanhf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_tanhf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$exp2|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_exp2|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$exp2f|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_exp2f|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$expm1|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_expm1|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$expm1f|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_expm1f|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$log2|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_log2|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$log2f|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_log2|
+        MVFS    f0, f0
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$log1p|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_log1p|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$log1pf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_log1pf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$asinh|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_asinh|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$asinhf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_asinhf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$acosh|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_acosh|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$acoshf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_acoshf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$atanh|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_atanh|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$atanhf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_atanhf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+        AREA    |MWC$$Old|, DATA, READONLY
+        EXPORT  |__mwc_old_exp|
+|__mwc_old_exp|
+        IMPORT  |__mwc_exp|
+        DCD     |__mwc_exp|, |o$exp|
+        IMPORT  |__mwc_expf|
+        DCD     |__mwc_expf|, |o$expf|
+        IMPORT  |__mwc_log|
+        DCD     |__mwc_log|, |o$log|
+        IMPORT  |__mwc_logf|
+        DCD     |__mwc_logf|, |o$logf|
+        IMPORT  |__mwc_log10|
+        DCD     |__mwc_log10|, |o$log10|
+        IMPORT  |__mwc_log10f|
+        DCD     |__mwc_log10f|, |o$log10f|
+        IMPORT  |__mwc_pow|
+        DCD     |__mwc_pow|, |o$pow|
+        IMPORT  |__mwc_powf|
+        DCD     |__mwc_powf|, |o$powf|
+        IMPORT  |__mwc_sinh|
+        DCD     |__mwc_sinh|, |o$sinh|
+        IMPORT  |__mwc_sinhf|
+        DCD     |__mwc_sinhf|, |o$sinhf|
+        IMPORT  |__mwc_cosh|
+        DCD     |__mwc_cosh|, |o$cosh|
+        IMPORT  |__mwc_coshf|
+        DCD     |__mwc_coshf|, |o$coshf|
+        IMPORT  |__mwc_tanh|
+        DCD     |__mwc_tanh|, |o$tanh|
+        IMPORT  |__mwc_tanhf|
+        DCD     |__mwc_tanhf|, |o$tanhf|
+        IMPORT  |__mwc_exp2|
+        DCD     |__mwc_exp2|, |o$exp2|
+        IMPORT  |__mwc_exp2f|
+        DCD     |__mwc_exp2f|, |o$exp2f|
+        IMPORT  |__mwc_expm1|
+        DCD     |__mwc_expm1|, |o$expm1|
+        IMPORT  |__mwc_expm1f|
+        DCD     |__mwc_expm1f|, |o$expm1f|
+        IMPORT  |__mwc_log2|
+        DCD     |__mwc_log2|, |o$log2|
+        IMPORT  |__mwc_log2f|
+        DCD     |__mwc_log2f|, |o$log2f|
+        IMPORT  |__mwc_log1p|
+        DCD     |__mwc_log1p|, |o$log1p|
+        IMPORT  |__mwc_log1pf|
+        DCD     |__mwc_log1pf|, |o$log1pf|
+        IMPORT  |__mwc_asinh|
+        DCD     |__mwc_asinh|, |o$asinh|
+        IMPORT  |__mwc_asinhf|
+        DCD     |__mwc_asinhf|, |o$asinhf|
+        IMPORT  |__mwc_acosh|
+        DCD     |__mwc_acosh|, |o$acosh|
+        IMPORT  |__mwc_acoshf|
+        DCD     |__mwc_acoshf|, |o$acoshf|
+        IMPORT  |__mwc_atanh|
+        DCD     |__mwc_atanh|, |o$atanh|
+        IMPORT  |__mwc_atanhf|
+        DCD     |__mwc_atanhf|, |o$atanhf|
+        END

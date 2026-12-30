@@ -1,0 +1,43 @@
+| Copyright (c) 2026 Andrew Youll. MIT licence. Builds the MWCCLib developer guide's worked examples.
+| Run the DDE's !SetPaths first, and set MWCCLib$Path (with a dot on the end).
+Set MWCGuide$Dir <Obey$Dir>
+WimpSlot -min 8000K -max 8000K
+| A: CLib (FPA). P: -DMWC_FPA. F: Fast
+Dir <MWCGuide$Dir>.1-first
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.firstA c.first
+link -aif -o firstA o.firstA C:o.stubs
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.firstF c.first
+link -aif -o firstF o.firstF MWCCLib:o.MWCCLib
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.firstP c.first
+link -aif -o firstP o.firstP MWCCLib:o.MWCCLib
+Dir <MWCGuide$Dir>.3-errors
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.errorsA c.errors
+link -aif -o errorsA o.errorsA C:o.stubs
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.errorsF c.errors
+link -aif -o errorsF o.errorsF MWCCLib:o.MWCCLib
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.errorsP c.errors
+link -aif -o errorsP o.errorsP MWCCLib:o.MWCCLib
+Dir <MWCGuide$Dir>.4-cores
+cc -c -apcs 3/32bit -Otime -IC: -o o.mwcjobs c.mwcjobs
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.coresA c.cores
+link -aif -o coresA o.coresA o.mwcjobs C:o.stubs
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.coresF c.cores
+link -aif -o coresF o.coresF o.mwcjobs MWCCLib:o.MWCCLib
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.coresP c.cores
+link -aif -o coresP o.coresP o.mwcjobs MWCCLib:o.MWCCLib
+Dir <MWCGuide$Dir>.5-complex
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.filterA c.filter
+link -aif -o filterA o.filterA C:o.stubs
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.filterF c.filter
+link -aif -o filterF o.filterF MWCCLib:o.MWCCLib
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.filterP c.filter
+link -aif -o filterP o.filterP MWCCLib:o.MWCCLib
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.traps c.traps
+link -aif -o traps o.traps MWCCLib:o.MWCCLib
+Dir <MWCGuide$Dir>.2-makefile
+amu -f MakeMWC
+Dir <MWCGuide$Dir>.6-assembler
+objasm -apcs 3/32bit/softfp -CPU Cortex-A9 s.dot o.dot
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.usedot c.usedot
+link -aif -o usedot o.usedot o.dot MWCCLib:o.MWCCLib
+Unset MWCGuide$Dir

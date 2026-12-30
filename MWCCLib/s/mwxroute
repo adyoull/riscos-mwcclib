@@ -1,0 +1,495 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/onelib.py. Do not edit.
+; Each routine and its FPA one. Only a program compiled with -DMWC_FPA asks for this (see h.mwcfpa), and
+; c.mwcinit then puts a branch at the start of each. An odd number is where its address is, plus 1. WEAK: the program's own files
+; decide if those are linked. Not for s.mwccore's, s.mwcmisc's and s.mwcdec's, which MWCCLib itself uses: the linker
+; doesn't fetch one for a library file that wants it later.
+        AREA    |MWC$$Route|, DATA, READONLY
+        EXPORT  |__mwc_fpa_route|
+|__mwc_fpa_route|
+        IMPORT  |__mwf_cfn|
+        IMPORT  |__mwc___fpclassifyd|
+        IMPORT  |__mwf___fpclassifyd|
+        DCD     |__mwc___fpclassifyd|, |__mwf___fpclassifyd|
+        IMPORT  |__mwc___fpclassifyf|
+        IMPORT  |__mwf___fpclassifyf|
+        DCD     |__mwc___fpclassifyf|, |__mwf___fpclassifyf|
+        IMPORT  |__mwc___signbitd|
+        IMPORT  |__mwf___signbitd|
+        DCD     |__mwc___signbitd|, |__mwf___signbitd|
+        IMPORT  |__mwc_acos|, WEAK
+        IMPORT  |__mwf_acos|
+        DCD     |__mwc_acos|, |__mwf_acos|
+        IMPORT  |__mwc_99_acosf|, WEAK
+        IMPORT  |__mwf_acosf|
+        DCD     |__mwc_99_acosf|, |__mwf_acosf|
+        IMPORT  |__mwc_99_acosh|, WEAK
+        DCD     |__mwc_99_acosh|, |__mwf_cfn| + 1
+        IMPORT  |__mwc_99_acoshf|, WEAK
+        DCD     |__mwc_99_acoshf|, |__mwf_cfn| + 5
+        IMPORT  |__mwc_asin|, WEAK
+        IMPORT  |__mwf_asin|
+        DCD     |__mwc_asin|, |__mwf_asin|
+        IMPORT  |__mwc_99_asinf|, WEAK
+        IMPORT  |__mwf_asinf|
+        DCD     |__mwc_99_asinf|, |__mwf_asinf|
+        IMPORT  |__mwc_99_asinh|, WEAK
+        DCD     |__mwc_99_asinh|, |__mwf_cfn| + 9
+        IMPORT  |__mwc_99_asinhf|, WEAK
+        DCD     |__mwc_99_asinhf|, |__mwf_cfn| + 13
+        IMPORT  |__mwc_atan|, WEAK
+        IMPORT  |__mwf_atan|
+        DCD     |__mwc_atan|, |__mwf_atan|
+        IMPORT  |__mwc_atan2|, WEAK
+        DCD     |__mwc_atan2|, |__mwf_cfn| + 17
+        IMPORT  |__mwc_99_atan2f|, WEAK
+        IMPORT  |__mwf_atan2f|
+        DCD     |__mwc_99_atan2f|, |__mwf_atan2f|
+        IMPORT  |__mwc_99_atanf|, WEAK
+        IMPORT  |__mwf_atanf|
+        DCD     |__mwc_99_atanf|, |__mwf_atanf|
+        IMPORT  |__mwc_99_atanh|, WEAK
+        DCD     |__mwc_99_atanh|, |__mwf_cfn| + 21
+        IMPORT  |__mwc_99_atanhf|, WEAK
+        DCD     |__mwc_99_atanhf|, |__mwf_cfn| + 25
+        IMPORT  |__mwc_cbrt|
+        IMPORT  |__mwf_cbrt|
+        DCD     |__mwc_cbrt|, |__mwf_cbrt|
+        IMPORT  |__mwc_cbrtf|
+        IMPORT  |__mwf_cbrtf|
+        DCD     |__mwc_cbrtf|, |__mwf_cbrtf|
+        IMPORT  |__mwc_ceil|
+        IMPORT  |__mwf_ceil|
+        DCD     |__mwc_ceil|, |__mwf_ceil|
+        IMPORT  |__mwc_ceilf|
+        IMPORT  |__mwf_ceilf|
+        DCD     |__mwc_ceilf|, |__mwf_ceilf|
+        IMPORT  |__mwc_copysign|
+        IMPORT  |__mwf_copysign|
+        DCD     |__mwc_copysign|, |__mwf_copysign|
+        IMPORT  |__mwc_copysignf|
+        IMPORT  |__mwf_copysignf|
+        DCD     |__mwc_copysignf|, |__mwf_copysignf|
+        IMPORT  |__mwc_cos|, WEAK
+        IMPORT  |__mwf_cos|
+        DCD     |__mwc_cos|, |__mwf_cos|
+        IMPORT  |__mwc_99_cosf|, WEAK
+        IMPORT  |__mwf_cosf|
+        DCD     |__mwc_99_cosf|, |__mwf_cosf|
+        IMPORT  |__mwc_cosh|, WEAK
+        DCD     |__mwc_cosh|, |__mwf_cfn| + 29
+        IMPORT  |__mwc_99_coshf|, WEAK
+        DCD     |__mwc_99_coshf|, |__mwf_cfn| + 33
+        IMPORT  |__mwc_dtod|
+        IMPORT  |__mwf_dtod|
+        DCD     |__mwc_dtod|, |__mwf_dtod|
+        IMPORT  |__mwc_99_erf|, WEAK
+        DCD     |__mwc_99_erf|, |__mwf_cfn| + 37
+        IMPORT  |__mwc_99_erfc|, WEAK
+        DCD     |__mwc_99_erfc|, |__mwf_cfn| + 41
+        IMPORT  |__mwc_99_erfcf|, WEAK
+        DCD     |__mwc_99_erfcf|, |__mwf_cfn| + 45
+        IMPORT  |__mwc_99_erff|, WEAK
+        DCD     |__mwc_99_erff|, |__mwf_cfn| + 49
+        IMPORT  |__mwc_exp|, WEAK
+        IMPORT  |__mwf_exp|
+        DCD     |__mwc_exp|, |__mwf_exp|
+        IMPORT  |__mwc_99_exp2|, WEAK
+        IMPORT  |__mwf_exp2|
+        DCD     |__mwc_99_exp2|, |__mwf_exp2|
+        IMPORT  |__mwc_99_exp2f|, WEAK
+        IMPORT  |__mwf_exp2f|
+        DCD     |__mwc_99_exp2f|, |__mwf_exp2f|
+        IMPORT  |__mwc_99_expf|, WEAK
+        IMPORT  |__mwf_expf|
+        DCD     |__mwc_99_expf|, |__mwf_expf|
+        IMPORT  |__mwc_99_expm1|, WEAK
+        DCD     |__mwc_99_expm1|, |__mwf_cfn| + 53
+        IMPORT  |__mwc_99_expm1f|, WEAK
+        DCD     |__mwc_99_expm1f|, |__mwf_cfn| + 57
+        IMPORT  |__mwc_fabs|
+        IMPORT  |__mwf_fabs|
+        DCD     |__mwc_fabs|, |__mwf_fabs|
+        IMPORT  |__mwc_fabsf|
+        IMPORT  |__mwf_fabsf|
+        DCD     |__mwc_fabsf|, |__mwf_fabsf|
+        IMPORT  |__mwc_fdim|
+        DCD     |__mwc_fdim|, |__mwf_cfn| + 61
+        IMPORT  |__mwc_fdimf|
+        DCD     |__mwc_fdimf|, |__mwf_cfn| + 65
+        IMPORT  |__mwc_feclearexcept|
+        IMPORT  |__mwf_feclearexcept|
+        DCD     |__mwc_feclearexcept|, |__mwf_feclearexcept|
+        IMPORT  |__mwc_fegetenv|
+        IMPORT  |__mwf_fegetenv|
+        DCD     |__mwc_fegetenv|, |__mwf_fegetenv|
+        IMPORT  |__mwc_fegetexceptflag|
+        IMPORT  |__mwf_fegetexceptflag|
+        DCD     |__mwc_fegetexceptflag|, |__mwf_fegetexceptflag|
+        IMPORT  |__mwc_fegetround|
+        IMPORT  |__mwf_fegetround|
+        DCD     |__mwc_fegetround|, |__mwf_fegetround|
+        IMPORT  |__mwc_feholdexcept|
+        IMPORT  |__mwf_feholdexcept|
+        DCD     |__mwc_feholdexcept|, |__mwf_feholdexcept|
+        IMPORT  |__mwc_feraiseexcept|
+        IMPORT  |__mwf_feraiseexcept|
+        DCD     |__mwc_feraiseexcept|, |__mwf_feraiseexcept|
+        IMPORT  |__mwc_fesetenv|
+        IMPORT  |__mwf_fesetenv|
+        DCD     |__mwc_fesetenv|, |__mwf_fesetenv|
+        IMPORT  |__mwc_fesetexceptflag|
+        IMPORT  |__mwf_fesetexceptflag|
+        DCD     |__mwc_fesetexceptflag|, |__mwf_fesetexceptflag|
+        IMPORT  |__mwc_fesetround|
+        IMPORT  |__mwf_fesetround|
+        DCD     |__mwc_fesetround|, |__mwf_fesetround|
+        IMPORT  |__mwc_fetestexcept|
+        IMPORT  |__mwf_fetestexcept|
+        DCD     |__mwc_fetestexcept|, |__mwf_fetestexcept|
+        IMPORT  |__mwc_feupdateenv|
+        IMPORT  |__mwf_feupdateenv|
+        DCD     |__mwc_feupdateenv|, |__mwf_feupdateenv|
+        IMPORT  |__mwc_floor|
+        IMPORT  |__mwf_floor|
+        DCD     |__mwc_floor|, |__mwf_floor|
+        IMPORT  |__mwc_floorf|
+        IMPORT  |__mwf_floorf|
+        DCD     |__mwc_floorf|, |__mwf_floorf|
+        IMPORT  |__mwc_fma|
+        IMPORT  |__mwf_fma|
+        DCD     |__mwc_fma|, |__mwf_fma|
+        IMPORT  |__mwc_fmaf|
+        IMPORT  |__mwf_fmaf|
+        DCD     |__mwc_fmaf|, |__mwf_fmaf|
+        IMPORT  |__mwc_fmax|
+        IMPORT  |__mwf_fmax|
+        DCD     |__mwc_fmax|, |__mwf_fmax|
+        IMPORT  |__mwc_fmaxf|
+        IMPORT  |__mwf_fmaxf|
+        DCD     |__mwc_fmaxf|, |__mwf_fmaxf|
+        IMPORT  |__mwc_fmin|
+        IMPORT  |__mwf_fmin|
+        DCD     |__mwc_fmin|, |__mwf_fmin|
+        IMPORT  |__mwc_fminf|
+        IMPORT  |__mwf_fminf|
+        DCD     |__mwc_fminf|, |__mwf_fminf|
+        IMPORT  |__mwc_fmod|
+        DCD     |__mwc_fmod|, |__mwf_cfn| + 69
+        IMPORT  |__mwc_fmodf|
+        DCD     |__mwc_fmodf|, |__mwf_cfn| + 73
+        IMPORT  |__mwc_frexp|
+        DCD     |__mwc_frexp|, |__mwf_cfn| + 77
+        IMPORT  |__mwc_frexpf|
+        DCD     |__mwc_frexpf|, |__mwf_cfn| + 81
+        IMPORT  |__mwc_hypot|
+        IMPORT  |__mwf_hypot|
+        DCD     |__mwc_hypot|, |__mwf_hypot|
+        IMPORT  |__mwc_hypotf|
+        IMPORT  |__mwf_hypotf|
+        DCD     |__mwc_hypotf|, |__mwf_hypotf|
+        IMPORT  |__mwc_ilogb|
+        DCD     |__mwc_ilogb|, |__mwf_cfn| + 85
+        IMPORT  |__mwc_ilogbf|
+        DCD     |__mwc_ilogbf|, |__mwf_cfn| + 89
+        IMPORT  |__mwc_isgreater|
+        IMPORT  |__mwf_isgreater|
+        DCD     |__mwc_isgreater|, |__mwf_isgreater|
+        IMPORT  |__mwc_isgreaterequal|
+        IMPORT  |__mwf_isgreaterequal|
+        DCD     |__mwc_isgreaterequal|, |__mwf_isgreaterequal|
+        IMPORT  |__mwc_isless|
+        IMPORT  |__mwf_isless|
+        DCD     |__mwc_isless|, |__mwf_isless|
+        IMPORT  |__mwc_islessequal|
+        IMPORT  |__mwf_islessequal|
+        DCD     |__mwc_islessequal|, |__mwf_islessequal|
+        IMPORT  |__mwc_islessgreater|
+        IMPORT  |__mwf_islessgreater|
+        DCD     |__mwc_islessgreater|, |__mwf_islessgreater|
+        IMPORT  |__mwc_isunordered|
+        IMPORT  |__mwf_isunordered|
+        DCD     |__mwc_isunordered|, |__mwf_isunordered|
+        IMPORT  |__mwc_ldexp|
+        DCD     |__mwc_ldexp|, |__mwf_cfn| + 93
+        IMPORT  |__mwc_ldexpf|
+        DCD     |__mwc_ldexpf|, |__mwf_cfn| + 97
+        IMPORT  |__mwc_99_lgamma|, WEAK
+        DCD     |__mwc_99_lgamma|, |__mwf_cfn| + 101
+        IMPORT  |__mwc_99_lgammaf|, WEAK
+        DCD     |__mwc_99_lgammaf|, |__mwf_cfn| + 105
+        IMPORT  |__mwc_llrint|
+        IMPORT  |__mwf_llrint|
+        DCD     |__mwc_llrint|, |__mwf_llrint|
+        IMPORT  |__mwc_llrintf|
+        IMPORT  |__mwf_llrintf|
+        DCD     |__mwc_llrintf|, |__mwf_llrintf|
+        IMPORT  |__mwc_llround|
+        IMPORT  |__mwf_llround|
+        DCD     |__mwc_llround|, |__mwf_llround|
+        IMPORT  |__mwc_llroundf|
+        IMPORT  |__mwf_llroundf|
+        DCD     |__mwc_llroundf|, |__mwf_llroundf|
+        IMPORT  |__mwc_log|, WEAK
+        IMPORT  |__mwf_log|
+        DCD     |__mwc_log|, |__mwf_log|
+        IMPORT  |__mwc_log10|, WEAK
+        IMPORT  |__mwf_log10|
+        DCD     |__mwc_log10|, |__mwf_log10|
+        IMPORT  |__mwc_99_log10f|, WEAK
+        IMPORT  |__mwf_log10f|
+        DCD     |__mwc_99_log10f|, |__mwf_log10f|
+        IMPORT  |__mwc_99_log1p|, WEAK
+        IMPORT  |__mwf_log1p|
+        DCD     |__mwc_99_log1p|, |__mwf_log1p|
+        IMPORT  |__mwc_99_log1pf|, WEAK
+        IMPORT  |__mwf_log1pf|
+        DCD     |__mwc_99_log1pf|, |__mwf_log1pf|
+        IMPORT  |__mwc_99_log2|, WEAK
+        IMPORT  |__mwf_log2|
+        DCD     |__mwc_99_log2|, |__mwf_log2|
+        IMPORT  |__mwc_99_log2f|, WEAK
+        IMPORT  |__mwf_log2f|
+        DCD     |__mwc_99_log2f|, |__mwf_log2f|
+        IMPORT  |__mwc_logb|
+        DCD     |__mwc_logb|, |__mwf_cfn| + 109
+        IMPORT  |__mwc_logbf|
+        DCD     |__mwc_logbf|, |__mwf_cfn| + 113
+        IMPORT  |__mwc_99_logf|, WEAK
+        IMPORT  |__mwf_logf|
+        DCD     |__mwc_99_logf|, |__mwf_logf|
+        IMPORT  |__mwc_lrint|
+        IMPORT  |__mwf_lrint|
+        DCD     |__mwc_lrint|, |__mwf_lrint|
+        IMPORT  |__mwc_lrintf|
+        IMPORT  |__mwf_lrintf|
+        DCD     |__mwc_lrintf|, |__mwf_lrintf|
+        IMPORT  |__mwc_lround|
+        IMPORT  |__mwf_lround|
+        DCD     |__mwc_lround|, |__mwf_lround|
+        IMPORT  |__mwc_lroundf|
+        IMPORT  |__mwf_lroundf|
+        DCD     |__mwc_lroundf|, |__mwf_lroundf|
+        IMPORT  |__mwc_modf|
+        DCD     |__mwc_modf|, |__mwf_cfn| + 117
+        IMPORT  |__mwc_modff|
+        DCD     |__mwc_modff|, |__mwf_cfn| + 121
+        IMPORT  |__mwc_nearbyint|
+        IMPORT  |__mwf_nearbyint|
+        DCD     |__mwc_nearbyint|, |__mwf_nearbyint|
+        IMPORT  |__mwc_nearbyintf|
+        IMPORT  |__mwf_nearbyintf|
+        DCD     |__mwc_nearbyintf|, |__mwf_nearbyintf|
+        IMPORT  |__mwc_nextafter|
+        IMPORT  |__mwf_nextafter|
+        DCD     |__mwc_nextafter|, |__mwf_nextafter|
+        IMPORT  |__mwc_nextafterf|
+        IMPORT  |__mwf_nextafterf|
+        DCD     |__mwc_nextafterf|, |__mwf_nextafterf|
+        IMPORT  |__mwc_nexttowardf|
+        IMPORT  |__mwf_nexttowardf|
+        DCD     |__mwc_nexttowardf|, |__mwf_nexttowardf|
+        IMPORT  |__mwc_pow|, WEAK
+        IMPORT  |__mwf_pow|
+        DCD     |__mwc_pow|, |__mwf_pow|
+        IMPORT  |__mwc_99_powf|, WEAK
+        IMPORT  |__mwf_powf|
+        DCD     |__mwc_99_powf|, |__mwf_powf|
+        IMPORT  |__mwc_remainder|
+        IMPORT  |__mwf_remainder|
+        DCD     |__mwc_remainder|, |__mwf_remainder|
+        IMPORT  |__mwc_remainderf|
+        IMPORT  |__mwf_remainderf|
+        DCD     |__mwc_remainderf|, |__mwf_remainderf|
+        IMPORT  |__mwc_remquo|
+        DCD     |__mwc_remquo|, |__mwf_cfn| + 125
+        IMPORT  |__mwc_remquof|
+        DCD     |__mwc_remquof|, |__mwf_cfn| + 129
+        IMPORT  |__mwc_rint|
+        IMPORT  |__mwf_rint|
+        DCD     |__mwc_rint|, |__mwf_rint|
+        IMPORT  |__mwc_rintf|
+        IMPORT  |__mwf_rintf|
+        DCD     |__mwc_rintf|, |__mwf_rintf|
+        IMPORT  |__mwc_round|
+        IMPORT  |__mwf_round|
+        DCD     |__mwc_round|, |__mwf_round|
+        IMPORT  |__mwc_roundf|
+        IMPORT  |__mwf_roundf|
+        DCD     |__mwc_roundf|, |__mwf_roundf|
+        IMPORT  |__mwc_scalbn|
+        DCD     |__mwc_scalbn|, |__mwf_cfn| + 133
+        IMPORT  |__mwc_scalbnf|
+        DCD     |__mwc_scalbnf|, |__mwf_cfn| + 137
+        IMPORT  |__mwc_sin|, WEAK
+        IMPORT  |__mwf_sin|
+        DCD     |__mwc_sin|, |__mwf_sin|
+        IMPORT  |__mwc_99_sinf|, WEAK
+        IMPORT  |__mwf_sinf|
+        DCD     |__mwc_99_sinf|, |__mwf_sinf|
+        IMPORT  |__mwc_sinh|, WEAK
+        DCD     |__mwc_sinh|, |__mwf_cfn| + 141
+        IMPORT  |__mwc_99_sinhf|, WEAK
+        DCD     |__mwc_99_sinhf|, |__mwf_cfn| + 145
+        IMPORT  |__mwc_sqrt|
+        IMPORT  |__mwf_sqrt|
+        DCD     |__mwc_sqrt|, |__mwf_sqrt|
+        IMPORT  |__mwc_sqrtf|
+        IMPORT  |__mwf_sqrtf|
+        DCD     |__mwc_sqrtf|, |__mwf_sqrtf|
+        IMPORT  |__mwc_stfp|
+        IMPORT  |__mwf_stfp|
+        DCD     |__mwc_stfp|, |__mwf_stfp|
+        IMPORT  |__mwc_tan|, WEAK
+        IMPORT  |__mwf_tan|
+        DCD     |__mwc_tan|, |__mwf_tan|
+        IMPORT  |__mwc_99_tanf|, WEAK
+        IMPORT  |__mwf_tanf|
+        DCD     |__mwc_99_tanf|, |__mwf_tanf|
+        IMPORT  |__mwc_tanh|, WEAK
+        DCD     |__mwc_tanh|, |__mwf_cfn| + 149
+        IMPORT  |__mwc_99_tanhf|, WEAK
+        DCD     |__mwc_99_tanhf|, |__mwf_cfn| + 153
+        IMPORT  |__mwc_99_tgamma|, WEAK
+        DCD     |__mwc_99_tgamma|, |__mwf_cfn| + 157
+        IMPORT  |__mwc_99_tgammaf|, WEAK
+        DCD     |__mwc_99_tgammaf|, |__mwf_cfn| + 161
+        IMPORT  |__mwc_trunc|
+        IMPORT  |__mwf_trunc|
+        DCD     |__mwc_trunc|, |__mwf_trunc|
+        IMPORT  |__mwc_truncf|
+        IMPORT  |__mwf_truncf|
+        DCD     |__mwc_truncf|, |__mwf_truncf|
+        IMPORT  |_d2f|
+        IMPORT  |__mwf__d2f|
+        DCD     |_d2f|, |__mwf__d2f|
+        IMPORT  |_dadd|
+        IMPORT  |__mwf__dadd|
+        DCD     |_dadd|, |__mwf__dadd|
+        IMPORT  |_ddiv|
+        IMPORT  |__mwf__ddiv|
+        DCD     |_ddiv|, |__mwf__ddiv|
+        IMPORT  |_deq|
+        IMPORT  |__mwf__deq|
+        DCD     |_deq|, |__mwf__deq|
+        IMPORT  |_dfix|
+        IMPORT  |__mwf__dfix|
+        DCD     |_dfix|, |__mwf__dfix|
+        IMPORT  |_dfixu|
+        IMPORT  |__mwf__dfixu|
+        DCD     |_dfixu|, |__mwf__dfixu|
+        IMPORT  |_dflt|
+        IMPORT  |__mwf__dflt|
+        DCD     |_dflt|, |__mwf__dflt|
+        IMPORT  |_dfltu|
+        IMPORT  |__mwf__dfltu|
+        DCD     |_dfltu|, |__mwf__dfltu|
+        IMPORT  |_dgeq|
+        IMPORT  |__mwf__dgeq|
+        DCD     |_dgeq|, |__mwf__dgeq|
+        IMPORT  |_dgr|
+        IMPORT  |__mwf__dgr|
+        DCD     |_dgr|, |__mwf__dgr|
+        IMPORT  |_dleq|
+        IMPORT  |__mwf__dleq|
+        DCD     |_dleq|, |__mwf__dleq|
+        IMPORT  |_dls|
+        IMPORT  |__mwf__dls|
+        DCD     |_dls|, |__mwf__dls|
+        IMPORT  |_dmul|
+        IMPORT  |__mwf__dmul|
+        DCD     |_dmul|, |__mwf__dmul|
+        IMPORT  |_dneg|
+        IMPORT  |__mwf__dneg|
+        DCD     |_dneg|, |__mwf__dneg|
+        IMPORT  |_dneq|
+        IMPORT  |__mwf__dneq|
+        DCD     |_dneq|, |__mwf__dneq|
+        IMPORT  |_drdiv|
+        IMPORT  |__mwf__drdiv|
+        DCD     |_drdiv|, |__mwf__drdiv|
+        IMPORT  |_drsb|
+        IMPORT  |__mwf__drsb|
+        DCD     |_drsb|, |__mwf__drsb|
+        IMPORT  |_dsub|
+        IMPORT  |__mwf__dsub|
+        DCD     |_dsub|, |__mwf__dsub|
+        IMPORT  |_f2d|
+        IMPORT  |__mwf__f2d|
+        DCD     |_f2d|, |__mwf__f2d|
+        IMPORT  |_fadd|
+        IMPORT  |__mwf__fadd|
+        DCD     |_fadd|, |__mwf__fadd|
+        IMPORT  |_fdiv|
+        IMPORT  |__mwf__fdiv|
+        DCD     |_fdiv|, |__mwf__fdiv|
+        IMPORT  |_feq|
+        IMPORT  |__mwf__feq|
+        DCD     |_feq|, |__mwf__feq|
+        IMPORT  |_ffix|
+        IMPORT  |__mwf__ffix|
+        DCD     |_ffix|, |__mwf__ffix|
+        IMPORT  |_ffixu|
+        IMPORT  |__mwf__ffixu|
+        DCD     |_ffixu|, |__mwf__ffixu|
+        IMPORT  |_fflt|
+        IMPORT  |__mwf__fflt|
+        DCD     |_fflt|, |__mwf__fflt|
+        IMPORT  |_ffltu|
+        IMPORT  |__mwf__ffltu|
+        DCD     |_ffltu|, |__mwf__ffltu|
+        IMPORT  |_fgeq|
+        IMPORT  |__mwf__fgeq|
+        DCD     |_fgeq|, |__mwf__fgeq|
+        IMPORT  |_fgr|
+        IMPORT  |__mwf__fgr|
+        DCD     |_fgr|, |__mwf__fgr|
+        IMPORT  |_fleq|
+        IMPORT  |__mwf__fleq|
+        DCD     |_fleq|, |__mwf__fleq|
+        IMPORT  |_fls|
+        IMPORT  |__mwf__fls|
+        DCD     |_fls|, |__mwf__fls|
+        IMPORT  |_fmul|
+        IMPORT  |__mwf__fmul|
+        DCD     |_fmul|, |__mwf__fmul|
+        IMPORT  |_fneg|
+        IMPORT  |__mwf__fneg|
+        DCD     |_fneg|, |__mwf__fneg|
+        IMPORT  |_fneq|
+        IMPORT  |__mwf__fneq|
+        DCD     |_fneq|, |__mwf__fneq|
+        IMPORT  |_frdiv|
+        IMPORT  |__mwf__frdiv|
+        DCD     |_frdiv|, |__mwf__frdiv|
+        IMPORT  |_frsb|
+        IMPORT  |__mwf__frsb|
+        DCD     |_frsb|, |__mwf__frsb|
+        IMPORT  |_fsub|
+        IMPORT  |__mwf__fsub|
+        DCD     |_fsub|, |__mwf__fsub|
+        IMPORT  |_ll_sfrom_d|
+        IMPORT  |__mwf__ll_sfrom_d|
+        DCD     |_ll_sfrom_d|, |__mwf__ll_sfrom_d|
+        IMPORT  |_ll_sfrom_f|
+        IMPORT  |__mwf__ll_sfrom_f|
+        DCD     |_ll_sfrom_f|, |__mwf__ll_sfrom_f|
+        IMPORT  |_ll_sto_d|
+        IMPORT  |__mwf__ll_sto_d|
+        DCD     |_ll_sto_d|, |__mwf__ll_sto_d|
+        IMPORT  |_ll_sto_f|
+        IMPORT  |__mwf__ll_sto_f|
+        DCD     |_ll_sto_f|, |__mwf__ll_sto_f|
+        IMPORT  |_ll_ufrom_d|
+        IMPORT  |__mwf__ll_ufrom_d|
+        DCD     |_ll_ufrom_d|, |__mwf__ll_ufrom_d|
+        IMPORT  |_ll_ufrom_f|
+        IMPORT  |__mwf__ll_ufrom_f|
+        DCD     |_ll_ufrom_f|, |__mwf__ll_ufrom_f|
+        IMPORT  |_ll_uto_d|
+        IMPORT  |__mwf__ll_uto_d|
+        DCD     |_ll_uto_d|, |__mwf__ll_uto_d|
+        IMPORT  |_ll_uto_f|
+        IMPORT  |__mwf__ll_uto_f|
+        DCD     |_ll_uto_f|, |__mwf__ll_uto_f|
+        END

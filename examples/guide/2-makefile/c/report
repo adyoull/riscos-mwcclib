@@ -1,0 +1,11 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+#include <stdio.h>
+#include "stats.h"
+
+int main (void)
+{
+  static const double t[] = { 21.5, 19.75, 23.0, 20.25, 22.5, 18.0 };
+  const int n = sizeof t / sizeof *t;
+  printf ("mean %.3f, deviation %.3f\n", mean (t, n), deviation (t, n));
+  return 0;
+}

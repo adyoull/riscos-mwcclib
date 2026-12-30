@@ -1,0 +1,382 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/build.py. Do not edit. C99's names for the routines in s.mwcmisc
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY, ALIGN=3
+        IMPORT  |__mwc_fabsf|
+        EXPORT  |fabsf|
+        EXPORT  |__mwc_99_fabsf|
+|fabsf|
+|__mwc_99_fabsf|
+        B       |__mwc_fabsf|
+        IMPORT  |__mwc_copysign|
+        EXPORT  |copysign|
+        EXPORT  |__mwc_99_copysign|
+|copysign|
+|__mwc_99_copysign|
+        B       |__mwc_copysign|
+        IMPORT  |__mwc_copysignf|
+        EXPORT  |copysignf|
+        EXPORT  |__mwc_99_copysignf|
+|copysignf|
+|__mwc_99_copysignf|
+        B       |__mwc_copysignf|
+        IMPORT  |__mwc_sqrtf|
+        EXPORT  |sqrtf|
+        EXPORT  |__mwc_99_sqrtf|
+|sqrtf|
+|__mwc_99_sqrtf|
+        B       |__mwc_sqrtf|
+        IMPORT  |__mwc_floorf|
+        EXPORT  |floorf|
+        EXPORT  |__mwc_99_floorf|
+|floorf|
+|__mwc_99_floorf|
+        B       |__mwc_floorf|
+        IMPORT  |__mwc_ceilf|
+        EXPORT  |ceilf|
+        EXPORT  |__mwc_99_ceilf|
+|ceilf|
+|__mwc_99_ceilf|
+        B       |__mwc_ceilf|
+        IMPORT  |__mwc_trunc|
+        EXPORT  |trunc|
+        EXPORT  |__mwc_99_trunc|
+|trunc|
+|__mwc_99_trunc|
+        B       |__mwc_trunc|
+        IMPORT  |__mwc_truncf|
+        EXPORT  |truncf|
+        EXPORT  |__mwc_99_truncf|
+|truncf|
+|__mwc_99_truncf|
+        B       |__mwc_truncf|
+        IMPORT  |__mwc_rint|
+        EXPORT  |rint|
+        EXPORT  |__mwc_99_rint|
+|rint|
+|__mwc_99_rint|
+        B       |__mwc_rint|
+        IMPORT  |__mwc_rintf|
+        EXPORT  |rintf|
+        EXPORT  |__mwc_99_rintf|
+|rintf|
+|__mwc_99_rintf|
+        B       |__mwc_rintf|
+        IMPORT  |__mwc_round|
+        EXPORT  |round|
+        EXPORT  |__mwc_99_round|
+|round|
+|__mwc_99_round|
+        B       |__mwc_round|
+        IMPORT  |__mwc_roundf|
+        EXPORT  |roundf|
+        EXPORT  |__mwc_99_roundf|
+|roundf|
+|__mwc_99_roundf|
+        B       |__mwc_roundf|
+        IMPORT  |__mwc_nearbyint|
+        EXPORT  |nearbyint|
+        EXPORT  |__mwc_99_nearbyint|
+|nearbyint|
+|__mwc_99_nearbyint|
+        B       |__mwc_nearbyint|
+        IMPORT  |__mwc_nearbyintf|
+        EXPORT  |nearbyintf|
+        EXPORT  |__mwc_99_nearbyintf|
+|nearbyintf|
+|__mwc_99_nearbyintf|
+        B       |__mwc_nearbyintf|
+        IMPORT  |__mwc_lrint|
+        EXPORT  |lrint|
+        EXPORT  |__mwc_99_lrint|
+|lrint|
+|__mwc_99_lrint|
+        B       |__mwc_lrint|
+        IMPORT  |__mwc_lrintf|
+        EXPORT  |lrintf|
+        EXPORT  |__mwc_99_lrintf|
+|lrintf|
+|__mwc_99_lrintf|
+        B       |__mwc_lrintf|
+        IMPORT  |__mwc_lround|
+        EXPORT  |lround|
+        EXPORT  |__mwc_99_lround|
+|lround|
+|__mwc_99_lround|
+        B       |__mwc_lround|
+        IMPORT  |__mwc_lroundf|
+        EXPORT  |lroundf|
+        EXPORT  |__mwc_99_lroundf|
+|lroundf|
+|__mwc_99_lroundf|
+        B       |__mwc_lroundf|
+        IMPORT  |__mwc_llrint|
+        EXPORT  |llrint|
+        EXPORT  |__mwc_99_llrint|
+|llrint|
+|__mwc_99_llrint|
+        B       |__mwc_llrint|
+        IMPORT  |__mwc_llrintf|
+        EXPORT  |llrintf|
+        EXPORT  |__mwc_99_llrintf|
+|llrintf|
+|__mwc_99_llrintf|
+        B       |__mwc_llrintf|
+        IMPORT  |__mwc_llround|
+        EXPORT  |llround|
+        EXPORT  |__mwc_99_llround|
+|llround|
+|__mwc_99_llround|
+        B       |__mwc_llround|
+        IMPORT  |__mwc_llroundf|
+        EXPORT  |llroundf|
+        EXPORT  |__mwc_99_llroundf|
+|llroundf|
+|__mwc_99_llroundf|
+        B       |__mwc_llroundf|
+        IMPORT  |__mwc_frexpf|
+        EXPORT  |frexpf|
+        EXPORT  |__mwc_99_frexpf|
+|frexpf|
+|__mwc_99_frexpf|
+        B       |__mwc_frexpf|
+        IMPORT  |__mwc_modff|
+        EXPORT  |modff|
+        EXPORT  |__mwc_99_modff|
+|modff|
+|__mwc_99_modff|
+        B       |__mwc_modff|
+        IMPORT  |__mwc_ldexpf|
+        EXPORT  |ldexpf|
+        EXPORT  |__mwc_99_ldexpf|
+|ldexpf|
+|__mwc_99_ldexpf|
+        B       |__mwc_ldexpf|
+        IMPORT  |__mwc_scalbn|
+        EXPORT  |scalbn|
+        EXPORT  |__mwc_99_scalbn|
+|scalbn|
+|__mwc_99_scalbn|
+        B       |__mwc_scalbn|
+        IMPORT  |__mwc_scalbnf|
+        EXPORT  |scalbnf|
+        EXPORT  |__mwc_99_scalbnf|
+|scalbnf|
+|__mwc_99_scalbnf|
+        B       |__mwc_scalbnf|
+        IMPORT  |__mwc_ilogb|
+        EXPORT  |ilogb|
+        EXPORT  |__mwc_99_ilogb|
+|ilogb|
+|__mwc_99_ilogb|
+        B       |__mwc_ilogb|
+        IMPORT  |__mwc_ilogbf|
+        EXPORT  |ilogbf|
+        EXPORT  |__mwc_99_ilogbf|
+|ilogbf|
+|__mwc_99_ilogbf|
+        B       |__mwc_ilogbf|
+        IMPORT  |__mwc_logb|
+        EXPORT  |logb|
+        EXPORT  |__mwc_99_logb|
+|logb|
+|__mwc_99_logb|
+        B       |__mwc_logb|
+        IMPORT  |__mwc_logbf|
+        EXPORT  |logbf|
+        EXPORT  |__mwc_99_logbf|
+|logbf|
+|__mwc_99_logbf|
+        B       |__mwc_logbf|
+        IMPORT  |__mwc_fmodf|
+        EXPORT  |fmodf|
+        EXPORT  |__mwc_99_fmodf|
+|fmodf|
+|__mwc_99_fmodf|
+        B       |__mwc_fmodf|
+        IMPORT  |__mwc_remquo|
+        EXPORT  |remquo|
+        EXPORT  |__mwc_99_remquo|
+|remquo|
+|__mwc_99_remquo|
+        B       |__mwc_remquo|
+        IMPORT  |__mwc_remquof|
+        EXPORT  |remquof|
+        EXPORT  |__mwc_99_remquof|
+|remquof|
+|__mwc_99_remquof|
+        B       |__mwc_remquof|
+        IMPORT  |__mwc_remainder|
+        EXPORT  |remainder|
+        EXPORT  |__mwc_99_remainder|
+|remainder|
+|__mwc_99_remainder|
+        B       |__mwc_remainder|
+        IMPORT  |__mwc_remainderf|
+        EXPORT  |remainderf|
+        EXPORT  |__mwc_99_remainderf|
+|remainderf|
+|__mwc_99_remainderf|
+        B       |__mwc_remainderf|
+        IMPORT  |__mwc_fmax|
+        EXPORT  |fmax|
+        EXPORT  |__mwc_99_fmax|
+|fmax|
+|__mwc_99_fmax|
+        B       |__mwc_fmax|
+        IMPORT  |__mwc_fmaxf|
+        EXPORT  |fmaxf|
+        EXPORT  |__mwc_99_fmaxf|
+|fmaxf|
+|__mwc_99_fmaxf|
+        B       |__mwc_fmaxf|
+        IMPORT  |__mwc_fmin|
+        EXPORT  |fmin|
+        EXPORT  |__mwc_99_fmin|
+|fmin|
+|__mwc_99_fmin|
+        B       |__mwc_fmin|
+        IMPORT  |__mwc_fminf|
+        EXPORT  |fminf|
+        EXPORT  |__mwc_99_fminf|
+|fminf|
+|__mwc_99_fminf|
+        B       |__mwc_fminf|
+        IMPORT  |__mwc_fdim|
+        EXPORT  |fdim|
+        EXPORT  |__mwc_99_fdim|
+|fdim|
+|__mwc_99_fdim|
+        B       |__mwc_fdim|
+        IMPORT  |__mwc_fdimf|
+        EXPORT  |fdimf|
+        EXPORT  |__mwc_99_fdimf|
+|fdimf|
+|__mwc_99_fdimf|
+        B       |__mwc_fdimf|
+        IMPORT  |__mwc_hypot|
+        EXPORT  |hypot|
+        EXPORT  |__mwc_99_hypot|
+|hypot|
+|__mwc_99_hypot|
+        B       |__mwc_hypot|
+        IMPORT  |__mwc_hypotf|
+        EXPORT  |hypotf|
+        EXPORT  |__mwc_99_hypotf|
+|hypotf|
+|__mwc_99_hypotf|
+        B       |__mwc_hypotf|
+        IMPORT  |__mwc_nextafter|
+        EXPORT  |nextafter|
+        EXPORT  |__mwc_99_nextafter|
+|nextafter|
+|__mwc_99_nextafter|
+        B       |__mwc_nextafter|
+        IMPORT  |__mwc_nextafter|
+        EXPORT  |nexttoward|
+        EXPORT  |__mwc_99_nexttoward|
+|nexttoward|
+|__mwc_99_nexttoward|
+        B       |__mwc_nextafter|
+        IMPORT  |__mwc_nextafterf|
+        EXPORT  |nextafterf|
+        EXPORT  |__mwc_99_nextafterf|
+|nextafterf|
+|__mwc_99_nextafterf|
+        B       |__mwc_nextafterf|
+        IMPORT  |__mwc_nexttowardf|
+        EXPORT  |nexttowardf|
+        EXPORT  |__mwc_99_nexttowardf|
+|nexttowardf|
+|__mwc_99_nexttowardf|
+        B       |__mwc_nexttowardf|
+        IMPORT  |__mwc_fma|
+        EXPORT  |fma|
+        EXPORT  |__mwc_99_fma|
+|fma|
+|__mwc_99_fma|
+        B       |__mwc_fma|
+        IMPORT  |__mwc_fmaf|
+        EXPORT  |fmaf|
+        EXPORT  |__mwc_99_fmaf|
+|fmaf|
+|__mwc_99_fmaf|
+        B       |__mwc_fmaf|
+        IMPORT  |__mwc_cbrt|
+        EXPORT  |cbrt|
+        EXPORT  |__mwc_99_cbrt|
+|cbrt|
+|__mwc_99_cbrt|
+        B       |__mwc_cbrt|
+        IMPORT  |__mwc_cbrtf|
+        EXPORT  |cbrtf|
+        EXPORT  |__mwc_99_cbrtf|
+|cbrtf|
+|__mwc_99_cbrtf|
+        B       |__mwc_cbrtf|
+        IMPORT  |__mwc_feclearexcept|
+        EXPORT  |feclearexcept|
+        EXPORT  |__mwc_99_feclearexcept|
+|feclearexcept|
+|__mwc_99_feclearexcept|
+        B       |__mwc_feclearexcept|
+        IMPORT  |__mwc_fegetexceptflag|
+        EXPORT  |fegetexceptflag|
+        EXPORT  |__mwc_99_fegetexceptflag|
+|fegetexceptflag|
+|__mwc_99_fegetexceptflag|
+        B       |__mwc_fegetexceptflag|
+        IMPORT  |__mwc_fesetexceptflag|
+        EXPORT  |fesetexceptflag|
+        EXPORT  |__mwc_99_fesetexceptflag|
+|fesetexceptflag|
+|__mwc_99_fesetexceptflag|
+        B       |__mwc_fesetexceptflag|
+        IMPORT  |__mwc_feraiseexcept|
+        EXPORT  |feraiseexcept|
+        EXPORT  |__mwc_99_feraiseexcept|
+|feraiseexcept|
+|__mwc_99_feraiseexcept|
+        B       |__mwc_feraiseexcept|
+        IMPORT  |__mwc_fetestexcept|
+        EXPORT  |fetestexcept|
+        EXPORT  |__mwc_99_fetestexcept|
+|fetestexcept|
+|__mwc_99_fetestexcept|
+        B       |__mwc_fetestexcept|
+        IMPORT  |__mwc_fegetround|
+        EXPORT  |fegetround|
+        EXPORT  |__mwc_99_fegetround|
+|fegetround|
+|__mwc_99_fegetround|
+        B       |__mwc_fegetround|
+        IMPORT  |__mwc_fesetround|
+        EXPORT  |fesetround|
+        EXPORT  |__mwc_99_fesetround|
+|fesetround|
+|__mwc_99_fesetround|
+        B       |__mwc_fesetround|
+        IMPORT  |__mwc_fegetenv|
+        EXPORT  |fegetenv|
+        EXPORT  |__mwc_99_fegetenv|
+|fegetenv|
+|__mwc_99_fegetenv|
+        B       |__mwc_fegetenv|
+        IMPORT  |__mwc_feholdexcept|
+        EXPORT  |feholdexcept|
+        EXPORT  |__mwc_99_feholdexcept|
+|feholdexcept|
+|__mwc_99_feholdexcept|
+        B       |__mwc_feholdexcept|
+        IMPORT  |__mwc_fesetenv|
+        EXPORT  |fesetenv|
+        EXPORT  |__mwc_99_fesetenv|
+|fesetenv|
+|__mwc_99_fesetenv|
+        B       |__mwc_fesetenv|
+        IMPORT  |__mwc_feupdateenv|
+        EXPORT  |feupdateenv|
+        EXPORT  |__mwc_99_feupdateenv|
+|feupdateenv|
+|__mwc_99_feupdateenv|
+        B       |__mwc_feupdateenv|
+        END

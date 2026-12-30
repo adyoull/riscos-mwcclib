@@ -1,0 +1,52 @@
+| Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+| Makes o.MWCCLib. Run the DDE's !SetPaths first.
+Set MWCCLib$Path <Obey$Dir>.
+Dir <Obey$Dir>
+WimpSlot -min 16000K -max 16000K
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwccxop c.mwccxop
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwccxfn c.mwccxfn
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcmore c.mwcmore
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcinit c.mwcinit
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcprintf c.mwcprintf
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcfpprint c.mwcfpprint
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcscanf c.mwcscanf
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcexit c.mwcexit
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcfpe c.mwcfpe
+cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwxmath c.mwxmath
+objasm -apcs 3/32bit s.mwchuge o.mwchuge
+objasm -apcs 3/32bit s.mwccxcmp o.mwccxcmp
+objasm -apcs 3/32bit s.mwcstart o.mwcstart
+objasm -apcs 3/32bit/fpe3 s.mwcstub1 o.mwcstub1
+objasm -apcs 3/32bit/fpe3 s.mwcstub2 o.mwcstub2
+objasm -apcs 3/32bit/fpe3 s.mwcstub3 o.mwcstub3
+objasm -apcs 3/32bit/fpe3 s.mwcstub4 o.mwcstub4
+objasm -apcs 3/32bit/fpe3 s.mwcstub5 o.mwcstub5
+objasm -apcs 3/32bit/fpe3 s.mwcstub6 o.mwcstub6
+objasm -apcs 3/32bit/fpe3 s.mwcstub7 o.mwcstub7
+objasm -apcs 3/32bit/fpe3 s.mwcstub8 o.mwcstub8
+objasm -apcs 3/32bit s.mwcnarrow o.mwcnarrow
+objasm -apcs 3/32bit s.mwcmisc99 o.mwcmisc99
+objasm -apcs 3/32bit s.mwctrig99 o.mwctrig99
+objasm -apcs 3/32bit s.mwcexp99 o.mwcexp99
+objasm -apcs 3/32bit s.mwcspec99 o.mwcspec99
+objasm -apcs 3/32bit s.mwccore o.mwccore
+objasm -apcs 3/32bit s.mwcmisc o.mwcmisc
+objasm -apcs 3/32bit s.mwctrig o.mwctrig
+objasm -apcs 3/32bit s.mwcexp o.mwcexp
+objasm -apcs 3/32bit s.mwcspec o.mwcspec
+objasm -apcs 3/32bit s.mwcdec o.mwcdec
+objasm -apcs 3/32bit s.mwcsoft o.mwcsoft
+objasm -apcs 3/32bit s.mwcfcore o.mwcfcore
+objasm -apcs 3/32bit s.mwcfmisc o.mwcfmisc
+objasm -apcs 3/32bit s.mwcftrig o.mwcftrig
+objasm -apcs 3/32bit s.mwcfexp o.mwcfexp
+objasm -apcs 3/32bit s.mwcfspec o.mwcfspec
+objasm -apcs 3/32bit s.mwxcore o.mwxcore
+objasm -apcs 3/32bit s.mwxmisc o.mwxmisc
+objasm -apcs 3/32bit s.mwxsoft o.mwxsoft
+objasm -apcs 3/32bit s.mwxfpa o.mwxfpa
+objasm -apcs 3/32bit s.mwxfcore o.mwxfcore
+objasm -apcs 3/32bit s.mwxfmisc o.mwxfmisc
+objasm -apcs 3/32bit s.mwxroute o.mwxroute
+objasm -apcs 3/32bit/softfp s.mwxcfn o.mwxcfn
+libfile -c -o o.MWCCLib o.mwcstart o.mwcstub1 o.mwcstub2 o.mwcstub3 o.mwcstub4 o.mwcstub5 o.mwcstub6 o.mwcstub7 o.mwcstub8 o.mwchuge o.mwcnarrow o.mwcmisc99 o.mwctrig99 o.mwcexp99 o.mwcspec99 o.mwccore o.mwcmisc o.mwctrig o.mwcexp o.mwcspec o.mwcdec o.mwcsoft o.mwcfcore o.mwcfmisc o.mwcftrig o.mwcfexp o.mwcfspec o.mwccxfn o.mwccxop o.mwccxcmp o.mwcmore o.mwcinit o.mwcexit o.mwcprintf o.mwcfpprint o.mwcscanf o.mwxroute o.mwxcfn o.mwxcore o.mwxmisc o.mwxsoft o.mwxfpa o.mwxfcore o.mwxfmisc o.mwcfpe o.mwxmath

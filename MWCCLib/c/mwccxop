@@ -1,0 +1,112 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* MWCCLib: made by make/cplx.py. Do not edit. What cc calls for sums with complex numbers (/softfp) */
+
+#include <math.h>
+#include <complex.h>
+#include <float.h>
+#define W(x) (*(float *) &(x))
+
+
+#define N(a,b) ((double complex) ((a) + I * (b)))
+double complex _cxd_add (double a, double b, double c, double d) { return N ((a) + (c), (b) + (d)); }
+double complex _cxd_sub (double a, double b, double c, double d) { return N ((a) - (c), (b) - (d)); }
+double complex _cxd_neg (double a, double b) { return N (-(a), -(b)); }
+double complex _cxd_rsb (double a, double b, double c, double d) { return N ((c) - (a), (d) - (b)); }
+double complex _cxd_addr (double a, double b, double r) { return N ((a) + (r), (b)); }
+double complex _cxd_addi (double a, double b, double i) { return N ((a), (b) + (i)); }
+double complex _cxd_subr (double a, double b, double r) { return N ((a) - (r), (b)); }
+double complex _cxd_subi (double a, double b, double i) { return N ((a), (b) - (i)); }
+double complex _cxd_rsbr (double a, double b, double r) { return N ((r) - (a), -(b)); }
+double complex _cxd_rsbi (double a, double b, double i) { return N (-(a), (i) - (b)); }
+double complex _cxd_mulr (double a, double b, double r) { return N ((a) * (r), (b) * (r)); }
+double complex _cxd_muli (double a, double b, double i) { return N (-((b) * (i)), (a) * (i)); }
+double complex _cxd_divr (double a, double b, double r) { return N ((a) / (r), (b) / (r)); }
+double complex _cxd_divi (double a, double b, double i) { return N ((b) / (i), -((a) / (i))); }
+double complex _cxd_mul1i (double a, double b) { return N (-(b), (a)); }
+double complex _cxd_div1i (double a, double b) { return N ((b), -(a)); }
+double complex _cxd_from_r (double r) { return N ((r), (double) 0); }
+double complex _cxd_from_i (double i) { return N ((double) 0, (i)); }
+int __mwc_cxd_eq (double a, double b, double c, double d) { return (a) == (c) && (b) == (d); }
+double (creal) (double complex z) { return creal (z); }
+double (cimag) (double complex z) { return cimag (z); }
+double complex (conj) (double complex z) { return N (creal (z), -cimag (z)); }
+#undef N
+
+#define N(a,b) ((float complex) ((a) + I * (b)))
+float complex _cxf_add (int a, int b, int c, int d) { return N (W(a) + W(c), W(b) + W(d)); }
+float complex _cxf_sub (int a, int b, int c, int d) { return N (W(a) - W(c), W(b) - W(d)); }
+float complex _cxf_neg (int a, int b) { return N (-W(a), -W(b)); }
+float complex _cxf_rsb (int a, int b, int c, int d) { return N (W(c) - W(a), W(d) - W(b)); }
+float complex _cxf_addr (int a, int b, int r) { return N (W(a) + W(r), W(b)); }
+float complex _cxf_addi (int a, int b, int i) { return N (W(a), W(b) + W(i)); }
+float complex _cxf_subr (int a, int b, int r) { return N (W(a) - W(r), W(b)); }
+float complex _cxf_subi (int a, int b, int i) { return N (W(a), W(b) - W(i)); }
+float complex _cxf_rsbr (int a, int b, int r) { return N (W(r) - W(a), -W(b)); }
+float complex _cxf_rsbi (int a, int b, int i) { return N (-W(a), W(i) - W(b)); }
+float complex _cxf_mulr (int a, int b, int r) { return N (W(a) * W(r), W(b) * W(r)); }
+float complex _cxf_muli (int a, int b, int i) { return N (-(W(b) * W(i)), W(a) * W(i)); }
+float complex _cxf_divr (int a, int b, int r) { return N (W(a) / W(r), W(b) / W(r)); }
+float complex _cxf_divi (int a, int b, int i) { return N (W(b) / W(i), -(W(a) / W(i))); }
+float complex _cxf_mul1i (int a, int b) { return N (-W(b), W(a)); }
+float complex _cxf_div1i (int a, int b) { return N (W(b), -W(a)); }
+float complex _cxf_from_r (int r) { return N (W(r), (float) 0); }
+float complex _cxf_from_i (int i) { return N ((float) 0, W(i)); }
+int __mwc_cxf_eq (int a, int b, int c, int d) { return W(a) == W(c) && W(b) == W(d); }
+float (crealf) (float complex z) { return crealf (z); }
+float (cimagf) (float complex z) { return cimagf (z); }
+float complex (conjf) (float complex z) { return N (crealf (z), -cimagf (z)); }
+#undef N
+
+float complex _cxd_to_cxf (double a, double b) { float x = (float) a, y = (float) b; return (float complex) (x + I * y); }
+double complex _cxf_to_cxd (int a, int b) { return (double) W (a) + I * (double) W (b); }
+
+/* C99's G.5.1: when both parts come out as NaN, see if an infinity was lost on the way */
+#define BOX(x) (x = __copysignd (isinf (x) ? 1.0 : 0.0, x))
+#define FLAT(x) if (isnan (x)) x = __copysignd (0.0, x)
+double complex _cxd_mul (double a, double b, double c, double d)
+{
+    double ac = a * c, bd = b * d, ad = a * d, bc = b * c, x = ac - bd, y = ad + bc;
+    if (x != x && y != y)
+    {
+        int again = 0;
+        if (isinf (a) || isinf (b)) { BOX (a); BOX (b); FLAT (c); FLAT (d); again = 1; }
+        if (isinf (c) || isinf (d)) { BOX (c); BOX (d); FLAT (a); FLAT (b); again = 1; }
+        if (!again && (isinf (ac) || isinf (bd) || isinf (ad) || isinf (bc)))
+        { FLAT (a); FLAT (b); FLAT (c); FLAT (d); again = 1; }
+        if (again) { x = INFINITY * (a * c - b * d); y = INFINITY * (a * d + b * c); }
+    }
+    return x + I * y;
+}
+/* G.5.1's division, with the numbers scaled if a product of two could overflow or vanish */
+double __mwc_scalbn (double, int); int __mwc_ilogb (double);
+#define EXPO(x) ((*(unsigned int *) &(x) >> 20) & 0x7FF)
+#define MILD(x) (EXPO (x) - 623 <= 800 || x == 0)
+static int scale (double *a, double *b)		/* the bigger one to between 1 and 2, if they're finite and not both 0 */
+{
+    unsigned int e = EXPO (*a), f = EXPO (*b); int n;
+    if (e == 0x7FF || f == 0x7FF || (*a == 0 && *b == 0)) return 0;
+    n = e > f ? __mwc_ilogb (*a) : f > e ? __mwc_ilogb (*b) : e ? (int) e - 1023 : __mwc_ilogb (fabs (*a) > fabs (*b) ? *a : *b);
+    *a = __mwc_scalbn (*a, -n); *b = __mwc_scalbn (*b, -n); return n;
+}
+double complex _cxd_div (double a, double b, double c, double d)
+{
+    double q, x, y, m; int n = 0;
+    if (!(MILD (a) && MILD (b) && MILD (c) && MILD (d))) n = scale (&a, &b) - scale (&c, &d);
+    q = c * c + d * d;
+    x = a * c + b * d; y = b * c - a * d;
+    if (q != 0) { x /= q; y /= q; if (n) { x = __mwc_scalbn (x, n); y = __mwc_scalbn (y, n); } }
+    else if (a == a || b == b) { m = a == a && b == b ? 1 / q : INFINITY; m = __copysignd (m, c); x = m * a; y = m * b; return x + I * y; }
+    if (x != x && y != y)
+    {
+        if ((isinf (a) || isinf (b)) && isfinite (c) && isfinite (d))
+        { BOX (a); BOX (b); x = INFINITY * (a * c + b * d); y = INFINITY * (b * c - a * d); }
+        else if ((isinf (c) || isinf (d)) && isfinite (a) && isfinite (b))
+        { BOX (c); BOX (d); x = 0.0 * (a * c + b * d); y = 0.0 * (b * c - a * d); }
+    }
+    return x + I * y;
+}
+/* a float's sums can't overflow a double, or lose anything in one */
+float complex _cxf_mul (int a, int b, int c, int d) { return (float complex) _cxd_mul (W (a), W (b), W (c), W (d)); }
+float complex _cxf_div (int a, int b, int c, int d) { return (float complex) _cxd_div (W (a), W (b), W (c), W (d)); }
+double complex _cxd_rdv (double a, double b, double c, double d) { return _cxd_div (c, d, a, b); }
+float complex _cxf_rdv (int a, int b, int c, int d) { return (float complex) _cxd_div (W (c), W (d), W (a), W (b)); }

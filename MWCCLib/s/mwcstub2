@@ -1,0 +1,168 @@
+; Copyright 2002 Pace Micro Technology plc
+; Copyright (C) Acorn Computers Ltd., 2002.
+; Made by make/gen.py from RISC_OSLib's kernel.s.k_entries2 (Apache licence: see LICENSE-RISC_OSLib).
+; Changed for MWCCLib by Andrew Youll, December 2026.
+; CLib's entry chunk 4, in place of the one in C:o.stubs. The eight conversions between
+; 64-bit whole numbers and double or float keep their places but have new names: CLib's use
+; FPA when the answer isn't exact, and MWCCLib's (s.mwccore) are linked instead.
+        AREA    |Stub$$Init|, CODE, READONLY
+        DCD     4
+        DCD     |mwc_entries2_start|
+        DCD     |mwc_entries2_end|
+        DCD     0
+        DCD     0
+        AREA    |Stub$$Entries|, CODE, READONLY
+|mwc_entries2_start|
+        EXPORT  |__rt_allocauto|
+|__rt_allocauto|
+        MOV     pc, #0
+        EXPORT  |__rt_freeauto|
+|__rt_freeauto|
+        MOV     pc, #0
+        EXPORT  |_ll_from_u|
+|_ll_from_u|
+        MOV     pc, #0
+        EXPORT  |_ll_from_l|
+|_ll_from_l|
+        MOV     pc, #0
+        EXPORT  |_ll_to_l|
+|_ll_to_l|
+        MOV     pc, #0
+        EXPORT  |_ll_add|
+|_ll_add|
+        MOV     pc, #0
+        EXPORT  |_ll_addlu|
+|_ll_addlu|
+        MOV     pc, #0
+        EXPORT  |_ll_addls|
+|_ll_addls|
+        MOV     pc, #0
+        EXPORT  |_ll_adduu|
+|_ll_adduu|
+        MOV     pc, #0
+        EXPORT  |_ll_addss|
+|_ll_addss|
+        MOV     pc, #0
+        EXPORT  |_ll_sub|
+|_ll_sub|
+        MOV     pc, #0
+        EXPORT  |_ll_sublu|
+|_ll_sublu|
+        MOV     pc, #0
+        EXPORT  |_ll_subls|
+|_ll_subls|
+        MOV     pc, #0
+        EXPORT  |_ll_subuu|
+|_ll_subuu|
+        MOV     pc, #0
+        EXPORT  |_ll_subss|
+|_ll_subss|
+        MOV     pc, #0
+        EXPORT  |_ll_rsb|
+|_ll_rsb|
+        MOV     pc, #0
+        EXPORT  |_ll_rsblu|
+|_ll_rsblu|
+        MOV     pc, #0
+        EXPORT  |_ll_rsbls|
+|_ll_rsbls|
+        MOV     pc, #0
+        EXPORT  |_ll_rsbuu|
+|_ll_rsbuu|
+        MOV     pc, #0
+        EXPORT  |_ll_rsbss|
+|_ll_rsbss|
+        MOV     pc, #0
+        EXPORT  |_ll_mul|
+|_ll_mul|
+        MOV     pc, #0
+        EXPORT  |_ll_mullu|
+|_ll_mullu|
+        MOV     pc, #0
+        EXPORT  |_ll_mulls|
+|_ll_mulls|
+        MOV     pc, #0
+        EXPORT  |_ll_muluu|
+|_ll_muluu|
+        MOV     pc, #0
+        EXPORT  |_ll_mulss|
+|_ll_mulss|
+        MOV     pc, #0
+        EXPORT  |_ll_udiv|
+|_ll_udiv|
+        MOV     pc, #0
+        EXPORT  |_ll_urdv|
+|_ll_urdv|
+        MOV     pc, #0
+        EXPORT  |_ll_udiv10|
+|_ll_udiv10|
+        MOV     pc, #0
+        EXPORT  |_ll_sdiv|
+|_ll_sdiv|
+        MOV     pc, #0
+        EXPORT  |_ll_srdv|
+|_ll_srdv|
+        MOV     pc, #0
+        EXPORT  |_ll_sdiv10|
+|_ll_sdiv10|
+        MOV     pc, #0
+        EXPORT  |_ll_not|
+|_ll_not|
+        MOV     pc, #0
+        EXPORT  |_ll_neg|
+|_ll_neg|
+        MOV     pc, #0
+        EXPORT  |_ll_and|
+|_ll_and|
+        MOV     pc, #0
+        EXPORT  |_ll_or|
+|_ll_or|
+        MOV     pc, #0
+        EXPORT  |_ll_eor|
+|_ll_eor|
+        MOV     pc, #0
+        EXPORT  |_ll_shift_l|
+|_ll_shift_l|
+        MOV     pc, #0
+        EXPORT  |_ll_ushift_r|
+|_ll_ushift_r|
+        MOV     pc, #0
+        EXPORT  |_ll_sshift_r|
+|_ll_sshift_r|
+        MOV     pc, #0
+        EXPORT  |_ll_cmpu|
+|_ll_cmpu|
+        MOV     pc, #0
+        EXPORT  |_ll_cmpge|
+|_ll_cmpge|
+        MOV     pc, #0
+        EXPORT  |_ll_cmple|
+|_ll_cmple|
+        MOV     pc, #0
+        EXPORT  |__mwc_fpa_ll_uto_d|
+|__mwc_fpa_ll_uto_d|
+        MOV     pc, #0                  ; _ll_uto_d
+        EXPORT  |__mwc_fpa_ll_sto_d|
+|__mwc_fpa_ll_sto_d|
+        MOV     pc, #0                  ; _ll_sto_d
+        EXPORT  |__mwc_fpa_ll_uto_f|
+|__mwc_fpa_ll_uto_f|
+        MOV     pc, #0                  ; _ll_uto_f
+        EXPORT  |__mwc_fpa_ll_sto_f|
+|__mwc_fpa_ll_sto_f|
+        MOV     pc, #0                  ; _ll_sto_f
+        EXPORT  |__mwc_fpa_ll_ufrom_d|
+|__mwc_fpa_ll_ufrom_d|
+        MOV     pc, #0                  ; _ll_ufrom_d
+        EXPORT  |__mwc_fpa_ll_sfrom_d|
+|__mwc_fpa_ll_sfrom_d|
+        MOV     pc, #0                  ; _ll_sfrom_d
+        EXPORT  |__mwc_fpa_ll_ufrom_f|
+|__mwc_fpa_ll_ufrom_f|
+        MOV     pc, #0                  ; _ll_ufrom_f
+        EXPORT  |__mwc_fpa_ll_sfrom_f|
+|__mwc_fpa_ll_sfrom_f|
+        MOV     pc, #0                  ; _ll_sfrom_f
+|mwc_entries2_end|
+        %       |mwc_entries2_end| - |mwc_entries2_start|
+        END

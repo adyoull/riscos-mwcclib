@@ -1,0 +1,230 @@
+; Copyright 2002 Pace Micro Technology plc
+; Copyright (C) Acorn Computers Ltd., 1988.
+; Made by make/stubs.py from RISC_OSLib's clib.s.cl_stub2 (Apache licence: see LICENSE-RISC_OSLib). Do not edit.
+; Changed for MWCCLib by Andrew Youll, December 2026: the functions that MWCCLib has itself have new names
+; here (__clib_sin and so on), so that a program that calls sin gets MWCCLib's.
+        AREA    |Stub$$Init|, CODE, READONLY
+        DCD     &5
+        DCD     |Stub$$Entries|
+        DCD     |Stub$$Entries.D8|
+        DCD     &0
+        DCD     &0
+        AREA    |Stub$$Entries|, CODE, READONLY
+        EXPORT  |__clib___fpclassifyf| [FPREGARGS]
+|__clib___fpclassifyf|
+        MOV     pc, #0
+        EXPORT  |__clib___fpclassifyd| [FPREGARGS]
+|__clib___fpclassifyd|
+        MOV     pc, #0
+        EXPORT  |__clib___signbitf| [FPREGARGS]
+|__clib___signbitf|
+        MOV     pc, #0
+        EXPORT  |__clib___signbitd| [FPREGARGS]
+|__clib___signbitd|
+        MOV     pc, #0
+        EXPORT  |__clib___copysignd| [FPREGARGS]
+|__clib___copysignd|
+        MOV     pc, #0
+        EXPORT  |__clib___copysignf| [FPREGARGS]
+|__clib___copysignf|
+        MOV     pc, #0
+        EXPORT  |__clib_nan|
+|__clib_nan|
+        MOV     pc, #0
+        EXPORT  |__clib_nanf|
+|__clib_nanf|
+        MOV     pc, #0
+        EXPORT  |__clib_nextafter|
+|__clib_nextafter|
+        MOV     pc, #0
+        EXPORT  |__clib_nextafterf|
+|__clib_nextafterf|
+        MOV     pc, #0
+        EXPORT  |__clib_fdim|
+|__clib_fdim|
+        MOV     pc, #0
+        EXPORT  |__clib_fdimf|
+|__clib_fdimf|
+        MOV     pc, #0
+        EXPORT  |__clib_fmax|
+|__clib_fmax|
+        MOV     pc, #0
+        EXPORT  |__clib_fmaxf|
+|__clib_fmaxf|
+        MOV     pc, #0
+        EXPORT  |__clib_fmin|
+|__clib_fmin|
+        MOV     pc, #0
+        EXPORT  |__clib_fminf|
+|__clib_fminf|
+        MOV     pc, #0
+        EXPORT  |__clib_fabsf|
+|__clib_fabsf|
+        MOV     pc, #0
+        EXPORT  |__clib_hypot|
+|__clib_hypot|
+        MOV     pc, #0
+        EXPORT  |__clib_hypotf|
+|__clib_hypotf|
+        MOV     pc, #0
+        EXPORT  |__clib_feclearexcept|
+|__clib_feclearexcept|
+        MOV     pc, #0
+        EXPORT  |__clib_fegetexceptflag|
+|__clib_fegetexceptflag|
+        MOV     pc, #0
+        EXPORT  |__clib_feraiseexcept|
+|__clib_feraiseexcept|
+        MOV     pc, #0
+        EXPORT  |__clib_fesetexceptflag|
+|__clib_fesetexceptflag|
+        MOV     pc, #0
+        EXPORT  |__clib_fetestexcept|
+|__clib_fetestexcept|
+        MOV     pc, #0
+        EXPORT  |__clib_fegetround|
+|__clib_fegetround|
+        MOV     pc, #0
+        EXPORT  |__clib_fesetround|
+|__clib_fesetround|
+        MOV     pc, #0
+        EXPORT  |__clib_fegetenv|
+|__clib_fegetenv|
+        MOV     pc, #0
+        EXPORT  |__clib_feholdexcept|
+|__clib_feholdexcept|
+        MOV     pc, #0
+        EXPORT  |__clib_fesetenv|
+|__clib_fesetenv|
+        MOV     pc, #0
+        EXPORT  |__clib_feupdateenv|
+|__clib_feupdateenv|
+        MOV     pc, #0
+        EXPORT  |__clib__snprintf|
+|__clib__snprintf|
+        MOV     pc, #0
+        EXPORT  |__clib_snprintf|
+|__clib_snprintf|
+        MOV     pc, #0
+        EXPORT  |__clib_vsnprintf|
+|__clib_vsnprintf|
+        MOV     pc, #0
+        EXPORT  |__clib_vfscanf|
+|__clib_vfscanf|
+        MOV     pc, #0
+        EXPORT  |__clib_vscanf|
+|__clib_vscanf|
+        MOV     pc, #0
+        EXPORT  |__clib_vsscanf|
+|__clib_vsscanf|
+        MOV     pc, #0
+        EXPORT  |__clib_ceilf|
+|__clib_ceilf|
+        MOV     pc, #0
+        EXPORT  |__clib_floorf|
+|__clib_floorf|
+        MOV     pc, #0
+        EXPORT  |__clib_nearbyint|
+|__clib_nearbyint|
+        MOV     pc, #0
+        EXPORT  |__clib_nearbyintf|
+|__clib_nearbyintf|
+        MOV     pc, #0
+        EXPORT  |__clib_rint|
+|__clib_rint|
+        MOV     pc, #0
+        EXPORT  |__clib_rintf|
+|__clib_rintf|
+        MOV     pc, #0
+        EXPORT  |__clib_lrint|
+|__clib_lrint|
+        MOV     pc, #0
+        EXPORT  |__clib_lrintf|
+|__clib_lrintf|
+        MOV     pc, #0
+        EXPORT  |__clib_round|
+|__clib_round|
+        MOV     pc, #0
+        EXPORT  |__clib_roundf|
+|__clib_roundf|
+        MOV     pc, #0
+        EXPORT  |__clib_lround|
+|__clib_lround|
+        MOV     pc, #0
+        EXPORT  |__clib_lroundf|
+|__clib_lroundf|
+        MOV     pc, #0
+        EXPORT  |__clib_trunc|
+|__clib_trunc|
+        MOV     pc, #0
+        EXPORT  |__clib_truncf|
+|__clib_truncf|
+        MOV     pc, #0
+        EXPORT  |__clib_remainder|
+|__clib_remainder|
+        MOV     pc, #0
+        EXPORT  |__clib_remainderf|
+|__clib_remainderf|
+        MOV     pc, #0
+        EXPORT  |llabs|
+|llabs|
+        MOV     pc, #0
+        EXPORT  |lldiv|
+|lldiv|
+        MOV     pc, #0
+|Stub$$Entries.D8|
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        END

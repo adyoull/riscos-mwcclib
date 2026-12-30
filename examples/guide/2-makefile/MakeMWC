@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+# After: MWCCLib. Add -DMWC_FPA to CFLAGS for CLib's own answers and errors
+CC      = cc
+CFLAGS  = -c -c99 -depend !Depend -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -I@
+LIBS    = o.stats MWCCLib:o.MWCCLib
+
+Report: o.report $(LIBS)
+        link -aif -o $@ o.report $(LIBS)
+
+o.report: c.report h.stats
+        $(CC) $(CFLAGS) -o $@ c.report
+o.stats: c.stats h.stats
+        $(CC) $(CFLAGS) -o $@ c.stats
+
+# Dynamic dependencies:
+o.report:	c.report
+o.report:	MWCCLib:h.stdio
+o.report:	h.stats
+o.stats:	c.stats
+o.stats:	MWCCLib:h.math
+o.stats:	h.stats

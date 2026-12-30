@@ -1,0 +1,130 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/build.py. Do not edit. C99's names for the routines in s.mwcexp
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY, ALIGN=3
+        IMPORT  |__mwc_exp2|
+        EXPORT  |exp2|
+        EXPORT  |__mwc_99_exp2|
+|exp2|
+|__mwc_99_exp2|
+        B       |__mwc_exp2|
+        IMPORT  |__mwc_expm1|
+        EXPORT  |expm1|
+        EXPORT  |__mwc_99_expm1|
+|expm1|
+|__mwc_99_expm1|
+        B       |__mwc_expm1|
+        IMPORT  |__mwc_log2|
+        EXPORT  |log2|
+        EXPORT  |__mwc_99_log2|
+|log2|
+|__mwc_99_log2|
+        B       |__mwc_log2|
+        IMPORT  |__mwc_log1p|
+        EXPORT  |log1p|
+        EXPORT  |__mwc_99_log1p|
+|log1p|
+|__mwc_99_log1p|
+        B       |__mwc_log1p|
+        IMPORT  |__mwc_asinh|
+        EXPORT  |asinh|
+        EXPORT  |__mwc_99_asinh|
+|asinh|
+|__mwc_99_asinh|
+        B       |__mwc_asinh|
+        IMPORT  |__mwc_acosh|
+        EXPORT  |acosh|
+        EXPORT  |__mwc_99_acosh|
+|acosh|
+|__mwc_99_acosh|
+        B       |__mwc_acosh|
+        IMPORT  |__mwc_atanh|
+        EXPORT  |atanh|
+        EXPORT  |__mwc_99_atanh|
+|atanh|
+|__mwc_99_atanh|
+        B       |__mwc_atanh|
+        IMPORT  |__mwc_expf|
+        EXPORT  |expf|
+        EXPORT  |__mwc_99_expf|
+|expf|
+|__mwc_99_expf|
+        B       |__mwc_expf|
+        IMPORT  |__mwc_logf|
+        EXPORT  |logf|
+        EXPORT  |__mwc_99_logf|
+|logf|
+|__mwc_99_logf|
+        B       |__mwc_logf|
+        IMPORT  |__mwc_log10f|
+        EXPORT  |log10f|
+        EXPORT  |__mwc_99_log10f|
+|log10f|
+|__mwc_99_log10f|
+        B       |__mwc_log10f|
+        IMPORT  |__mwc_powf|
+        EXPORT  |powf|
+        EXPORT  |__mwc_99_powf|
+|powf|
+|__mwc_99_powf|
+        B       |__mwc_powf|
+        IMPORT  |__mwc_sinhf|
+        EXPORT  |sinhf|
+        EXPORT  |__mwc_99_sinhf|
+|sinhf|
+|__mwc_99_sinhf|
+        B       |__mwc_sinhf|
+        IMPORT  |__mwc_coshf|
+        EXPORT  |coshf|
+        EXPORT  |__mwc_99_coshf|
+|coshf|
+|__mwc_99_coshf|
+        B       |__mwc_coshf|
+        IMPORT  |__mwc_tanhf|
+        EXPORT  |tanhf|
+        EXPORT  |__mwc_99_tanhf|
+|tanhf|
+|__mwc_99_tanhf|
+        B       |__mwc_tanhf|
+        IMPORT  |__mwc_exp2f|
+        EXPORT  |exp2f|
+        EXPORT  |__mwc_99_exp2f|
+|exp2f|
+|__mwc_99_exp2f|
+        B       |__mwc_exp2f|
+        IMPORT  |__mwc_expm1f|
+        EXPORT  |expm1f|
+        EXPORT  |__mwc_99_expm1f|
+|expm1f|
+|__mwc_99_expm1f|
+        B       |__mwc_expm1f|
+        IMPORT  |__mwc_log2f|
+        EXPORT  |log2f|
+        EXPORT  |__mwc_99_log2f|
+|log2f|
+|__mwc_99_log2f|
+        B       |__mwc_log2f|
+        IMPORT  |__mwc_log1pf|
+        EXPORT  |log1pf|
+        EXPORT  |__mwc_99_log1pf|
+|log1pf|
+|__mwc_99_log1pf|
+        B       |__mwc_log1pf|
+        IMPORT  |__mwc_asinhf|
+        EXPORT  |asinhf|
+        EXPORT  |__mwc_99_asinhf|
+|asinhf|
+|__mwc_99_asinhf|
+        B       |__mwc_asinhf|
+        IMPORT  |__mwc_acoshf|
+        EXPORT  |acoshf|
+        EXPORT  |__mwc_99_acoshf|
+|acoshf|
+|__mwc_99_acoshf|
+        B       |__mwc_acoshf|
+        IMPORT  |__mwc_atanhf|
+        EXPORT  |atanhf|
+        EXPORT  |__mwc_99_atanhf|
+|atanhf|
+|__mwc_99_atanhf|
+        B       |__mwc_atanhf|
+        END

@@ -1,0 +1,266 @@
+; Copyright 2002 Pace Micro Technology plc
+; Copyright (C) Acorn Computers Ltd., 1988.
+; Made by make/stubs.py from RISC_OSLib's clib.s.cl_stub3 (Apache licence: see LICENSE-RISC_OSLib). Do not edit.
+; Changed for MWCCLib by Andrew Youll, December 2026: the functions that MWCCLib has itself have new names
+; here (__clib_sin and so on), so that a program that calls sin gets MWCCLib's.
+        AREA    |Stub$$Init|, CODE, READONLY
+        DCD     &7
+        DCD     |Stub$$Entries|
+        DCD     |Stub$$Entries.FC|
+        DCD     &0
+        DCD     &0
+        AREA    |Stub$$Entries|, CODE, READONLY
+        EXPORT  |__clib_acosf|
+|__clib_acosf|
+        MOV     pc, #0
+        EXPORT  |__clib_asinf|
+|__clib_asinf|
+        MOV     pc, #0
+        EXPORT  |__clib_atanf|
+|__clib_atanf|
+        MOV     pc, #0
+        EXPORT  |__clib_atan2f|
+|__clib_atan2f|
+        MOV     pc, #0
+        EXPORT  |__clib_cosf|
+|__clib_cosf|
+        MOV     pc, #0
+        EXPORT  |__clib_sinf|
+|__clib_sinf|
+        MOV     pc, #0
+        EXPORT  |__clib_tanf|
+|__clib_tanf|
+        MOV     pc, #0
+        EXPORT  |__clib_acosh|
+|__clib_acosh|
+        MOV     pc, #0
+        EXPORT  |__clib_acoshf|
+|__clib_acoshf|
+        MOV     pc, #0
+        EXPORT  |__clib_asinh|
+|__clib_asinh|
+        MOV     pc, #0
+        EXPORT  |__clib_asinhf|
+|__clib_asinhf|
+        MOV     pc, #0
+        EXPORT  |__clib_atanh|
+|__clib_atanh|
+        MOV     pc, #0
+        EXPORT  |__clib_atanhf|
+|__clib_atanhf|
+        MOV     pc, #0
+        EXPORT  |__clib_expf|
+|__clib_expf|
+        MOV     pc, #0
+        EXPORT  |__clib_exp2|
+|__clib_exp2|
+        MOV     pc, #0
+        EXPORT  |__clib_exp2f|
+|__clib_exp2f|
+        MOV     pc, #0
+        EXPORT  |__clib_expm1|
+|__clib_expm1|
+        MOV     pc, #0
+        EXPORT  |__clib_expm1f|
+|__clib_expm1f|
+        MOV     pc, #0
+        EXPORT  |__clib_frexpf|
+|__clib_frexpf|
+        MOV     pc, #0
+        EXPORT  |__clib_ilogb|
+|__clib_ilogb|
+        MOV     pc, #0
+        EXPORT  |__clib_ilogbf|
+|__clib_ilogbf|
+        MOV     pc, #0
+        EXPORT  |__clib_ldexpf|
+|__clib_ldexpf|
+        MOV     pc, #0
+        EXPORT  |__clib_logf|
+|__clib_logf|
+        MOV     pc, #0
+        EXPORT  |__clib_log10f|
+|__clib_log10f|
+        MOV     pc, #0
+        EXPORT  |__clib_log1p|
+|__clib_log1p|
+        MOV     pc, #0
+        EXPORT  |__clib_log1pf|
+|__clib_log1pf|
+        MOV     pc, #0
+        EXPORT  |__clib_log2|
+|__clib_log2|
+        MOV     pc, #0
+        EXPORT  |__clib_log2f|
+|__clib_log2f|
+        MOV     pc, #0
+        EXPORT  |__clib_logb|
+|__clib_logb|
+        MOV     pc, #0
+        EXPORT  |__clib_logbf|
+|__clib_logbf|
+        MOV     pc, #0
+        EXPORT  |__clib_modff|
+|__clib_modff|
+        MOV     pc, #0
+        EXPORT  |__clib_fmodf|
+|__clib_fmodf|
+        MOV     pc, #0
+        EXPORT  |__clib_scalbn|
+|__clib_scalbn|
+        MOV     pc, #0
+        EXPORT  |__clib_scalbnf|
+|__clib_scalbnf|
+        MOV     pc, #0
+        EXPORT  |__clib_scalbln|
+|__clib_scalbln|
+        MOV     pc, #0
+        EXPORT  |__clib_scalblnf|
+|__clib_scalblnf|
+        MOV     pc, #0
+        EXPORT  |__clib_cbrt|
+|__clib_cbrt|
+        MOV     pc, #0
+        EXPORT  |__clib_cbrtf|
+|__clib_cbrtf|
+        MOV     pc, #0
+        EXPORT  |__clib_powf|
+|__clib_powf|
+        MOV     pc, #0
+        EXPORT  |__clib_sqrtf|
+|__clib_sqrtf|
+        MOV     pc, #0
+        EXPORT  |__clib_erf|
+|__clib_erf|
+        MOV     pc, #0
+        EXPORT  |__clib_erff|
+|__clib_erff|
+        MOV     pc, #0
+        EXPORT  |__clib_erfc|
+|__clib_erfc|
+        MOV     pc, #0
+        EXPORT  |__clib_erfcf|
+|__clib_erfcf|
+        MOV     pc, #0
+        EXPORT  |__clib_lgamma|
+|__clib_lgamma|
+        MOV     pc, #0
+        EXPORT  |__clib_lgammaf|
+|__clib_lgammaf|
+        MOV     pc, #0
+        EXPORT  |__clib_tgamma|
+|__clib_tgamma|
+        MOV     pc, #0
+        EXPORT  |__clib_tgammaf|
+|__clib_tgammaf|
+        MOV     pc, #0
+        EXPORT  |__clib_nexttoward|
+|__clib_nexttoward|
+        MOV     pc, #0
+        EXPORT  |__clib_nexttowardf|
+|__clib_nexttowardf|
+        MOV     pc, #0
+        EXPORT  |__clib_fmaf|
+|__clib_fmaf|
+        MOV     pc, #0
+        EXPORT  |__clib_copysign|
+|__clib_copysign|
+        MOV     pc, #0
+        EXPORT  |__clib_copysignf|
+|__clib_copysignf|
+        MOV     pc, #0
+        EXPORT  |__clib_fma|
+|__clib_fma|
+        MOV     pc, #0
+        EXPORT  |__clib_remquo|
+|__clib_remquo|
+        MOV     pc, #0
+        EXPORT  |__clib_remquof|
+|__clib_remquof|
+        MOV     pc, #0
+        EXPORT  |__clib_llrint|
+|__clib_llrint|
+        MOV     pc, #0
+        EXPORT  |__clib_llrintf|
+|__clib_llrintf|
+        MOV     pc, #0
+        EXPORT  |__clib_llround|
+|__clib_llround|
+        MOV     pc, #0
+        EXPORT  |__clib_llroundf|
+|__clib_llroundf|
+        MOV     pc, #0
+        EXPORT  |__clib_coshf|
+|__clib_coshf|
+        MOV     pc, #0
+        EXPORT  |__clib_sinhf|
+|__clib_sinhf|
+        MOV     pc, #0
+        EXPORT  |__clib_tanhf|
+|__clib_tanhf|
+        MOV     pc, #0
+|Stub$$Entries.FC|
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        END

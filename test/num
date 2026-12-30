@@ -1,0 +1,18 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* Numbers through cJSON and back: parse, print, parse again */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "cJSON.h"
+int main (void)
+{
+  static const char *const t[] = { "0", "-0", "1", "-1", "0.1", "0.5", "123456789", "3.141592653589793", "1e10", "1.5e300", "-2.5e-300", "1e-5", "12345678901234567890", "0.30000000000000004", "2147483648", "-2147483649", "1e400" };
+  unsigned i, k; char b[64];
+  for (i = 0; i < sizeof t / sizeof t[0]; i++)
+    { cJSON *j = cJSON_Parse (t[i]); char *s = j ? cJSON_PrintUnformatted (j) : 0; union { double d; unsigned w[2]; } u; u.d = j ? j->valuedouble : 0;
+      printf ("%s -> %s %08x%08x %d\n", t[i], s ? s : "null", u.w[0], u.w[1], j ? j->valueint : 0); if (s) free (s); cJSON_Delete (j); }
+  for (i = 0, k = 12345; i < 2000; i++)
+    { union { double d; unsigned w[2]; } u, v; cJSON *a; char *s; k = k * 1103515245u + 12345u; u.w[1] = k; k = k * 1103515245u + 12345u; u.w[0] = (k & 0x800FFFFFu) | (1023u - 60 + (k >> 20) % 120u) << 20;
+      a = cJSON_CreateArray (); cJSON_AddItemToArray (a, cJSON_CreateNumber (u.d)); s = cJSON_Print (a); cJSON_Delete (a); a = cJSON_Parse (s); v.d = cJSON_GetArrayItem (a, 0)->valuedouble; printf ("%s %s\n", s, u.w[0] == v.w[0] && u.w[1] == v.w[1] ? "same" : "DIFFERENT"); free (s); cJSON_Delete (a); }
+  sprintf (b, "%d", i); puts (b); return 0;
+}

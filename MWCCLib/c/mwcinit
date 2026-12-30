@@ -1,0 +1,101 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* MWCCLib: the VFP context that sums on core 0 need, made before main and given back at the end (CLib
+   calls these two: s.mwcstart); and the few pieces that
+   are easier in C. Compiled /softfp. No sums in here. */
+#include <stdlib.h>
+extern int __clib_atexit (void (*) (void));	/* CLib's own (s.mwcstub1) */
+#include <errno.h>
+#include "kernel.h"
+
+const char __mwc_copyright[] = "MWCCLib (c) 2026 Andrew Youll, MIT licence";
+
+#define VFPSupport_CreateContext 0x58EC1
+#define VFPSupport_DestroyContext 0x58EC2
+#define X 0x20000
+#define OS_ReadVarVal 0x23
+#define OS_SynchroniseCodeAreas 0x6E
+
+static int context, before;
+int __mwc_listed;			/* stop is on CLib's atexit list */
+
+static void stop (void)
+{
+  _kernel_swi_regs r;
+  if (!context) return;
+  r.r[0] = context; r.r[1] = before;
+  _kernel_swi (VFPSupport_DestroyContext | X, &r, &r);
+  context = 0;
+}
+
+/* CLib calls this before the program's atexit functions, which may do sums: then it's left
+   to the first thing on that list, which is the last to be called */
+void __mwc_stop (void) { if (!__mwc_listed) stop (); }
+
+int atexit (void (*f) (void))
+{
+  if (!__mwc_listed && __clib_atexit (stop) == 0) __mwc_listed = 1;
+  return __clib_atexit (f);
+}
+
+/* Tables of routines, and what each is to become: a branch is put at its start. It's the
+   program's own memory, and nothing has used them yet.
+   0: on a machine that can't run the VFP routines (no VFP, or not VFPv3: an Iyonix, a Risc PC,
+      a Pi 1), to its whole-number or FPA one (s.mwcfcore and the others)
+   1: the same, for the routines that give FPA's answers (s.mwxfcore, s.mwxfmisc)
+   2: to the one that gives FPA's answers and errors, if the program was compiled with
+      -DMWC_FPA (s.mwxroute; it isn't linked otherwise) */
+extern unsigned int *const __mwc_table[6];
+extern const double __mwc_huge_val;
+static void change (int t)
+{
+  unsigned int *p, to, lo = 0xFFFFFFFF, hi = 0; _kernel_swi_regs r;
+  for (p = __mwc_table[2 * t]; p < __mwc_table[2 * t + 1]; p += 2)
+    {
+      if (!p[0]) continue;		/* not in this program */
+      to = p[1] & 1 ? *(unsigned int *) (p[1] - 1) : p[1];
+      *(unsigned int *) p[0] = 0xEA000000 | (((to - p[0] - 8) >> 2) & 0xFFFFFF);
+      if (p[0] < lo) lo = p[0];
+      if (p[0] > hi) hi = p[0];
+    }
+  if (!hi) return;
+  r.r[0] = 1; r.r[1] = (int) lo; r.r[2] = (int) hi;
+  _kernel_swi (OS_SynchroniseCodeAreas | X, &r, &r);
+}
+
+int __mwc_route;			/* 1: with FPA's answers (c.mwcscanf asks) */
+static void fpa_answers (void)
+{
+  unsigned int *h = (unsigned int *) &__mwc_huge_val;
+  if (__mwc_table[5] - __mwc_table[4] <= 2) return;	/* not asked for */
+  change (2); __mwc_route = 1;
+  h[0] = 0x7FEFFFFF; h[1] = 0xFFFFFFFF;		/* HUGE_VAL is DBL_MAX, as CLib's */
+}
+
+int __mwc_fpa;				/* 1: no VFP here */
+
+int __mwc_start (void)			/* 0: this isn't where the main program is */
+{
+  _kernel_swi_regs r;
+  if (context || __mwc_fpa) return 0;
+  r.r[0] = (int) "MWCCLib$FPA"; r.r[1] = 0; r.r[2] = -1; r.r[3] = 0; r.r[4] = 0;
+  _kernel_swi (OS_ReadVarVal | X, &r, &r);	/* (set, for a test: use FPA anyway) */
+  if (r.r[2] == 0 || r.r[2] == -1)
+    {				/* user mode, made the current one, 32 registers: only */
+      r.r[0] = (int) 0x80000001; r.r[1] = 32; r.r[2] = 0; r.r[3] = 0;	/* VFPv3 has those */
+      if (_kernel_swi (VFPSupport_CreateContext | X, &r, &r) == 0)
+	{ context = r.r[0]; before = r.r[1]; fpa_answers (); return 0; }
+    }
+  __mwc_fpa = 1; change (0); change (1); fpa_answers ();
+  return 0;
+}
+
+/* A C90 function's answer is infinite or not a number: set errno if its arguments weren't */
+typedef struct { unsigned int hi, lo; } word2;
+#define special(h) (((h) << 1) >= 0xFFE00000u)
+double __mwc_matherr (double r, const word2 *a, int n)
+{
+  const word2 *q = (const word2 *) &r; int i;
+  for (i = 0; i < n; i++) if (special (a[i].hi) && ((a[i].hi << 12) | a[i].lo || (q->hi << 12) == 0)) return r;
+  errno = ((q->hi << 12) | q->lo) ? EDOM : ERANGE;
+  return r;
+}

@@ -1,0 +1,21 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+#include <stdio.h>
+#include <math.h>
+#include <time.h>
+
+int main (void)
+{
+  const int n = 2000000;
+  double sum = 0, x;
+  clock_t start = clock ();
+  int i;
+  for (i = 0; i < n; i++)               /* the area of a quarter circle, times 4 */
+  {
+    x = (i + 0.5) / n;
+    sum += sqrt (1 - x * x);
+  }
+  printf ("pi is about %.12f (off by %.1e)\n", 4 * sum / n, 4 * sum / n - acos (-1.0));
+  printf ("exp (1) = %.17g, sin (1) = %.17g\n", exp (1), sin (1));
+  printf ("%.2f seconds\n", (double) (clock () - start) / CLOCKS_PER_SEC);
+  return 0;
+}

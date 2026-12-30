@@ -1,0 +1,82 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/fallback.py. Do not edit.
+; For machines without VFPv3 (Iyonix, Risc PC, Pi 1): what s.mwcspec's routines become there:
+; whole-number sums (s.mwcsoft), and CLib's own functions, which use FPA. A double is in a register pair as FPA has it in memory. The table at the end pairs each
+; routine with the one here; c.mwcinit puts a branch at the start of each if they're needed.
+        AREA    |C$$code$$MWCOld|, CODE, READONLY
+        IMPORT  |__clib_erf|
+        IMPORT  |__clib_erfc|
+        IMPORT  |__clib_erfcf|
+        IMPORT  |__clib_erff|
+        IMPORT  |__clib_lgamma|
+        IMPORT  |__clib_lgammaf|
+        IMPORT  |__clib_tgamma|
+        IMPORT  |__clib_tgammaf|
+|o$erf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_erf|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$erff|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_erff|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$erfc|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_erfc|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$erfcf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_erfcf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$tgamma|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_tgamma|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$tgammaf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_tgammaf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$lgamma|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_lgamma|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$lgammaf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_lgammaf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+        AREA    |MWC$$Old|, DATA, READONLY
+        EXPORT  |__mwc_old_spec|
+|__mwc_old_spec|
+        IMPORT  |__mwc_erf|
+        DCD     |__mwc_erf|, |o$erf|
+        IMPORT  |__mwc_erff|
+        DCD     |__mwc_erff|, |o$erff|
+        IMPORT  |__mwc_erfc|
+        DCD     |__mwc_erfc|, |o$erfc|
+        IMPORT  |__mwc_erfcf|
+        DCD     |__mwc_erfcf|, |o$erfcf|
+        IMPORT  |__mwc_tgamma|
+        DCD     |__mwc_tgamma|, |o$tgamma|
+        IMPORT  |__mwc_tgammaf|
+        DCD     |__mwc_tgammaf|, |o$tgammaf|
+        IMPORT  |__mwc_lgamma|
+        DCD     |__mwc_lgamma|, |o$lgamma|
+        IMPORT  |__mwc_lgammaf|
+        DCD     |__mwc_lgammaf|, |o$lgammaf|
+        END

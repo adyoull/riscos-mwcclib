@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" width="1120" height="590" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Segoe UI, Arial, sans-serif">
+<title id="t">Where a sum goes</title><desc id="d">An FPA program's sum against one built with MWCCLib, on core 0 and on a worker core.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#51606f"/></marker></defs>
+<!-- Copyright (c) 2026 Andrew Youll. MIT licence. Made by art/make-diagrams.py -->
+<rect width="1120" height="590" fill="#ffffff"/>
+<text x="28" y="42" font-size="26" fill="#0e1b2e" text-anchor="start" font-weight="700">Where a sum goes</text>
+<text x="28" y="70" font-size="15" fill="#4b5a6b" text-anchor="start">The same line of C. No machine that runs MWC has an FPA chip, so each FPA instruction is a trap that FPEmulator answers.</text>
+<text x="28" y="122" font-size="18" fill="#0e1b2e" text-anchor="start" font-weight="700">With CLib: C:o.stubs, FPA</text>
+<rect x="28" y="138" width="200" height="96" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="42" y="166" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">a = b * c</text>
+<text x="42" y="189" font-size="14" fill="#0e1b2e" text-anchor="start">cc makes an FPA</text>
+<text x="42" y="208" font-size="14" fill="#0e1b2e" text-anchor="start">instruction: MUFD</text>
+<rect x="300" y="138" width="236" height="96" rx="8" fill="#ffecc9" stroke="#c77700" stroke-width="2"/>
+<text x="314" y="166" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Undefined instruction</text>
+<text x="314" y="189" font-size="14" fill="#0e1b2e" text-anchor="start">The processor has no FPA, so it</text>
+<text x="314" y="208" font-size="14" fill="#0e1b2e" text-anchor="start">stops and traps</text>
+<rect x="608" y="138" width="236" height="96" rx="8" fill="#39424f" stroke="#39424f" stroke-width="2"/>
+<text x="622" y="166" font-size="17" fill="#ffffff" text-anchor="start" font-weight="700">FPEmulator</text>
+<text x="622" y="189" font-size="14" fill="#ffffff" text-anchor="start">Works it out in whole numbers.</text>
+<text x="622" y="208" font-size="14" fill="#ffffff" text-anchor="start">Core 0 only</text>
+<rect x="916" y="138" width="176" height="96" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="930" y="166" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Pi 4: 286 ns</text>
+<text x="930" y="189" font-size="14" fill="#0e1b2e" text-anchor="start">ARMX6: 496 ns, with</text>
+<text x="930" y="208" font-size="14" fill="#0e1b2e" text-anchor="start">the load and store</text>
+<path d="M228 186L300 186" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M536 186L608 186" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="572" y="176" font-size="13" fill="#4b5a6b" text-anchor="middle">core 0</text>
+<path d="M844 186L916 186" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="608" y="252" width="484" height="70" rx="8" fill="#ffecc9" stroke="#c77700" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="622" y="280" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">On a worker core: no FPEmulator</text>
+<text x="622" y="303" font-size="14" fill="#0e1b2e" text-anchor="start">The thread stops, and the job fails</text>
+<path d="M418 234L418 285L608 285" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="512" y="277" font-size="13" fill="#4b5a6b" text-anchor="middle">worker</text>
+<text x="28" y="372" font-size="18" fill="#0e1b2e" text-anchor="start" font-weight="700">With MWCCLib, fast: MWCCLib:o.MWCCLib, VFP</text>
+<rect x="28" y="388" width="200" height="96" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="42" y="416" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">a = b * c</text>
+<text x="42" y="439" font-size="14" fill="#0e1b2e" text-anchor="start">The same source. cc</text>
+<text x="42" y="458" font-size="14" fill="#0e1b2e" text-anchor="start">makes a call: _dmul</text>
+<rect x="300" y="388" width="236" height="96" rx="8" fill="#dfe6fb" stroke="#1b3fb5" stroke-width="2"/>
+<text x="314" y="416" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">_dmul, in MWCCLib</text>
+<text x="314" y="439" font-size="14" fill="#0e1b2e" text-anchor="start">In the program itself, so there's</text>
+<text x="314" y="458" font-size="14" fill="#0e1b2e" text-anchor="start">no trap and no SWI</text>
+<rect x="608" y="388" width="236" height="96" rx="8" fill="#d5f1ef" stroke="#0f8f8c" stroke-width="2"/>
+<text x="622" y="416" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">VFP</text>
+<text x="622" y="439" font-size="14" fill="#0e1b2e" text-anchor="start">One VFP instruction. Every core</text>
+<text x="622" y="458" font-size="14" fill="#0e1b2e" text-anchor="start">has VFP</text>
+<rect x="916" y="388" width="176" height="96" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="930" y="416" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Pi 4: 8 ns</text>
+<text x="930" y="439" font-size="14" fill="#0e1b2e" text-anchor="start">ARMX6: 27 ns, with</text>
+<text x="930" y="458" font-size="14" fill="#0e1b2e" text-anchor="start">the load and store</text>
+<path d="M228 436L300 436" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M536 436L608 436" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="572" y="426" font-size="13" fill="#4b5a6b" text-anchor="middle">any core</text>
+<path d="M844 436L916 436" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="28" y="530" font-size="15" fill="#4b5a6b" text-anchor="start">The answer is the same to the last bit: VFP and FPA both round a double sum as IEEE 754 says. What differs is an error such as 1/0: CLib stops the</text>
+<text x="28" y="550" font-size="15" fill="#4b5a6b" text-anchor="start">program, the fast build gives infinity, and -DMWC_FPA does as CLib does.</text>
+</svg>

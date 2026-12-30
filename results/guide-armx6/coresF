@@ -1,0 +1,5 @@
+worker cores: 3
+core 0 alone: 1.772453850905517 in 0.87 s
+every core:   1.772453850905517 in 0.21 s
+the same to the last bit: yes; square root of pi: 1.772453850905516
+

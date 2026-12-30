@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" width="1120" height="610" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Segoe UI, Arial, sans-serif">
+<title id="t">What answers each call</title><desc id="d">The program's calls: which go to MWCCLib and which still go to the Shared C Library.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#51606f"/></marker></defs>
+<!-- Copyright (c) 2026 Andrew Youll. MIT licence. Made by art/make-diagrams.py -->
+<rect width="1120" height="610" fill="#ffffff"/>
+<text x="28" y="42" font-size="26" fill="#0e1b2e" text-anchor="start" font-weight="700">What answers each call</text>
+<text x="28" y="70" font-size="15" fill="#4b5a6b" text-anchor="start">MWCCLib takes the place of C:o.stubs. It has the floating point itself and passes the rest on to CLib, which isn't changed.</text>
+<rect x="28" y="150" width="210" height="334" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="42" y="178" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Your program</text>
+<text x="42" y="201" font-size="16" fill="#0e1b2e" text-anchor="start">Source usually as it was</text>
+<circle cx="46" cy="222" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="227" font-size="16" fill="#0e1b2e" text-anchor="start">Sums: + - * / and</text>
+<text x="56" y="249" font-size="16" fill="#0e1b2e" text-anchor="start">compares</text>
+<circle cx="46" cy="269" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="274" font-size="16" fill="#0e1b2e" text-anchor="start">Maths: sin, pow, sqrt</text>
+<text x="56" y="296" font-size="16" fill="#0e1b2e" text-anchor="start">...</text>
+<circle cx="46" cy="316" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="321" font-size="16" fill="#0e1b2e" text-anchor="start">Text: printf, sscanf,</text>
+<text x="56" y="343" font-size="16" fill="#0e1b2e" text-anchor="start">strtod, atof</text>
+<circle cx="46" cy="363" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="368" font-size="16" fill="#0e1b2e" text-anchor="start">The rest: malloc,</text>
+<text x="56" y="390" font-size="16" fill="#0e1b2e" text-anchor="start">fopen, strcpy, qsort ...</text>
+<rect x="312" y="104" width="470" height="482" rx="12" fill="none" stroke="#1b3fb5" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="328" y="128" font-size="14" fill="#4b5a6b" text-anchor="start">o.MWCCLib, linked into the program</text>
+<rect x="328" y="142" width="438" height="78" rx="8" fill="#d5f1ef" stroke="#0f8f8c" stroke-width="2"/>
+<text x="342" y="170" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Sums: _dadd, _dmul, _ddiv ...</text>
+<text x="342" y="193" font-size="14" fill="#0e1b2e" text-anchor="start">VFP. Whole numbers where there's no VFPv3</text>
+<rect x="328" y="234" width="438" height="78" rx="8" fill="#dfe6fb" stroke="#1b3fb5" stroke-width="2"/>
+<text x="342" y="262" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Maths and &lt;fenv.h&gt;</text>
+<text x="342" y="285" font-size="14" fill="#0e1b2e" text-anchor="start">musl's functions, or FPA's own methods with -DMWC_FPA</text>
+<rect x="328" y="326" width="438" height="78" rx="8" fill="#dfe6fb" stroke="#1b3fb5" stroke-width="2"/>
+<text x="342" y="354" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">printf, scanf, strtod</text>
+<text x="342" y="377" font-size="14" fill="#0e1b2e" text-anchor="start">CLib's source without FPA. sprintf, sscanf, strtod: any core</text>
+<rect x="328" y="418" width="438" height="154" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="342" y="446" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">CLib's stubs, from ROOL's source</text>
+<circle cx="346" cy="464" r="2.6" fill="#0e1b2e"/>
+<text x="356" y="469" font-size="14" fill="#0e1b2e" text-anchor="start">Every entry in its usual place</text>
+<circle cx="346" cy="486" r="2.6" fill="#0e1b2e"/>
+<text x="356" y="491" font-size="14" fill="#0e1b2e" text-anchor="start">Floating-point ones renamed: sin is __clib_sin here, so that</text>
+<text x="356" y="510" font-size="14" fill="#0e1b2e" text-anchor="start">sin is MWCCLib's</text>
+<circle cx="346" cy="527" r="2.6" fill="#0e1b2e"/>
+<text x="356" y="532" font-size="14" fill="#0e1b2e" text-anchor="start">The rest as they were</text>
+<rect x="876" y="142" width="216" height="118" rx="8" fill="#d5f1ef" stroke="#0f8f8c" stroke-width="2"/>
+<text x="890" y="170" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Any core</text>
+<text x="890" y="193" font-size="14" fill="#0e1b2e" text-anchor="start">Core 0 or MWC's workers:</text>
+<text x="890" y="212" font-size="14" fill="#0e1b2e" text-anchor="start">nothing to trap, nothing</text>
+<text x="890" y="231" font-size="14" fill="#0e1b2e" text-anchor="start">shared but errno</text>
+<rect x="876" y="418" width="216" height="154" rx="8" fill="#39424f" stroke="#39424f" stroke-width="2"/>
+<text x="890" y="446" font-size="17" fill="#ffffff" text-anchor="start" font-weight="700">Shared C Library</text>
+<text x="890" y="469" font-size="14" fill="#ffffff" text-anchor="start">In the ROM, unchanged</text>
+<circle cx="894" cy="487" r="2.6" fill="#ffffff"/>
+<text x="904" y="492" font-size="14" fill="#ffffff" text-anchor="start">Heap and files: core 0</text>
+<text x="904" y="511" font-size="14" fill="#ffffff" text-anchor="start">only</text>
+<circle cx="894" cy="528" r="2.6" fill="#ffffff"/>
+<text x="904" y="533" font-size="14" fill="#ffffff" text-anchor="start">memcpy, strlen and so</text>
+<text x="904" y="552" font-size="14" fill="#ffffff" text-anchor="start">on: any core</text>
+<path d="M238 181L328 181" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M238 273L328 273" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M238 365L328 365" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M238 455L328 455" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M766 181L876 181" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M766 273L820 273L820 230L876 230" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M766 365L820 365L820 273" fill="none" stroke="#51606f" stroke-width="2.5"/>
+<path d="M766 495L876 495" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="829" y="485" font-size="13" fill="#4b5a6b" text-anchor="middle">malloc ...</text>
+<path d="M766 390L984 390L984 418" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="890" y="381" font-size="13" fill="#4b5a6b" text-anchor="middle">printf's output</text>
+</svg>

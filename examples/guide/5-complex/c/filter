@@ -1,0 +1,33 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+/* How a resistor, coil and capacitor in series treat a signal, and the roots of a quadratic */
+#include <stdio.h>
+#include <math.h>
+#include <complex.h>
+
+static double complex impedance (double r, double l, double c, double f)
+{
+  double w = 2 * acos (-1.0) * f;
+  return CMPLX (r, w * l - 1 / (w * c));        /* not r + I * (...) or r - I / (...) */
+}
+
+static void roots (double a, double b, double c, double complex *p, double complex *q)
+{
+  double complex s = csqrt (CMPLX (b * b - 4 * a * c, 0));
+  *p = (s - b) / (2 * a);
+  *q = (s * -1 - b) / (2 * a);                  /* s * -1, not -s */
+}
+
+int main (void)
+{
+  static const double f[] = { 100, 503.3, 2000 };
+  double complex p, q;
+  int i;
+  for (i = 0; i < 3; i++)
+  {
+    double complex z = impedance (50, 0.01, 1e-5, f[i]);
+    printf ("%6.1f Hz: |z| = %8.3f ohms, phase %7.2f degrees\n", f[i], cabs (z), carg (z) * 180 / acos (-1.0));
+  }
+  roots (1, 2, 5, &p, &q);
+  printf ("x*x + 2x + 5 = 0: %.3f%+.3fi and %.3f%+.3fi\n", creal (p), cimag (p), creal (q), cimag (q));
+  return 0;
+}

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+/dist/
+/make/build/
+# objects made on RISC OS
+/MWCCLib/o/*
+!/MWCCLib/o/MWCCLib,ffd
+/examples/**/o/*
+!/examples/**/o/ReadMe
+/test/genann-kit/o/*
+!/test/genann-kit/o/ReadMe

@@ -1,0 +1,24 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide
+; double dot (const double *a, const double *b, int n);
+; Doubles in memory, in r0-r3 and in the answer have the high word first, as FPA has them.
+; VFP has the low word first, so the two words are swapped on the way in and out.
+        AREA    |C$$code|, CODE, READONLY
+        ARM
+        EXPORT  dot
+dot
+        PUSH    {r4, r5, lr}
+        VMOV.I64 d0, #0                 ; the total
+        CMP     r2, #0
+        BLE     done
+next
+        LDMIA   r0!, {r3, r4}           ; high, low
+        VMOV    d1, r4, r3              ; VFP wants low, high
+        LDMIA   r1!, {r5, ip}
+        VMOV    d2, ip, r5
+        VMLA.F64 d0, d1, d2
+        SUBS    r2, r2, #1
+        BNE     next
+done
+        VMOV    r1, r0, d0              ; the answer: high in r0, low in r1
+        POP     {r4, r5, pc}
+        END

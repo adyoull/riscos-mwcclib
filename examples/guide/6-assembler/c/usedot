@@ -1,0 +1,28 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+#include <stdio.h>
+#include <time.h>
+
+double dot (const double *a, const double *b, int n);           /* s.dot */
+
+static double plain (const double *a, const double *b, int n)
+{
+  double t = 0; int i;
+  for (i = 0; i < n; i++) t += a[i] * b[i];
+  return t;
+}
+
+#define N 1000
+#define TIMES 20000
+
+int main (void)
+{
+  static double a[N], b[N];
+  double c = 0, s = 0; clock_t t0, t1, t2; int i;
+  for (i = 0; i < N; i++) { a[i] = i / 7.0; b[i] = 1.0 / (i + 1); }
+  t0 = clock (); for (i = 0; i < TIMES; i++) c = plain (a, b, N);
+  t1 = clock (); for (i = 0; i < TIMES; i++) s = dot (a, b, N);
+  t2 = clock ();
+  printf ("C:         %.15g in %.2f s\n", c, (double) (t1 - t0) / CLOCKS_PER_SEC);
+  printf ("assembler: %.15g in %.2f s\n", s, (double) (t2 - t1) / CLOCKS_PER_SEC);
+  return 0;
+}

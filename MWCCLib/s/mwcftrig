@@ -1,0 +1,136 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/fallback.py. Do not edit.
+; For machines without VFPv3 (Iyonix, Risc PC, Pi 1): what s.mwctrig's routines become there:
+; whole-number sums (s.mwcsoft), and CLib's own functions, which use FPA. A double is in a register pair as FPA has it in memory. The table at the end pairs each
+; routine with the one here; c.mwcinit puts a branch at the start of each if they're needed.
+        AREA    |C$$code$$MWCOld|, CODE, READONLY
+        IMPORT  |__clib_acos|
+        IMPORT  |__clib_acosf|
+        IMPORT  |__clib_asin|
+        IMPORT  |__clib_asinf|
+        IMPORT  |__clib_atan|
+        IMPORT  |__clib_atan2|
+        IMPORT  |__clib_atan2f|
+        IMPORT  |__clib_atanf|
+        IMPORT  |__clib_cos|
+        IMPORT  |__clib_cosf|
+        IMPORT  |__clib_sin|
+        IMPORT  |__clib_sinf|
+        IMPORT  |__clib_tan|
+        IMPORT  |__clib_tanf|
+|o$sin|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_sin|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$sinf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_sinf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$cos|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_cos|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$cosf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_cosf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$tan|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_tan|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$tanf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_tanf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$asin|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_asin|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$asinf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_asinf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$acos|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_acos|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$acosf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_acosf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$atan|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_atan|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$atanf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_atanf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$atan2|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_atan2|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$atan2f|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_atan2f|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+        AREA    |MWC$$Old|, DATA, READONLY
+        EXPORT  |__mwc_old_trig|
+|__mwc_old_trig|
+        IMPORT  |__mwc_sin|
+        DCD     |__mwc_sin|, |o$sin|
+        IMPORT  |__mwc_sinf|
+        DCD     |__mwc_sinf|, |o$sinf|
+        IMPORT  |__mwc_cos|
+        DCD     |__mwc_cos|, |o$cos|
+        IMPORT  |__mwc_cosf|
+        DCD     |__mwc_cosf|, |o$cosf|
+        IMPORT  |__mwc_tan|
+        DCD     |__mwc_tan|, |o$tan|
+        IMPORT  |__mwc_tanf|
+        DCD     |__mwc_tanf|, |o$tanf|
+        IMPORT  |__mwc_asin|
+        DCD     |__mwc_asin|, |o$asin|
+        IMPORT  |__mwc_asinf|
+        DCD     |__mwc_asinf|, |o$asinf|
+        IMPORT  |__mwc_acos|
+        DCD     |__mwc_acos|, |o$acos|
+        IMPORT  |__mwc_acosf|
+        DCD     |__mwc_acosf|, |o$acosf|
+        IMPORT  |__mwc_atan|
+        DCD     |__mwc_atan|, |o$atan|
+        IMPORT  |__mwc_atanf|
+        DCD     |__mwc_atanf|, |o$atanf|
+        IMPORT  |__mwc_atan2|
+        DCD     |__mwc_atan2|, |o$atan2|
+        IMPORT  |__mwc_atan2f|
+        DCD     |__mwc_atan2f|, |o$atan2f|
+        END

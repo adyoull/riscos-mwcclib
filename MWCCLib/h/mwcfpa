@@ -1,0 +1,9 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* MWC_FPA is defined (cc -DMWC_FPA): the program gets FPA's own answers and errors. This asks the
+   linker for them (s.mwxroute); one file of the program is enough, and it's then for all of it.
+   MWCCLib's headers include it. (The enum is so that cc doesn't say it's not used.) */
+#pragma include_only_once
+#pragma force_top_level
+extern const int __mwc_fpa_route;
+static const int *const __mwc_fpa_used = &__mwc_fpa_route;
+enum { __mwc_fpa_size = sizeof (__mwc_fpa_used) };

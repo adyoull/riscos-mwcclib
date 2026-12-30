@@ -1,0 +1,22 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* MWCCLib: the ways out that don't call the atexit functions, so that the VFP context is
+   still given back (see c.mwcinit). A program that uses none of them doesn't get this. */
+#include <stdlib.h>
+extern void __clib_abort (void);
+extern void __clib__Exit (int);
+extern void __clib_quick_exit (int);
+extern int __clib_at_quick_exit (void (*) (void));
+extern int __mwc_listed;
+extern void __mwc_stop (void);
+static int quick;
+
+static void stop (void) { __mwc_listed = 0; __mwc_stop (); }
+
+void abort (void) { __mwc_listed = quick = 0; __clib_abort (); }
+void _Exit (int r) { __mwc_listed = 0; __clib__Exit (r); }
+int at_quick_exit (void (*f) (void))	/* they may do sums: stop must come after them */
+{
+  if (!quick && __clib_at_quick_exit (stop) == 0) quick = 1;
+  return __clib_at_quick_exit (f);
+}
+void quick_exit (int r) { __mwc_listed = quick; __clib_quick_exit (r); }

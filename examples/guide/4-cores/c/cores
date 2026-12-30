@@ -1,0 +1,51 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <time.h>
+#include "mwcjobs.h"
+
+#define STRIPS 200                      /* pieces of work */
+#define STEPS  20000                    /* sums in each */
+
+typedef struct { double from, width; double part[STRIPS]; } Work;
+
+static void strip (void *arg, int i)    /* runs on any core, for one piece */
+{
+  Work *w = arg;
+  double h = w->width / STEPS, x = w->from + i * w->width, sum = 0;
+  int n;
+  for (n = 0; n < STEPS; n++)
+  {
+    double m = x + (n + 0.5) * h;
+    sum += exp (-m * m) * h;
+  }
+  w->part[i] = sum;                     /* its own place: no lock needed */
+}
+
+static double area (Work *w, int threads, double *seconds)
+{
+  clock_t start = clock ();
+  mwcj_job *job = mwcj_start (strip, w, STRIPS, threads);
+  double total = 0;
+  int i, failed = !job || mwcj_wait (job) != 0;
+  if (job) mwcj_end (job);
+  if (failed) { fprintf (stderr, "The job failed\n"); exit (EXIT_FAILURE); }
+  for (i = 0; i < STRIPS; i++) total += w->part[i];     /* always in the same order */
+  *seconds = (double) (clock () - start) / CLOCKS_PER_SEC;
+  return total;
+}
+
+int main (void)
+{
+  static Work w;
+  double one, all, a, b;
+  w.from = -6; w.width = 12.0 / STRIPS;
+  printf ("worker cores: %d\n", mwcj_cores ());
+  a = area (&w, MWCJ_CORE0, &one);
+  printf ("core 0 alone: %.15f in %.2f s\n", a, one);
+  b = area (&w, 0, &all);
+  printf ("every core:   %.15f in %.2f s\n", b, all);
+  printf ("the same to the last bit: %s; square root of pi: %.15f\n", a == b ? "yes" : "no", sqrt (acos (-1.0)));
+  return 0;
+}

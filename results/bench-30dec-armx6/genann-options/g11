@@ -1,0 +1,18 @@
+150 flowers, 12 networks, 400 loops, 3 worker cores
+core 0: 380 cs
+3 threads: 125 cs, result 0
+all 12 networks the same to the bit
+network 1: 142 of 150 right
+network 2: 128 of 150 right
+network 3: 143 of 150 right
+network 4: 143 of 150 right
+network 5: 143 of 150 right
+network 6: 131 of 150 right
+network 7: 143 of 150 right
+network 8: 142 of 150 right
+network 9: 143 of 150 right
+network 10: 142 of 150 right
+network 11: 143 of 150 right
+network 12: 143 of 150 right
+best 143 (95.3%)
+done

@@ -1,0 +1,173 @@
+; Copyright 2022 RISC OS Open Ltd
+; Made by make/stubs.py from RISC_OSLib's kernel.s.k_stub3 (Apache licence: see LICENSE-RISC_OSLib). Do not edit.
+; Changed for MWCCLib by Andrew Youll, December 2026: the functions that MWCCLib has itself have new names
+; here (__clib_sin and so on), so that a program that calls sin gets MWCCLib's.
+        AREA    |Stub$$Init|, CODE, READONLY
+        DCD     &6
+        DCD     |Stub$$Entries|
+        DCD     |Stub$$Entries.A0|
+        DCD     &0
+        DCD     &0
+        AREA    |Stub$$Entries|, CODE, READONLY
+        EXPORT  |_kernel_atomic_is_lock_free|
+|_kernel_atomic_is_lock_free|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_store_1|
+|_kernel_atomic_store_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_store_2|
+|_kernel_atomic_store_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_store_4|
+|_kernel_atomic_store_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_store_8|
+|_kernel_atomic_store_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_load_1|
+|_kernel_atomic_load_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_load_2|
+|_kernel_atomic_load_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_load_4|
+|_kernel_atomic_load_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_load_8|
+|_kernel_atomic_load_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_exchange_1|
+|_kernel_atomic_exchange_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_exchange_2|
+|_kernel_atomic_exchange_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_exchange_4|
+|_kernel_atomic_exchange_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_exchange_8|
+|_kernel_atomic_exchange_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_weak_1|
+|_kernel_atomic_compare_exchange_weak_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_weak_2|
+|_kernel_atomic_compare_exchange_weak_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_weak_4|
+|_kernel_atomic_compare_exchange_weak_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_weak_8|
+|_kernel_atomic_compare_exchange_weak_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_strong_1|
+|_kernel_atomic_compare_exchange_strong_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_strong_2|
+|_kernel_atomic_compare_exchange_strong_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_strong_4|
+|_kernel_atomic_compare_exchange_strong_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_compare_exchange_strong_8|
+|_kernel_atomic_compare_exchange_strong_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_add_1|
+|_kernel_atomic_fetch_add_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_add_2|
+|_kernel_atomic_fetch_add_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_add_4|
+|_kernel_atomic_fetch_add_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_add_8|
+|_kernel_atomic_fetch_add_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_xor_1|
+|_kernel_atomic_fetch_xor_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_xor_2|
+|_kernel_atomic_fetch_xor_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_xor_4|
+|_kernel_atomic_fetch_xor_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_xor_8|
+|_kernel_atomic_fetch_xor_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_or_1|
+|_kernel_atomic_fetch_or_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_or_2|
+|_kernel_atomic_fetch_or_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_or_4|
+|_kernel_atomic_fetch_or_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_or_8|
+|_kernel_atomic_fetch_or_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_and_1|
+|_kernel_atomic_fetch_and_1|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_and_2|
+|_kernel_atomic_fetch_and_2|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_and_4|
+|_kernel_atomic_fetch_and_4|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_fetch_and_8|
+|_kernel_atomic_fetch_and_8|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_thread_fence|
+|_kernel_atomic_thread_fence|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_flag_test_and_set_explicit|
+|_kernel_atomic_flag_test_and_set_explicit|
+        MOV     pc, #0
+        EXPORT  |_kernel_atomic_flag_clear_explicit|
+|_kernel_atomic_flag_clear_explicit|
+        MOV     pc, #0
+|Stub$$Entries.A0|
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        END

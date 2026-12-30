@@ -1,0 +1,5 @@
+1/0 went on: infinity
+1/0 with feholdexcept: infinity, divide-by-zero flag set
+log (-1): NaN, errno EDOM
+exp (1000): infinity, equal to HUGE_VAL: yes, errno ERANGE
+

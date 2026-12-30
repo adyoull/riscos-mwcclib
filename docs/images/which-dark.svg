@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Segoe UI, Arial, sans-serif">
+<title id="t">Which build do I want?</title><desc id="d">Leave a program alone if it does little floating point, and none on a worker core; use -DMWC_FPA if it needs CLib's own answers; otherwise use Fast.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb0c1"/></marker></defs>
+<!-- Copyright (c) 2026 Andrew Youll. MIT licence. Made by art/make-diagrams.py -->
+<rect width="1120" height="560" fill="#0d1826"/>
+<text x="28" y="42" font-size="26" fill="#eef4fa" text-anchor="start" font-weight="700">Which build do I want?</text>
+<path d="M270 80.0L500.0 142L270 204.0L40.0 142z" fill="#123b42" stroke="#39c6c0" stroke-width="2" stroke-linejoin="round"/>
+<text x="270" y="127" font-size="15" fill="#eef4fa" text-anchor="middle" font-weight="700">Does it need float or double?</text>
+<text x="270" y="147" font-size="13" fill="#eef4fa" text-anchor="middle">For a lot of sums or maths,</text>
+<text x="270" y="167" font-size="13" fill="#eef4fa" text-anchor="middle">or on a worker core</text>
+<path d="M270 264.0L500.0 330L270 396.0L40.0 330z" fill="#1b2c5c" stroke="#86a4ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="270" y="315" font-size="15" fill="#eef4fa" text-anchor="middle" font-weight="700">Must it act just as before?</text>
+<text x="270" y="335" font-size="13" fill="#eef4fa" text-anchor="middle">The same answers to the last digit,</text>
+<text x="270" y="355" font-size="13" fill="#eef4fa" text-anchor="middle">or 1/0 has to stop it</text>
+<rect x="640" y="88" width="452" height="108" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
+<text x="654" y="116" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">CLib (FPA): leave it as it is</text>
+<text x="654" y="139" font-size="14" fill="#eef4fa" text-anchor="start">Linked with C:o.stubs. With little floating point there's little to</text>
+<text x="654" y="158" font-size="14" fill="#eef4fa" text-anchor="start">gain, and with none, nothing</text>
+<rect x="640" y="276" width="452" height="108" rx="8" fill="#4a3411" stroke="#ffb547" stroke-width="2"/>
+<text x="654" y="304" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">-DMWC_FPA</text>
+<text x="654" y="327" font-size="14" fill="#eef4fa" text-anchor="start">CLib's own answers and errors, and its mistakes. Usually quicker</text>
+<text x="654" y="346" font-size="14" fill="#eef4fa" text-anchor="start">than CLib; in complex numbers, last digits can differ</text>
+<rect x="40" y="446" width="460" height="92" rx="8" fill="#1b2c5c" stroke="#86a4ff" stroke-width="2"/>
+<text x="54" y="474" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">Fast</text>
+<text x="54" y="497" font-size="14" fill="#eef4fa" text-anchor="start">Usually the quickest, and right to the last digit or two. 1/0 gives</text>
+<text x="54" y="516" font-size="14" fill="#eef4fa" text-anchor="start">infinity. Start here if you aren't sure</text>
+<rect x="640" y="446" width="452" height="92" rx="8" fill="#123b42" stroke="#39c6c0" stroke-width="2"/>
+<text x="654" y="474" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">On more cores</text>
+<text x="654" y="497" font-size="14" fill="#eef4fa" text-anchor="start">Both MWCCLib builds can use MWC's worker cores: see worked</text>
+<text x="654" y="516" font-size="14" fill="#eef4fa" text-anchor="start">example 4</text>
+<path d="M500 142L640 142" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="570" y="132" font-size="14" fill="#86a4ff" text-anchor="middle" font-weight="700">no</text>
+<path d="M270 204L270 264" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="292" y="240" font-size="14" fill="#86a4ff" text-anchor="start" font-weight="700">yes</text>
+<path d="M500 330L640 330" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="570" y="320" font-size="14" fill="#86a4ff" text-anchor="middle" font-weight="700">yes</text>
+<path d="M270 396L270 446" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="292" y="426" font-size="14" fill="#86a4ff" text-anchor="start" font-weight="700">no</text>
+<path d="M866 384L866 446" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M500 492L640 492" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>

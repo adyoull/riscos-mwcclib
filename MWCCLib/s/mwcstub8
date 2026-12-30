@@ -1,0 +1,326 @@
+; Copyright 2003 Tematic Ltd
+; Made by make/stubs.py from RISC_OSLib's s.mathl (Apache licence: see LICENSE-RISC_OSLib). Do not edit.
+; Changed for MWCCLib by Andrew Youll, December 2026: the functions that MWCCLib has itself have new names
+; here (__clib_sin and so on), so that a program that calls sin gets MWCCLib's.
+        IMPORT  |acos|
+        IMPORT  |asin|
+        IMPORT  |atan|
+        IMPORT  |atan2|
+        IMPORT  |cos|
+        IMPORT  |sin|
+        IMPORT  |tan|
+        IMPORT  |acosh|
+        IMPORT  |asinh|
+        IMPORT  |atanh|
+        IMPORT  |cosh|
+        IMPORT  |sinh|
+        IMPORT  |tanh|
+        IMPORT  |exp|
+        IMPORT  |exp2|
+        IMPORT  |expm1|
+        IMPORT  |frexp|
+        IMPORT  |ilogb|
+        IMPORT  |ldexp|
+        IMPORT  |log|
+        IMPORT  |log10|
+        IMPORT  |log1p|
+        IMPORT  |log2|
+        IMPORT  |logb|
+        IMPORT  |modf|
+        IMPORT  |scalbn|
+        IMPORT  |scalbln|
+        IMPORT  |cbrt|
+        IMPORT  |fabs|
+        IMPORT  |hypot|
+        IMPORT  |pow|
+        IMPORT  |sqrt|
+        IMPORT  |erf|
+        IMPORT  |erfc|
+        IMPORT  |lgamma|
+        IMPORT  |tgamma|
+        IMPORT  |ceil|
+        IMPORT  |floor|
+        IMPORT  |nearbyint|
+        IMPORT  |rint|
+        IMPORT  |lrint|
+        IMPORT  |llrint|
+        IMPORT  |round|
+        IMPORT  |lround|
+        IMPORT  |llround|
+        IMPORT  |trunc|
+        IMPORT  |fmod|
+        IMPORT  |remainder|
+        IMPORT  |remquo|
+        IMPORT  |copysign|
+        IMPORT  |nan|
+        IMPORT  |nextafter|
+        IMPORT  |nexttoward|
+        IMPORT  |fdim|
+        IMPORT  |fmax|
+        IMPORT  |fmin|
+        IMPORT  |fma|
+        IMPORT  |cacos|
+        IMPORT  |casin|
+        IMPORT  |catan|
+        IMPORT  |ccos|
+        IMPORT  |csin|
+        IMPORT  |ctan|
+        IMPORT  |cacosh|
+        IMPORT  |casinh|
+        IMPORT  |catanh|
+        IMPORT  |ccosh|
+        IMPORT  |csinh|
+        IMPORT  |ctanh|
+        IMPORT  |cexp|
+        IMPORT  |clog|
+        IMPORT  |cabs|
+        IMPORT  |cpow|
+        IMPORT  |csqrt|
+        IMPORT  |carg|
+        IMPORT  |cimag|
+        IMPORT  |conj|
+        IMPORT  |cproj|
+        IMPORT  |creal|
+        IMPORT  |strtod|
+        AREA    |C$$code|, CODE, READONLY
+        EXPORT  |acosl|
+|acosl|
+        B       |acos|
+        EXPORT  |asinl|
+|asinl|
+        B       |asin|
+        EXPORT  |atanl|
+|atanl|
+        B       |atan|
+        EXPORT  |atan2l|
+|atan2l|
+        B       |atan2|
+        EXPORT  |cosl|
+|cosl|
+        B       |cos|
+        EXPORT  |sinl|
+|sinl|
+        B       |sin|
+        EXPORT  |tanl|
+|tanl|
+        B       |tan|
+        EXPORT  |acoshl|
+|acoshl|
+        B       |acosh|
+        EXPORT  |asinhl|
+|asinhl|
+        B       |asinh|
+        EXPORT  |atanhl|
+|atanhl|
+        B       |atanh|
+        EXPORT  |coshl|
+|coshl|
+        B       |cosh|
+        EXPORT  |sinhl|
+|sinhl|
+        B       |sinh|
+        EXPORT  |tanhl|
+|tanhl|
+        B       |tanh|
+        EXPORT  |expl|
+|expl|
+        B       |exp|
+        EXPORT  |exp2l|
+|exp2l|
+        B       |exp2|
+        EXPORT  |expm1l|
+|expm1l|
+        B       |expm1|
+        EXPORT  |frexpl|
+|frexpl|
+        B       |frexp|
+        EXPORT  |ilogbl|
+|ilogbl|
+        B       |ilogb|
+        EXPORT  |ldexpl|
+|ldexpl|
+        B       |ldexp|
+        EXPORT  |logl|
+|logl|
+        B       |log|
+        EXPORT  |log10l|
+|log10l|
+        B       |log10|
+        EXPORT  |log1pl|
+|log1pl|
+        B       |log1p|
+        EXPORT  |log2l|
+|log2l|
+        B       |log2|
+        EXPORT  |logbl|
+|logbl|
+        B       |logb|
+        EXPORT  |modfl|
+|modfl|
+        B       |modf|
+        EXPORT  |scalbnl|
+|scalbnl|
+        B       |scalbn|
+        EXPORT  |scalblnl|
+|scalblnl|
+        B       |scalbln|
+        EXPORT  |cbrtl|
+|cbrtl|
+        B       |cbrt|
+        EXPORT  |fabsl|
+|fabsl|
+        B       |fabs|
+        EXPORT  |hypotl|
+|hypotl|
+        B       |hypot|
+        EXPORT  |powl|
+|powl|
+        B       |pow|
+        EXPORT  |sqrtl|
+|sqrtl|
+        B       |sqrt|
+        EXPORT  |erfl|
+|erfl|
+        B       |erf|
+        EXPORT  |erfcl|
+|erfcl|
+        B       |erfc|
+        EXPORT  |lgammal|
+|lgammal|
+        B       |lgamma|
+        EXPORT  |tgammal|
+|tgammal|
+        B       |tgamma|
+        EXPORT  |ceill|
+|ceill|
+        B       |ceil|
+        EXPORT  |floorl|
+|floorl|
+        B       |floor|
+        EXPORT  |nearbyintl|
+|nearbyintl|
+        B       |nearbyint|
+        EXPORT  |rintl|
+|rintl|
+        B       |rint|
+        EXPORT  |lrintl|
+|lrintl|
+        B       |lrint|
+        EXPORT  |llrintl|
+|llrintl|
+        B       |llrint|
+        EXPORT  |roundl|
+|roundl|
+        B       |round|
+        EXPORT  |lroundl|
+|lroundl|
+        B       |lround|
+        EXPORT  |llroundl|
+|llroundl|
+        B       |llround|
+        EXPORT  |truncl|
+|truncl|
+        B       |trunc|
+        EXPORT  |fmodl|
+|fmodl|
+        B       |fmod|
+        EXPORT  |remainderl|
+|remainderl|
+        B       |remainder|
+        EXPORT  |remquol|
+|remquol|
+        B       |remquo|
+        EXPORT  |copysignl|
+|copysignl|
+        B       |copysign|
+        EXPORT  |nanl|
+|nanl|
+        B       |nan|
+        EXPORT  |nextafterl|
+|nextafterl|
+        B       |nextafter|
+        EXPORT  |nexttowardl|
+|nexttowardl|
+        B       |nexttoward|
+        EXPORT  |fdiml|
+|fdiml|
+        B       |fdim|
+        EXPORT  |fmaxl|
+|fmaxl|
+        B       |fmax|
+        EXPORT  |fminl|
+|fminl|
+        B       |fmin|
+        EXPORT  |fmal|
+|fmal|
+        B       |fma|
+        EXPORT  |cacosl|
+|cacosl|
+        B       |cacos|
+        EXPORT  |casinl|
+|casinl|
+        B       |casin|
+        EXPORT  |catanl|
+|catanl|
+        B       |catan|
+        EXPORT  |ccosl|
+|ccosl|
+        B       |ccos|
+        EXPORT  |csinl|
+|csinl|
+        B       |csin|
+        EXPORT  |ctanl|
+|ctanl|
+        B       |ctan|
+        EXPORT  |cacoshl|
+|cacoshl|
+        B       |cacosh|
+        EXPORT  |casinhl|
+|casinhl|
+        B       |casinh|
+        EXPORT  |catanhl|
+|catanhl|
+        B       |catanh|
+        EXPORT  |ccoshl|
+|ccoshl|
+        B       |ccosh|
+        EXPORT  |csinhl|
+|csinhl|
+        B       |csinh|
+        EXPORT  |ctanhl|
+|ctanhl|
+        B       |ctanh|
+        EXPORT  |cexpl|
+|cexpl|
+        B       |cexp|
+        EXPORT  |clogl|
+|clogl|
+        B       |clog|
+        EXPORT  |cabsl|
+|cabsl|
+        B       |cabs|
+        EXPORT  |cpowl|
+|cpowl|
+        B       |cpow|
+        EXPORT  |csqrtl|
+|csqrtl|
+        B       |csqrt|
+        EXPORT  |cargl|
+|cargl|
+        B       |carg|
+        EXPORT  |cimagl|
+|cimagl|
+        B       |cimag|
+        EXPORT  |conjl|
+|conjl|
+        B       |conj|
+        EXPORT  |cprojl|
+|cprojl|
+        B       |cproj|
+        EXPORT  |creall|
+|creall|
+        B       |creal|
+        EXPORT  |strtold|
+|strtold|
+        B       |strtod|
+        END

@@ -1,0 +1,52 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/build.py. Do not edit. C99's names for the routines in s.mwcspec
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY, ALIGN=3
+        IMPORT  |__mwc_erf|
+        EXPORT  |erf|
+        EXPORT  |__mwc_99_erf|
+|erf|
+|__mwc_99_erf|
+        B       |__mwc_erf|
+        IMPORT  |__mwc_erfc|
+        EXPORT  |erfc|
+        EXPORT  |__mwc_99_erfc|
+|erfc|
+|__mwc_99_erfc|
+        B       |__mwc_erfc|
+        IMPORT  |__mwc_erfcf|
+        EXPORT  |erfcf|
+        EXPORT  |__mwc_99_erfcf|
+|erfcf|
+|__mwc_99_erfcf|
+        B       |__mwc_erfcf|
+        IMPORT  |__mwc_erff|
+        EXPORT  |erff|
+        EXPORT  |__mwc_99_erff|
+|erff|
+|__mwc_99_erff|
+        B       |__mwc_erff|
+        IMPORT  |__mwc_lgamma|
+        EXPORT  |lgamma|
+        EXPORT  |__mwc_99_lgamma|
+|lgamma|
+|__mwc_99_lgamma|
+        B       |__mwc_lgamma|
+        IMPORT  |__mwc_lgammaf|
+        EXPORT  |lgammaf|
+        EXPORT  |__mwc_99_lgammaf|
+|lgammaf|
+|__mwc_99_lgammaf|
+        B       |__mwc_lgammaf|
+        IMPORT  |__mwc_tgamma|
+        EXPORT  |tgamma|
+        EXPORT  |__mwc_99_tgamma|
+|tgamma|
+|__mwc_99_tgamma|
+        B       |__mwc_tgamma|
+        IMPORT  |__mwc_tgammaf|
+        EXPORT  |tgammaf|
+        EXPORT  |__mwc_99_tgammaf|
+|tgammaf|
+|__mwc_99_tgammaf|
+        B       |__mwc_tgammaf|
+        END

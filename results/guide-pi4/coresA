@@ -1,0 +1,4 @@
+worker cores: 3
+core 0 alone: 1.772453850905516 in 24.16 s
+The job failed
+

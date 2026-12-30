@@ -1,0 +1,142 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/fallback.py. Do not edit.
+; For machines without VFPv3 (Iyonix, Risc PC, Pi 1): what s.mwccore's routines become there:
+; whole-number sums (s.mwcsoft), and CLib's own functions, which use FPA. A double is in a register pair as FPA has it in memory. The table at the end pairs each
+; routine with the one here; c.mwcinit puts a branch at the start of each if they're needed.
+        IMPORT  |__mwc_s_d2f|
+        IMPORT  |__mwc_s_dadd|
+        IMPORT  |__mwc_s_ddiv|
+        IMPORT  |__mwc_s_deq|
+        IMPORT  |__mwc_s_dfix|
+        IMPORT  |__mwc_s_dfixu|
+        IMPORT  |__mwc_s_dflt|
+        IMPORT  |__mwc_s_dfltu|
+        IMPORT  |__mwc_s_dgeq|
+        IMPORT  |__mwc_s_dgr|
+        IMPORT  |__mwc_s_dleq|
+        IMPORT  |__mwc_s_dls|
+        IMPORT  |__mwc_s_dmul|
+        IMPORT  |__mwc_s_dneg|
+        IMPORT  |__mwc_s_dneq|
+        IMPORT  |__mwc_s_drdiv|
+        IMPORT  |__mwc_s_drsb|
+        IMPORT  |__mwc_s_dsub|
+        IMPORT  |__mwc_s_f2d|
+        IMPORT  |__mwc_s_fadd|
+        IMPORT  |__mwc_s_fdiv|
+        IMPORT  |__mwc_s_feq|
+        IMPORT  |__mwc_s_ffix|
+        IMPORT  |__mwc_s_ffixu|
+        IMPORT  |__mwc_s_fflt|
+        IMPORT  |__mwc_s_ffltu|
+        IMPORT  |__mwc_s_fgeq|
+        IMPORT  |__mwc_s_fgr|
+        IMPORT  |__mwc_s_fleq|
+        IMPORT  |__mwc_s_fls|
+        IMPORT  |__mwc_s_fmul|
+        IMPORT  |__mwc_s_fneg|
+        IMPORT  |__mwc_s_fneq|
+        IMPORT  |__mwc_s_frdiv|
+        IMPORT  |__mwc_s_frsb|
+        IMPORT  |__mwc_s_fsub|
+        IMPORT  |__mwc_s_ll_sfrom_d|
+        IMPORT  |__mwc_s_ll_sfrom_f|
+        IMPORT  |__mwc_s_ll_sto_d|
+        IMPORT  |__mwc_s_ll_sto_f|
+        IMPORT  |__mwc_s_ll_ufrom_d|
+        IMPORT  |__mwc_s_ll_ufrom_f|
+        IMPORT  |__mwc_s_ll_uto_d|
+        IMPORT  |__mwc_s_ll_uto_f|
+
+        AREA    |MWC$$Old|, DATA, READONLY
+        EXPORT  |__mwc_old_core|
+|__mwc_old_core|
+        IMPORT  |_d2f|
+        DCD     |_d2f|, |__mwc_s_d2f|
+        IMPORT  |_dadd|
+        DCD     |_dadd|, |__mwc_s_dadd|
+        IMPORT  |_ddiv|
+        DCD     |_ddiv|, |__mwc_s_ddiv|
+        IMPORT  |_deq|
+        DCD     |_deq|, |__mwc_s_deq|
+        IMPORT  |_dfix|
+        DCD     |_dfix|, |__mwc_s_dfix|
+        IMPORT  |_dfixu|
+        DCD     |_dfixu|, |__mwc_s_dfixu|
+        IMPORT  |_dflt|
+        DCD     |_dflt|, |__mwc_s_dflt|
+        IMPORT  |_dfltu|
+        DCD     |_dfltu|, |__mwc_s_dfltu|
+        IMPORT  |_dgeq|
+        DCD     |_dgeq|, |__mwc_s_dgeq|
+        IMPORT  |_dgr|
+        DCD     |_dgr|, |__mwc_s_dgr|
+        IMPORT  |_dleq|
+        DCD     |_dleq|, |__mwc_s_dleq|
+        IMPORT  |_dls|
+        DCD     |_dls|, |__mwc_s_dls|
+        IMPORT  |_dmul|
+        DCD     |_dmul|, |__mwc_s_dmul|
+        IMPORT  |_dneg|
+        DCD     |_dneg|, |__mwc_s_dneg|
+        IMPORT  |_dneq|
+        DCD     |_dneq|, |__mwc_s_dneq|
+        IMPORT  |_drdiv|
+        DCD     |_drdiv|, |__mwc_s_drdiv|
+        IMPORT  |_drsb|
+        DCD     |_drsb|, |__mwc_s_drsb|
+        IMPORT  |_dsub|
+        DCD     |_dsub|, |__mwc_s_dsub|
+        IMPORT  |_f2d|
+        DCD     |_f2d|, |__mwc_s_f2d|
+        IMPORT  |_fadd|
+        DCD     |_fadd|, |__mwc_s_fadd|
+        IMPORT  |_fdiv|
+        DCD     |_fdiv|, |__mwc_s_fdiv|
+        IMPORT  |_feq|
+        DCD     |_feq|, |__mwc_s_feq|
+        IMPORT  |_ffix|
+        DCD     |_ffix|, |__mwc_s_ffix|
+        IMPORT  |_ffixu|
+        DCD     |_ffixu|, |__mwc_s_ffixu|
+        IMPORT  |_fflt|
+        DCD     |_fflt|, |__mwc_s_fflt|
+        IMPORT  |_ffltu|
+        DCD     |_ffltu|, |__mwc_s_ffltu|
+        IMPORT  |_fgeq|
+        DCD     |_fgeq|, |__mwc_s_fgeq|
+        IMPORT  |_fgr|
+        DCD     |_fgr|, |__mwc_s_fgr|
+        IMPORT  |_fleq|
+        DCD     |_fleq|, |__mwc_s_fleq|
+        IMPORT  |_fls|
+        DCD     |_fls|, |__mwc_s_fls|
+        IMPORT  |_fmul|
+        DCD     |_fmul|, |__mwc_s_fmul|
+        IMPORT  |_fneg|
+        DCD     |_fneg|, |__mwc_s_fneg|
+        IMPORT  |_fneq|
+        DCD     |_fneq|, |__mwc_s_fneq|
+        IMPORT  |_frdiv|
+        DCD     |_frdiv|, |__mwc_s_frdiv|
+        IMPORT  |_frsb|
+        DCD     |_frsb|, |__mwc_s_frsb|
+        IMPORT  |_fsub|
+        DCD     |_fsub|, |__mwc_s_fsub|
+        IMPORT  |_ll_sfrom_d|
+        DCD     |_ll_sfrom_d|, |__mwc_s_ll_sfrom_d|
+        IMPORT  |_ll_sfrom_f|
+        DCD     |_ll_sfrom_f|, |__mwc_s_ll_sfrom_f|
+        IMPORT  |_ll_sto_d|
+        DCD     |_ll_sto_d|, |__mwc_s_ll_sto_d|
+        IMPORT  |_ll_sto_f|
+        DCD     |_ll_sto_f|, |__mwc_s_ll_sto_f|
+        IMPORT  |_ll_ufrom_d|
+        DCD     |_ll_ufrom_d|, |__mwc_s_ll_ufrom_d|
+        IMPORT  |_ll_ufrom_f|
+        DCD     |_ll_ufrom_f|, |__mwc_s_ll_ufrom_f|
+        IMPORT  |_ll_uto_d|
+        DCD     |_ll_uto_d|, |__mwc_s_ll_uto_d|
+        IMPORT  |_ll_uto_f|
+        DCD     |_ll_uto_f|, |__mwc_s_ll_uto_f|
+        END

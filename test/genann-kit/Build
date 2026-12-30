@@ -1,0 +1,21 @@
+| Copyright (c) 2026 Andrew Youll. MIT licence. Builds GenANN and its test three ways. GenANN: see LICENSE-GenANN.
+| Run the DDE's !SetPaths first, and set MWCCLib$Path (with a dot on the end).
+| Then: Set GnTest$Dir to this directory, and Run gnF LOG WEIGHTS 100 (gnA: FPA, gnF: fast, gnP: -DMWC_FPA); gtA, gtF and gtP are GenANN's own tests
+Dir <Obey$Dir>
+WimpSlot -min 8000K -max 8000K
+cc -c -apcs 3/32bit -Otime -IC: -o o.mwcjobs c.mwcjobs
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.genannA c.genann
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.testA c.test
+cc -c -c99 -apcs 3/32bit -Otime -IC: -o o.gnmwcA c.gnmwc
+link -aif -o gtA o.testA o.genannA C:o.stubs
+link -aif -o gnA o.gnmwcA o.genannA o.mwcjobs C:o.stubs
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.genannF c.genann
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.testF c.test
+cc -c -c99 -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.gnmwcF c.gnmwc
+link -aif -o gtF o.testF o.genannF MWCCLib:o.MWCCLib
+link -aif -o gnF o.gnmwcF o.genannF o.mwcjobs MWCCLib:o.MWCCLib
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.genannP c.genann
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.testP c.test
+cc -c -c99 -DMWC_FPA -apcs 3/32bit/softfp -jMWCCLib:,C: -Otime -zpz0 -o o.gnmwcP c.gnmwc
+link -aif -o gtP o.testP o.genannP MWCCLib:o.MWCCLib
+link -aif -o gnP o.gnmwcP o.genannP o.mwcjobs MWCCLib:o.MWCCLib

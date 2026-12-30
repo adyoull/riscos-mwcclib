@@ -1,0 +1,188 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. */
+/* How long each floating-point function takes: speed OUT. Built with FPA, with MWCCLib, and with MWCCLib and -DMWC_FPA */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <time.h>
+#include "kernel.h"
+static double X[64], Y[64]; volatile double vd; volatile float vf; volatile int vi; volatile long long vl;
+static const char *const num[8] = { "3.14159", "0.000123456789", "1e10", "123456.789012345", "2.5", "9.99e-5", "17", "0.1" };
+static void none (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = x; } }
+static void t0 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = x + y; } }
+static void t1 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = x - y; } }
+static void t2 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = x * y; } }
+static void t3 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = x / y; } }
+static void t4 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vi = x < y; } }
+static void t5 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = (float) x + (float) y; } }
+static void t6 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = (double) (i ^ vi); } }
+static void t7 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vi = (int) x; } }
+static void t8 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = (double) ((long long) i << 20); } }
+static void t9 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vl = (long long) x; } }
+static void t10 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = (float) x; } }
+static void t11 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = acos (x); } }
+static void t12 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = asin (x); } }
+static void t13 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = atan (x); } }
+static void t14 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = cos (x); } }
+static void t15 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = sin (x); } }
+static void t16 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = tan (x); } }
+static void t17 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = acosh (x); } }
+static void t18 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = asinh (x); } }
+static void t19 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = atanh (x); } }
+static void t20 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = cosh (x); } }
+static void t21 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = sinh (x); } }
+static void t22 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = tanh (x); } }
+static void t23 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = exp (x); } }
+static void t24 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = exp2 (x); } }
+static void t25 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = expm1 (x); } }
+static void t26 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = log (x); } }
+static void t27 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = log10 (x); } }
+static void t28 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = log1p (x); } }
+static void t29 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = log2 (x); } }
+static void t30 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = logb (x); } }
+static void t31 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = cbrt (x); } }
+static void t32 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = fabs (x); } }
+static void t33 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = sqrt (x); } }
+static void t34 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = erf (x); } }
+static void t35 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = erfc (x); } }
+static void t36 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = lgamma (x); } }
+static void t37 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = tgamma (x); } }
+static void t38 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = ceil (x); } }
+static void t39 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = floor (x); } }
+static void t40 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = nearbyint (x); } }
+static void t41 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = rint (x); } }
+static void t42 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = round (x); } }
+static void t43 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = trunc (x); } }
+static void t44 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = atan2 (x, y); } }
+static void t45 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = hypot (x, y); } }
+static void t46 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = pow (x, y); } }
+static void t47 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = fmod (x, y); } }
+static void t48 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = remainder (x, y); } }
+static void t49 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = copysign (x, y); } }
+static void t50 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = nextafter (x, y); } }
+static void t51 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = fdim (x, y); } }
+static void t52 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = fmax (x, y); } }
+static void t53 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = fmin (x, y); } }
+static void t54 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = ldexp (x, i & 15); } }
+static void t55 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = scalbn (x, i & 15); } }
+static void t56 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; { int e; vd = frexp (x, &e); } } }
+static void t57 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; { double q; vd = modf (x, &q); } } }
+static void t58 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; { int q; vd = remquo (x, y, &q); } } }
+static void t59 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vd = fma (x, y, 1.5); } }
+static void t60 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vl = ilogb (x); } }
+static void t61 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vl = lrint (x); } }
+static void t62 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vl = lround (x); } }
+static void t63 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vl = llrint (x); } }
+static void t64 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vl = llround (x); } }
+static void t65 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = sinf ((float) x); } }
+static void t66 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = cosf ((float) x); } }
+static void t67 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = tanf ((float) x); } }
+static void t68 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = expf ((float) x); } }
+static void t69 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = logf ((float) x); } }
+static void t70 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = sqrtf ((float) x); } }
+static void t71 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = atanf ((float) x); } }
+static void t72 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vf = powf ((float) x, (float) y); } }
+static void t73 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; vi = isnan (x); } }
+static void t74 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; { char s[40]; vi = sprintf (s, "%g", x); } } }
+static void t75 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; { char s[40]; vi = sprintf (s, "%.15g", x); } } }
+static void t76 (int n) { int i; for (i = 0; i < n; i++) { double x = X[i & 63], y = Y[i & 63]; { char s[40]; vi = sprintf (s, "%d", i); } } }
+static void ta (int n) { int i; for (i = 0; i < n; i++) vd = strtod (num[i & 7], 0); }
+static void tb (int n) { int i; double d; for (i = 0; i < n; i++) { vi = sscanf (num[i & 7], "%lf", &d); } }
+static const struct { const char *n; void (*f) (int); double lo, hi; int kind; } t[] = {
+  { "add", t0, 0.5, 20, 0 },
+  { "subtract", t1, 0.5, 20, 0 },
+  { "multiply", t2, 0.5, 20, 0 },
+  { "divide", t3, 0.5, 20, 0 },
+  { "compare", t4, 0.5, 20, 0 },
+  { "float add", t5, 0.5, 20, 0 },
+  { "int to double", t6, 0.5, 20, 0 },
+  { "double to int", t7, 0.5, 200, 0 },
+  { "long long to double", t8, 0.5, 20, 0 },
+  { "double to long long", t9, 0.5, 200000.0, 0 },
+  { "double to float", t10, 0.5, 20, 0 },
+  { "acos", t11, -1, 1, 1 },
+  { "asin", t12, -1, 1, 1 },
+  { "atan", t13, -20, 20, 1 },
+  { "cos", t14, -20, 20, 1 },
+  { "sin", t15, -20, 20, 1 },
+  { "tan", t16, -20, 20, 1 },
+  { "acosh", t17, 1, 20, 1 },
+  { "asinh", t18, -20, 20, 1 },
+  { "atanh", t19, -0.9, 0.9, 1 },
+  { "cosh", t20, -5, 5, 1 },
+  { "sinh", t21, -5, 5, 1 },
+  { "tanh", t22, -20, 20, 1 },
+  { "exp", t23, -5, 5, 1 },
+  { "exp2", t24, -5, 5, 1 },
+  { "expm1", t25, -5, 5, 1 },
+  { "log", t26, 0.5, 50, 1 },
+  { "log10", t27, 0.5, 50, 1 },
+  { "log1p", t28, 0, 20, 1 },
+  { "log2", t29, 0.5, 50, 1 },
+  { "logb", t30, 0.5, 50, 1 },
+  { "cbrt", t31, 0.5, 50, 1 },
+  { "fabs", t32, -20, 20, 1 },
+  { "sqrt", t33, 0.5, 50, 1 },
+  { "erf", t34, -20, 20, 1 },
+  { "erfc", t35, -20, 20, 1 },
+  { "lgamma", t36, 1, 10, 1 },
+  { "tgamma", t37, 1, 10, 1 },
+  { "ceil", t38, -20, 20, 1 },
+  { "floor", t39, -20, 20, 1 },
+  { "nearbyint", t40, -20, 20, 1 },
+  { "rint", t41, -20, 20, 1 },
+  { "round", t42, -20, 20, 1 },
+  { "trunc", t43, -20, 20, 1 },
+  { "atan2", t44, 0.5, 20, 1 },
+  { "hypot", t45, 0.5, 20, 1 },
+  { "pow", t46, 0.5, 20, 1 },
+  { "fmod", t47, 0.5, 20, 1 },
+  { "remainder", t48, 0.5, 20, 1 },
+  { "copysign", t49, 0.5, 20, 1 },
+  { "nextafter", t50, 0.5, 20, 1 },
+  { "fdim", t51, 0.5, 20, 1 },
+  { "fmax", t52, 0.5, 20, 1 },
+  { "fmin", t53, 0.5, 20, 1 },
+  { "ldexp", t54, 0.5, 20, 1 },
+  { "scalbn", t55, 0.5, 20, 1 },
+  { "frexp", t56, 0.5, 2000, 1 },
+  { "modf", t57, 0.5, 2000, 1 },
+  { "remquo", t58, 0.5, 20, 1 },
+  { "fma", t59, 0.5, 20, 1 },
+  { "ilogb", t60, 0.5, 2000, 1 },
+  { "lrint", t61, 0.5, 2000, 1 },
+  { "lround", t62, 0.5, 2000, 1 },
+  { "llrint", t63, 0.5, 2000, 1 },
+  { "llround", t64, 0.5, 2000, 1 },
+  { "sinf", t65, 0.5, 5, 1 },
+  { "cosf", t66, 0.5, 5, 1 },
+  { "tanf", t67, 0.5, 5, 1 },
+  { "expf", t68, 0.5, 5, 1 },
+  { "logf", t69, 0.5, 5, 1 },
+  { "sqrtf", t70, 0.5, 5, 1 },
+  { "atanf", t71, 0.5, 5, 1 },
+  { "powf", t72, 0.5, 5, 1 },
+  { "isnan", t73, 0.5, 20, 1 },
+  { "sprintf %g", t74, 0.5, 2000, 2 },
+  { "sprintf %.15g", t75, 0.5, 2000, 2 },
+  { "sprintf %d", t76, 0.5, 2000, 2 },
+  { "strtod", ta, 0, 1, 2 }, { "sscanf %lf", tb, 0, 1, 2 } };
+static int cs (void) { _kernel_swi_regs r; _kernel_swi (0x42, &r, &r); return r.r[0]; }	/* OS_ReadMonotonicTime */
+static double ns (void (*f) (int))
+{
+  int n = 64, a, b, best = 0, k; double s = 0;
+  for (;;) { a = cs (); f (n); b = cs () - a; if (b >= 12 || n >= 1 << 28) break; n *= b ? 2 : 4; }
+  for (k = 0; k < 3; k++) { int m = n * 2; a = cs (); while (cs () == a) ; a = cs (); f (m); b = cs () - a; s = 1e7 * b / m; if (!k || s < vd) { best = k; vd = s; } { static double low; if (!k || s < low) low = s; if (k == 2) return low; } }
+  return s;
+}
+int main (int argc, char **argv)
+{
+  FILE *f = fopen (argv[1], "w"); int i, k; unsigned int r = 12345; double base;
+  for (i = -1; i < (int) (sizeof t / sizeof t[0]); i++)
+    {
+      double lo = i < 0 ? 0.5 : t[i].lo, hi = i < 0 ? 20 : t[i].hi, v;
+      for (k = 0; k < 64; k++) { r = r * 1103515245u + 12345u; X[k] = lo + (hi - lo) * (double) (r >> 8) / 16777216.0; r = r * 1103515245u + 12345u; Y[k] = 0.5 + 4.0 * (double) (r >> 8) / 16777216.0; }
+      if (i < 0) { base = ns (none); fprintf (f, "loop %.1f\n", base); continue; }
+      v = ns (t[i].f); fprintf (f, "%d|%s|%.1f\n", t[i].kind, t[i].n, v > base ? v - base : 0.0); fflush (f);
+    }
+  fclose (f); return 0;
+}

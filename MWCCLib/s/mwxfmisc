@@ -1,0 +1,357 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/fallbackx.py and onelib.py. Do not edit.
+; For machines without VFPv3 (Iyonix, Risc PC, Pi 1): what s.mwxmisc's routines become there:
+; whole-number sums (s.mwxsoft), and CLib's own functions, which use FPA. A double is in a register pair as FPA has it in memory. The table at the end pairs each
+; routine with the one here; c.mwcinit puts a branch at the start of each if they're needed.
+        AREA    |C$$code$$MWCOld|, CODE, READONLY
+        IMPORT  |__clib_ceil|
+        IMPORT  |__clib_ceilf|
+        IMPORT  |__clib_fegetround|
+        IMPORT  |__clib_fesetround|
+        IMPORT  |__clib_floor|
+        IMPORT  |__clib_floorf|
+        IMPORT  |__clib_fmax|
+        IMPORT  |__clib_fmaxf|
+        IMPORT  |__clib_fmin|
+        IMPORT  |__clib_fminf|
+        IMPORT  |__clib_llrint|
+        IMPORT  |__clib_llrintf|
+        IMPORT  |__clib_llround|
+        IMPORT  |__clib_llroundf|
+        IMPORT  |__clib_lrint|
+        IMPORT  |__clib_lrintf|
+        IMPORT  |__clib_lround|
+        IMPORT  |__clib_lroundf|
+        IMPORT  |__clib_nearbyint|
+        IMPORT  |__clib_nearbyintf|
+        IMPORT  |__clib_nextafter|
+        IMPORT  |__clib_nextafterf|
+        IMPORT  |__clib_nexttowardf|
+        IMPORT  |__clib_remainder|
+        IMPORT  |__clib_remainderf|
+        IMPORT  |__clib_rint|
+        IMPORT  |__clib_rintf|
+        IMPORT  |__clib_round|
+        IMPORT  |__clib_roundf|
+        IMPORT  |__clib_trunc|
+        IMPORT  |__clib_truncf|
+        IMPORT  |__mwc_e_feclearexcept|
+        IMPORT  |__mwc_e_fegetenv|
+        IMPORT  |__mwc_e_fegetexceptflag|
+        IMPORT  |__mwc_e_feholdexcept|
+        IMPORT  |__mwc_e_feraiseexcept|
+        IMPORT  |__mwc_e_fesetenv|
+        IMPORT  |__mwc_e_fesetexceptflag|
+        IMPORT  |__mwc_e_fetestexcept|
+        IMPORT  |__mwc_e_feupdateenv|
+        IMPORT  |__mwf_t_isgreater|
+        IMPORT  |__mwf_t_isgreaterequal|
+        IMPORT  |__mwf_t_isless|
+        IMPORT  |__mwf_t_islessequal|
+        IMPORT  |__mwf_t_islessgreater|
+        IMPORT  |__mwf_t_isunordered|
+|o$floor|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_floor|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$floorf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_floorf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$ceil|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_ceil|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$ceilf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_ceilf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$trunc|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_trunc|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$truncf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_truncf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$rint|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_rint|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$rintf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_rintf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$round|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_round|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$roundf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_roundf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$nearbyint|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_nearbyint|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$nearbyintf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_nearbyintf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$remainder|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_remainder|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$remainderf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_remainderf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$fmax|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_fmax|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$fmaxf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_fmaxf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$fmin|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_fmin|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$fminf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_fminf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$nextafter|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_nextafter|
+        STFD    f0, [sp, #-8]!
+        LDMFD   sp!, {r0, r1, pc}
+
+|o$nextafterf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_nextafterf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$nexttowardf|
+        STR     lr, [sp, #-4]!
+        BL      |__clib_nexttowardf|
+        STFS    f0, [sp, #-4]!
+        LDMFD   sp!, {r0, pc}
+
+|o$fabs|
+        BIC     r0, r0, #&80000000
+        MOV     pc, lr
+
+|o$fabsf|
+        STMFD   sp!, {r0, r1}
+        LDFD    f0, [sp], #8
+        ABSS    f0, f0
+        STFS    f0, [sp, #-4]!
+        LDR     r0, [sp], #4
+        MOV     pc, lr
+
+|o$copysign|
+        BIC     r0, r0, #&80000000
+        AND     r2, r2, #&80000000
+        ORR     r0, r0, r2
+        MOV     pc, lr
+
+|o$copysignf|
+        STMFD   sp!, {r0, r1}
+        LDFD    f0, [sp], #8
+        MVFS    f0, f0
+        STFS    f0, [sp, #-4]!
+        LDR     r0, [sp], #4
+        BIC     r0, r0, #&80000000
+        AND     r2, r2, #&80000000
+        ORR     r0, r0, r2
+        MOV     pc, lr
+
+|o$__fpclassifyd|
+        MOVS    r2, r0, LSL #1          ; exponent and fraction, no sign
+        ORREQS  r3, r1, r2
+        MOVEQ   r0, #0                  ; zero
+        MOVEQ   pc, lr
+        MOV     r2, r0, LSL #1
+        MOVS    r2, r2, LSR #21
+        MOVEQ   r0, #1                  ; subnormal
+        MOVEQ   pc, lr
+        ADD     r2, r2, #1
+        CMP     r2, #2048
+        MOVLT   r0, #2                  ; normal
+        MOVLT   pc, lr
+        ORRS    r2, r1, r0, LSL #12
+        MOVEQ   r0, #3                  ; infinite
+        MOVNE   r0, #4                  ; not a number
+        MOV     pc, lr
+
+|o$__fpclassifyf|
+        STMFD   sp!, {r0, r1}
+        LDFD    f0, [sp], #8
+        MVFS    f0, f0
+        STFS    f0, [sp, #-4]!
+        LDR     r0, [sp], #4
+        MOVS    r2, r0, LSL #1
+        MOVEQ   r0, #0
+        MOVEQ   pc, lr
+        CMP     r2, #&01000000
+        MOVCC   r0, #1
+        MOVCC   pc, lr
+        CMP     r2, #&FF000000
+        MOVCC   r0, #2
+        MOVEQ   r0, #3
+        MOVHI   r0, #4
+        MOV     pc, lr
+
+|o$__signbitd|
+        AND     r0, r0, #&80000000
+        MOV     pc, lr
+
+        AREA    |MWC$$XOld|, DATA, READONLY
+        EXPORT  |__mwc_xold_misc|
+|__mwc_xold_misc|
+        IMPORT  |__mwf_floor|
+        DCD     |__mwf_floor|, |o$floor|
+        IMPORT  |__mwf_floorf|
+        DCD     |__mwf_floorf|, |o$floorf|
+        IMPORT  |__mwf_ceil|
+        DCD     |__mwf_ceil|, |o$ceil|
+        IMPORT  |__mwf_ceilf|
+        DCD     |__mwf_ceilf|, |o$ceilf|
+        IMPORT  |__mwf_trunc|
+        DCD     |__mwf_trunc|, |o$trunc|
+        IMPORT  |__mwf_truncf|
+        DCD     |__mwf_truncf|, |o$truncf|
+        IMPORT  |__mwf_rint|
+        DCD     |__mwf_rint|, |o$rint|
+        IMPORT  |__mwf_rintf|
+        DCD     |__mwf_rintf|, |o$rintf|
+        IMPORT  |__mwf_round|
+        DCD     |__mwf_round|, |o$round|
+        IMPORT  |__mwf_roundf|
+        DCD     |__mwf_roundf|, |o$roundf|
+        IMPORT  |__mwf_nearbyint|
+        DCD     |__mwf_nearbyint|, |o$nearbyint|
+        IMPORT  |__mwf_nearbyintf|
+        DCD     |__mwf_nearbyintf|, |o$nearbyintf|
+        IMPORT  |__mwf_remainder|
+        DCD     |__mwf_remainder|, |o$remainder|
+        IMPORT  |__mwf_remainderf|
+        DCD     |__mwf_remainderf|, |o$remainderf|
+        IMPORT  |__mwf_fmax|
+        DCD     |__mwf_fmax|, |o$fmax|
+        IMPORT  |__mwf_fmaxf|
+        DCD     |__mwf_fmaxf|, |o$fmaxf|
+        IMPORT  |__mwf_fmin|
+        DCD     |__mwf_fmin|, |o$fmin|
+        IMPORT  |__mwf_fminf|
+        DCD     |__mwf_fminf|, |o$fminf|
+        IMPORT  |__mwf_nextafter|
+        DCD     |__mwf_nextafter|, |o$nextafter|
+        IMPORT  |__mwf_nextafterf|
+        DCD     |__mwf_nextafterf|, |o$nextafterf|
+        IMPORT  |__mwf_nexttowardf|
+        DCD     |__mwf_nexttowardf|, |o$nexttowardf|
+        IMPORT  |__mwf_lrint|
+        DCD     |__mwf_lrint|, |__clib_lrint|
+        IMPORT  |__mwf_lrintf|
+        DCD     |__mwf_lrintf|, |__clib_lrintf|
+        IMPORT  |__mwf_lround|
+        DCD     |__mwf_lround|, |__clib_lround|
+        IMPORT  |__mwf_lroundf|
+        DCD     |__mwf_lroundf|, |__clib_lroundf|
+        IMPORT  |__mwf_llrint|
+        DCD     |__mwf_llrint|, |__clib_llrint|
+        IMPORT  |__mwf_llrintf|
+        DCD     |__mwf_llrintf|, |__clib_llrintf|
+        IMPORT  |__mwf_llround|
+        DCD     |__mwf_llround|, |__clib_llround|
+        IMPORT  |__mwf_llroundf|
+        DCD     |__mwf_llroundf|, |__clib_llroundf|
+        IMPORT  |__mwf_fegetround|
+        DCD     |__mwf_fegetround|, |__clib_fegetround|
+        IMPORT  |__mwf_fesetround|
+        DCD     |__mwf_fesetround|, |__clib_fesetround|
+        IMPORT  |__mwf_feclearexcept|
+        DCD     |__mwf_feclearexcept|, |__mwc_e_feclearexcept|
+        IMPORT  |__mwf_fegetexceptflag|
+        DCD     |__mwf_fegetexceptflag|, |__mwc_e_fegetexceptflag|
+        IMPORT  |__mwf_fesetexceptflag|
+        DCD     |__mwf_fesetexceptflag|, |__mwc_e_fesetexceptflag|
+        IMPORT  |__mwf_feraiseexcept|
+        DCD     |__mwf_feraiseexcept|, |__mwc_e_feraiseexcept|
+        IMPORT  |__mwf_fetestexcept|
+        DCD     |__mwf_fetestexcept|, |__mwc_e_fetestexcept|
+        IMPORT  |__mwf_fegetenv|
+        DCD     |__mwf_fegetenv|, |__mwc_e_fegetenv|
+        IMPORT  |__mwf_feholdexcept|
+        DCD     |__mwf_feholdexcept|, |__mwc_e_feholdexcept|
+        IMPORT  |__mwf_fesetenv|
+        DCD     |__mwf_fesetenv|, |__mwc_e_fesetenv|
+        IMPORT  |__mwf_feupdateenv|
+        DCD     |__mwf_feupdateenv|, |__mwc_e_feupdateenv|
+        IMPORT  |__mwf_fabs|
+        DCD     |__mwf_fabs|, |o$fabs|
+        IMPORT  |__mwf_fabsf|
+        DCD     |__mwf_fabsf|, |o$fabsf|
+        IMPORT  |__mwf_copysign|
+        DCD     |__mwf_copysign|, |o$copysign|
+        IMPORT  |__mwf_copysignf|
+        DCD     |__mwf_copysignf|, |o$copysignf|
+        IMPORT  |__mwf___fpclassifyd|
+        DCD     |__mwf___fpclassifyd|, |o$__fpclassifyd|
+        IMPORT  |__mwf___fpclassifyf|
+        DCD     |__mwf___fpclassifyf|, |o$__fpclassifyf|
+        IMPORT  |__mwf___signbitd|
+        DCD     |__mwf___signbitd|, |o$__signbitd|
+        IMPORT  |__mwf_isless|
+        DCD     |__mwf_isless|, |__mwf_t_isless|
+        IMPORT  |__mwf_islessequal|
+        DCD     |__mwf_islessequal|, |__mwf_t_islessequal|
+        IMPORT  |__mwf_isgreater|
+        DCD     |__mwf_isgreater|, |__mwf_t_isgreater|
+        IMPORT  |__mwf_isgreaterequal|
+        DCD     |__mwf_isgreaterequal|, |__mwf_t_isgreaterequal|
+        IMPORT  |__mwf_islessgreater|
+        DCD     |__mwf_islessgreater|, |__mwf_t_islessgreater|
+        IMPORT  |__mwf_isunordered|
+        DCD     |__mwf_isunordered|, |__mwf_t_isunordered|
+        END

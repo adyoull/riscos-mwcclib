@@ -1,0 +1,4 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+/* A small library of our own: its functions take and return doubles */
+double mean (const double *a, int n);
+double deviation (const double *a, int n);

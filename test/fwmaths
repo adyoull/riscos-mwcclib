@@ -1,0 +1,417 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. */
+/* Calls Fireworkz's own functions, all of them that need no document, with the same arguments whatever it was built with,
+   and writes each answer: fwmaths OUT TIMES [name]. Linked with Fireworkz's objects, in place of its main. */
+#include "common/gflags.h"
+#include "ob_ss/ob_ss.h"
+#ifndef          __xp_skel_h
+#include "ob_skel/xp_skel.h"
+#endif
+#include <setjmp.h>
+#include <signal.h>
+#include <time.h>
+extern void sk_alpha_startup (void);
+extern STATUS object_ss (_DocuRef_ P_DOCU p_docu, _InVal_ T5_MESSAGE t5_message, P_ANY p_data);
+typedef struct { const char *name; U32 index; int lo, hi, nt; EV_TYPE t[8]; } FN;
+static const FN fn[] = {
+  { "UOP_NOT", SS_FUNC_UOP_NOT, 1, 1, 1, { EM_LOGICAL } },
+  { "UOP_MINUS", SS_FUNC_UOP_MINUS, 1, 1, 1, { EM_INT|EM_REA } },
+  { "UOP_PLUS", SS_FUNC_UOP_PLUS, 1, 1, 1, { EM_INT|EM_REA|EM_DAT } },
+  { "BOP_AND", SS_FUNC_BOP_AND, 2, 2, 1, { EM_LOGICAL } },
+  { "BOP_DIVIDE", SS_FUNC_BOP_DIV, 2, 2, 1, { EM_INT|EM_REA|EM_DAT } },
+  { "BOP_MINUS", SS_FUNC_BOP_SUB, 2, 2, 1, { EM_INT|EM_REA|EM_DAT } },
+  { "BOP_OR", SS_FUNC_BOP_OR, 2, 2, 1, { EM_LOGICAL } },
+  { "BOP_PLUS", SS_FUNC_BOP_ADD, 2, 2, 1, { EM_INT|EM_REA|EM_DAT } },
+  { "BOP_POWER", SS_FUNC_BOP_POWER, 2, 2, 1, { EM_REA } },
+  { "BOP_TIMES", SS_FUNC_BOP_MUL, 2, 2, 1, { EM_INT|EM_REA|EM_DAT } },
+  { "BOP_CONCATENATE", SS_FUNC_BOP_CONCATENATE, 2, 2, 1, { EM_STR } },
+  { "REL_EQUALS", SS_FUNC_REL_EQ, 2, 2, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_INT } },
+  { "REL_GT", SS_FUNC_REL_GT, 2, 2, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_INT } },
+  { "REL_GTEQUAL", SS_FUNC_REL_GTEQ, 2, 2, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_INT } },
+  { "REL_LT", SS_FUNC_REL_LT, 2, 2, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_INT } },
+  { "REL_LTEQUAL", SS_FUNC_REL_LTEQ, 2, 2, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_INT } },
+  { "REL_NOTEQUAL", SS_FUNC_REL_NEQ, 2, 2, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_INT } },
+  { "ABS", SS_SPLIT_ABS, 1, 1, 1, { EM_INT|EM_REA } },
+  { "ACOS", SS_SPLIT_ACOS, 1, 1, 1, { EM_REA } },
+  { "ACOSEC", SS_SPLIT_ACOSEC, 1, 1, 1, { EM_REA } },
+  { "ACOSECH", SS_SPLIT_ACOSECH, 1, 1, 1, { EM_REA } },
+  { "ACOSH", SS_SPLIT_ACOSH, 1, 1, 1, { EM_REA } },
+  { "ACOT", SS_SPLIT_ACOT, 1, 1, 1, { EM_REA } },
+  { "ACOTH", SS_SPLIT_ACOTH, 1, 1, 1, { EM_REA } },
+  { "ASEC", SS_SPLIT_ASEC, 1, 1, 1, { EM_REA } },
+  { "ASECH", SS_SPLIT_ASECH, 1, 1, 1, { EM_REA } },
+  { "ASIN", SS_SPLIT_ASIN, 1, 1, 1, { EM_REA } },
+  { "ASINH", SS_SPLIT_ASINH, 1, 1, 1, { EM_REA } },
+  { "ATAN", SS_SPLIT_ATAN, 1, 1, 1, { EM_REA } },
+  { "ATAN_2", SS_SPLIT_ATAN_2, 2, 2, 1, { EM_REA } },
+  { "ATANH", SS_SPLIT_ATANH, 1, 1, 1, { EM_REA } },
+  { "BETA", SS_SPLIT_BETA, 2, 2, 1, { EM_REA } },
+  { "BIN", SS_SPLIT_BIN, 2, 2, 1, { EM_ARY } },
+  { "C_ACOS", SS_SPLIT_C_ACOS, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ACOSEC", SS_SPLIT_C_ACOSEC, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ACOSECH", SS_SPLIT_C_ACOSECH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ACOSH", SS_SPLIT_C_ACOSH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ACOT", SS_SPLIT_C_ACOT, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ACOTH", SS_SPLIT_C_ACOTH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ADD", SS_SPLIT_C_ADD, 2, 2, 1, { EM_REA|EM_ARY } },
+  { "C_ASEC", SS_SPLIT_C_ASEC, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ASECH", SS_SPLIT_C_ASECH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ASIN", SS_SPLIT_C_ASIN, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ASINH", SS_SPLIT_C_ASINH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ATAN", SS_SPLIT_C_ATAN, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ATANH", SS_SPLIT_C_ATANH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_CONJUGATE", SS_SPLIT_C_CONJUGATE, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_COS", SS_SPLIT_C_COS, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_COSEC", SS_SPLIT_C_COSEC, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_COSECH", SS_SPLIT_C_COSECH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_COSH", SS_SPLIT_C_COSH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_COT", SS_SPLIT_C_COT, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_COTH", SS_SPLIT_C_COTH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_DIV", SS_SPLIT_C_DIV, 2, 2, 1, { EM_REA|EM_ARY } },
+  { "C_EXP", SS_SPLIT_C_EXP, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_LN", SS_SPLIT_C_LN, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_MUL", SS_SPLIT_C_MUL, 2, 2, 1, { EM_REA|EM_ARY } },
+  { "C_POWER", SS_SPLIT_C_POWER, 2, 2, 1, { EM_REA|EM_ARY } },
+  { "C_RADIUS", SS_SPLIT_C_RADIUS, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_SEC", SS_SPLIT_C_SEC, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_SECH", SS_SPLIT_C_SECH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_SIN", SS_SPLIT_C_SIN, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_SINH", SS_SPLIT_C_SINH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_SUB", SS_SPLIT_C_SUB, 2, 2, 1, { EM_REA|EM_ARY } },
+  { "C_TAN", SS_SPLIT_C_TAN, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_TANH", SS_SPLIT_C_TANH, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_THETA", SS_SPLIT_C_THETA, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "CEILING", SS_SPLIT_CEILING, 1, 2, 1, { EM_REA } },
+  { "CHAR", SS_SPLIT_CHAR, 1, 1, 1, { EM_INT } },
+  { "CHOOSE", SS_SPLIT_CHOOSE, 2, 5, 2, { EM_INT, EM_REA|EM_SLR|EM_STR|EM_DAT|EM_ARY } },
+  { "CLEAN", SS_SPLIT_CLEAN, 1, 1, 1, { EM_STR } },
+  { "CODE", SS_SPLIT_CODE, 1, 1, 1, { EM_STR } },
+  { "COMBIN", SS_SPLIT_COMBIN, 2, 2, 1, { EM_INT } },
+  { "COS", SS_SPLIT_COS, 1, 1, 1, { EM_REA } },
+  { "COSEC", SS_SPLIT_COSEC, 1, 1, 1, { EM_REA } },
+  { "COSECH", SS_SPLIT_COSECH, 1, 1, 1, { EM_REA } },
+  { "COSH", SS_SPLIT_COSH, 1, 1, 1, { EM_REA } },
+  { "COT", SS_SPLIT_COT, 1, 1, 1, { EM_REA } },
+  { "COTH", SS_SPLIT_COTH, 1, 1, 1, { EM_REA } },
+  { "CTERM", SS_SPLIT_CTERM, 3, 3, 1, { EM_REA } },
+  { "DATE", SS_SPLIT_DATE, 3, 3, 1, { EM_INT } },
+  { "DATEVALUE", SS_SPLIT_DATEVALUE, 1, 1, 1, { EM_STR } },
+  { "DAY", SS_SPLIT_DAY, 1, 1, 1, { EM_DAT } },
+  { "DAYS_360", SS_SPLIT_DAYS_360, 2, 3, 3, { EM_DAT, EM_DAT, EM_INT } },
+  { "DDB", SS_SPLIT_DDB, 4, 5, 1, { EM_REA } },
+  { "DEG", SS_SPLIT_DEG, 1, 1, 1, { EM_REA } },
+  { "DOLLAR", SS_SPLIT_DOLLAR, 1, 2, 2, { EM_REA|EM_INT, /*SKS03may14addedEM_INTforroundingprecisionwheresimpleenough(decimal_places>=0)*/EM_INT } },
+  { "EVEN", SS_SPLIT_EVEN, 1, 1, 1, { EM_REA } },
+  { "EXACT", SS_SPLIT_EXACT, 2, 2, 1, { EM_STR } },
+  { "EXP", SS_SPLIT_EXP, 1, 1, 1, { EM_REA } },
+  { "FACT", SS_SPLIT_FACT, 1, 1, 1, { EM_INT } },
+  { "FALSE", SS_SPLIT_FALSE, 0, 0, 0, { 0 } },
+  { "FIND", SS_SPLIT_FIND, 2, 3, 3, { EM_STR, EM_STR, EM_INT } },
+  { "FIXED", SS_SPLIT_FIXED, 1, 3, 3, { EM_REA, EM_INT, EM_INT } },
+  { "FLIP", SS_SPLIT_FLIP, 1, 1, 1, { EM_ARY } },
+  { "FLOOR", SS_SPLIT_FLOOR, 1, 2, 1, { EM_REA } },
+  { "FV", SS_SPLIT_FV, 3, 3, 1, { EM_REA } },
+  { "ODF_FV", SS_SPLIT_ODF_FV, 3, 4, 1, { EM_REA } },
+  { "GAMMALN", SS_SPLIT_GAMMALN, 1, 1, 1, { EM_REA } },
+  { "HOUR", SS_SPLIT_HOUR, 1, 1, 1, { EM_DAT } },
+  { "IF", SS_FUNC_IF, 3, 3, 2, { EM_LOGICAL, EM_ANY } },
+  { "INDEX", SS_SPLIT_INDEX, 3, 5, 2, { EM_ARY, EM_INT } },
+  { "INT", SS_SPLIT_INT, 1, 1, 1, { EM_INT|EM_REA|EM_DAT } },
+  { "ISBLANK", SS_SPLIT_ISBLANK, 1, 1, 1, { EM_CONST } },
+  { "ISERR", SS_SPLIT_ISERR, 1, 1, 1, { EM_CONST } },
+  { "ISERROR", SS_SPLIT_ISERROR, 1, 1, 1, { EM_CONST } },
+  { "ISEVEN", SS_SPLIT_ISEVEN, 1, 1, 1, { EM_INT|EM_REA } },
+  { "ISLOGICAL", SS_SPLIT_ISLOGICAL, 1, 1, 1, { EM_CONST } },
+  { "ISNA", SS_SPLIT_ISNA, 1, 1, 1, { EM_CONST } },
+  { "ISNONTEXT", SS_SPLIT_ISTEXT, 1, 1, 1, { EM_CONST } },
+  { "ISNUMBER", SS_SPLIT_ISNUMBER, 1, 1, 1, { EM_CONST } },
+  { "ISODD", SS_SPLIT_ISODD, 1, 1, 1, { EM_INT|EM_REA } },
+  { "ISTEXT", SS_SPLIT_ISTEXT, 1, 1, 1, { EM_CONST } },
+  { "JOIN", SS_SPLIT_JOIN, 0, 3, 1, { EM_STR } },
+  { "LARGE", SS_SPLIT_LARGE, 2, 2, 2, { EM_ARY, EM_INT } },
+  { "LEFT", SS_SPLIT_LEFT, 1, 2, 2, { EM_STR, EM_INT } },
+  { "LENGTH", SS_SPLIT_LENGTH, 1, 1, 1, { EM_STR } },
+  { "LINEST", SS_SPLIT_LINEST, 1, 5, 4, { EM_ARY, EM_ARY, EM_REA, EM_ARY } },
+  { "LN", SS_SPLIT_LN, 1, 1, 1, { EM_REA } },
+  { "LOG", SS_SPLIT_LOG, 1, 2, 1, { EM_REA } },
+  { "LOGEST", SS_SPLIT_LOGEST, 1, 4, 4, { EM_ARY, EM_ARY, EM_REA, EM_ARY } },
+  { "LOWER", SS_SPLIT_LOWER, 1, 1, 1, { EM_STR } },
+  { "M_DETERM", SS_SPLIT_M_DETERM, 1, 1, 1, { EM_ARY } },
+  { "M_INVERSE", SS_SPLIT_M_INVERSE, 1, 1, 1, { EM_ARY } },
+  { "M_MULT", SS_SPLIT_M_MULT, 2, 2, 1, { EM_ARY } },
+  { "MID", SS_SPLIT_MID, 3, 3, 2, { EM_STR, EM_INT } },
+  { "MINUTE", SS_SPLIT_MINUTE, 1, 1, 1, { EM_DAT } },
+  { "MOD", SS_SPLIT_MOD, 2, 2, 1, { EM_INT|EM_REA } },
+  { "MODE_SNGL", SS_SPLIT_MODE_SNGL, 1, 1, 1, { EM_ARY } },
+  { "MONTH", SS_SPLIT_MONTH, 1, 1, 1, { EM_DAT } },
+  { "MONTHDAYS", SS_SPLIT_MONTHDAYS, 1, 1, 1, { EM_DAT } },
+  { "MROUND", SS_SPLIT_MROUND, 2, 2, 1, { EM_REA } },
+  { "N", SS_SPLIT_N, 1, 1, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_ERR|EM_INT } },
+  { "NOT", SS_SPLIT_NOT, 1, 1, 1, { EM_LOGICAL } },
+  { "NPER", SS_SPLIT_NPER, 3, 5, 1, { EM_REA } },
+  { "ODD", SS_SPLIT_ODD, 1, 1, 1, { EM_REA } },
+  { "PROPER", SS_SPLIT_PROPER, 1, 1, 1, { EM_STR } },
+  { "PV", SS_SPLIT_PV, 3, 3, 1, { EM_REA } },
+  { "QUARTILE_INC", SS_SPLIT_QUARTILE_INC, 2, 2, 2, { EM_ARY, EM_INT } },
+  { "RAD", SS_SPLIT_RAD, 1, 1, 1, { EM_REA } },
+  { "RANK", SS_SPLIT_RANK, 1, 2, 2, { EM_ARY, EM_INT } },
+  { "RANK_EQ", SS_SPLIT_RANK_EQ, 2, 3, 3, { EM_INT, EM_ARY, EM_INT } },
+  { "RATE", SS_SPLIT_RATE, 3, 3, 1, { EM_REA } },
+  { "REPLACE", SS_SPLIT_REPLACE, 4, 4, 4, { EM_STR, EM_INT, EM_INT, EM_STR } },
+  { "REPT", SS_SPLIT_REPT, 2, 2, 2, { EM_STR, EM_INT } },
+  { "REVERSE", SS_SPLIT_REVERSE, 1, 1, 1, { EM_STR } },
+  { "RIGHT", SS_SPLIT_RIGHT, 1, 2, 2, { EM_STR, EM_INT } },
+  { "ROUND", SS_SPLIT_ROUND, 1, 2, 2, { EM_REA|EM_INT, /*SKS03may14addedEM_INTforroundingprecisionwheresimpleenough(decimal_places>=0)*/EM_INT } },
+  { "ROUNDDOWN", SS_SPLIT_ROUNDDOWN, 2, 2, 2, { EM_REA|EM_INT, /*SKS03may14addedEM_INTforroundingprecisionwheresimpleenough(decimal_places>=0)*/EM_INT } },
+  { "ROUNDUP", SS_SPLIT_ROUNDUP, 2, 2, 2, { EM_REA|EM_INT, /*SKS03may14addedEM_INTforroundingprecisionwheresimpleenough(decimal_places>=0)*/EM_INT } },
+  { "SEC", SS_SPLIT_SEC, 1, 1, 1, { EM_REA } },
+  { "SECH", SS_SPLIT_SECH, 1, 1, 1, { EM_REA } },
+  { "SECOND", SS_SPLIT_SECOND, 1, 1, 1, { EM_DAT } },
+  { "SGN", SS_SPLIT_SGN, 1, 1, 1, { EM_REA } },
+  { "SIN", SS_SPLIT_SIN, 1, 1, 1, { EM_REA } },
+  { "SINH", SS_SPLIT_SINH, 1, 1, 1, { EM_REA } },
+  { "SLN", SS_SPLIT_SLN, 3, 3, 1, { EM_REA } },
+  { "SMALL", SS_SPLIT_SMALL, 2, 2, 2, { EM_ARY, EM_INT } },
+  { "SORT", SS_SPLIT_SORT, 1, 2, 2, { EM_ARY, EM_INT } },
+  { "SPEARMAN", SS_SPLIT_SPEARMAN, 2, 2, 1, { EM_ARY } },
+  { "SQR", SS_SPLIT_SQR, 1, 1, 1, { EM_REA } },
+  { "STANDARDIZE", SS_SPLIT_STANDARDIZE, 3, 3, 1, { EM_REA } },
+  { "SUBSTITUTE", SS_SPLIT_SUBSTITUTE, 3, 4, 4, { EM_STR, EM_STR, EM_STR, EM_INT } },
+  { "SYD", SS_SPLIT_SYD, 4, 4, 1, { EM_REA } },
+  { "T", SS_SPLIT_T, 1, 1, 1, { EM_REA|EM_STR|EM_DAT|EM_BLK|EM_ERR|EM_INT } },
+  { "TAN", SS_SPLIT_TAN, 1, 1, 1, { EM_REA } },
+  { "TANH", SS_SPLIT_TANH, 1, 1, 1, { EM_REA } },
+  { "TERM", SS_SPLIT_TERM, 3, 3, 1, { EM_REA } },
+  { "TEXT", SS_SPLIT_TEXT, 2, 2, 2, { EM_REA|EM_STR|EM_DAT|EM_INT, EM_STR } },
+  { "TIME", SS_SPLIT_TIME, 3, 3, 1, { EM_INT } },
+  { "TIMEVALUE", SS_SPLIT_TIMEVALUE, 1, 1, 1, { EM_STR } },
+  { "TRANSPOSE", SS_SPLIT_TRANSPOSE, 1, 1, 1, { EM_ARY } },
+  { "TREND", SS_SPLIT_TREND, 2, 2, 2, { EM_ARY, EM_ARY|EM_REA } },
+  { "TRIM", SS_SPLIT_TRIM, 1, 1, 1, { EM_STR } },
+  { "TRIMMEAN", SS_SPLIT_TRIMMEAN, 2, 2, 2, { EM_ARY, EM_REA } },
+  { "TRUE", SS_SPLIT_TRUE, 0, 0, 0, { 0 } },
+  { "TRUNC", SS_SPLIT_TRUNC, 1, 2, 2, { EM_REA|EM_INT, /*SKS03may14addedEM_INTforroundingprecisionwheresimpleenough(decimal_places>=0)*/EM_INT } },
+  { "UPPER", SS_SPLIT_UPPER, 1, 1, 1, { EM_STR } },
+  { "VALUE", SS_SPLIT_VALUE, 1, 1, 1, { EM_STR } },
+  { "WEEKDAY", SS_SPLIT_WEEKDAY, 1, 2, 2, { EM_DAT, EM_INT } },
+  { "WEEKNUMBER", SS_SPLIT_WEEKNUMBER, 1, 1, 1, { EM_DAT } },
+  { "YEAR", SS_SPLIT_YEAR, 1, 1, 1, { EM_DAT } },
+  { "SUMPRODUCT", SS_SPLIT_SUMPRODUCT, 1, 4, 1, { EM_ARY } },
+  { "SUM_X2MY2", SS_SPLIT_SUM_X2MY2, 2, 2, 1, { EM_ARY } },
+  { "SUM_X2PY2", SS_SPLIT_SUM_X2PY2, 2, 2, 1, { EM_ARY } },
+  { "SUM_XMY2", SS_SPLIT_SUM_XMY2, 2, 2, 1, { EM_ARY } },
+  { "COVARIANCE_P", SS_SPLIT_COVARIANCE_P, 2, 2, 1, { EM_ARY } },
+  { "PEARSON", SS_SPLIT_PEARSON, 2, 2, 1, { EM_ARY } },
+  { "RSQ", SS_SPLIT_RSQ, 2, 2, 1, { EM_ARY } },
+  { "SLOPE", SS_SPLIT_SLOPE, 2, 2, 1, { EM_ARY } },
+  { "INTERCEPT", SS_SPLIT_INTERCEPT, 2, 2, 1, { EM_ARY } },
+  { "FORECAST", SS_SPLIT_FORECAST, 3, 3, 2, { EM_REA, EM_ARY } },
+  { "STEYX", SS_SPLIT_STEYX, 2, 2, 1, { EM_ARY } },
+  { "BESSELJ", SS_SPLIT_BESSELJ, 2, 2, 1, { EM_REA } },
+  { "BESSELY", SS_SPLIT_BESSELY, 2, 2, 1, { EM_REA } },
+  { "PERCENTRANK_INC", SS_SPLIT_PERCENTRANK_INC, 2, 3, 3, { EM_ARY, EM_REA, EM_INT } },
+  { "ERF", SS_SPLIT_ERF, 1, 2, 1, { EM_REA } },
+  { "ERFC", SS_SPLIT_ERFC, 1, 1, 1, { EM_REA } },
+  { "COVARIANCE_S", SS_SPLIT_COVARIANCE_S, 2, 2, 1, { EM_ARY } },
+  { "C_COMPLEX", SS_SPLIT_C_COMPLEX, 1, 3, 3, { EM_REA, EM_REA, EM_STR } },
+  { "DB", SS_SPLIT_DB, 4, 5, 1, { EM_REA } },
+  { "FVSCHEDULE", SS_SPLIT_FVSCHEDULE, 2, 2, 2, { EM_REA, EM_ARY } },
+  { "QUOTIENT", SS_SPLIT_QUOTIENT, 2, 2, 1, { EM_REA } },
+  { "EXPON_DIST", SS_SPLIT_EXPON_DIST, 2, 3, 3, { EM_REA, EM_REA, EM_INT } },
+  { "COMBINA", SS_SPLIT_COMBINA, 2, 2, 1, { EM_INT } },
+  { "FACTDOUBLE", SS_SPLIT_FACTDOUBLE, 1, 1, 1, { EM_INT } },
+  { "SERIESSUM", SS_SPLIT_SERIESSUM, 4, 4, 4, { EM_REA, EM_REA, EM_REA, EM_ARY } },
+  { "HYPGEOM_DIST", SS_SPLIT_HYPGEOM_DIST, 4, 5, 1, { EM_INT } },
+  { "WEIBULL_DIST", SS_SPLIT_WEIBULL_DIST, 4, 4, 4, { EM_REA, EM_REA, EM_REA, EM_INT } },
+  { "POISSON_DIST", SS_SPLIT_POISSON_DIST, 2, 3, 3, { EM_INT, EM_REA, EM_INT } },
+  { "BINOM_DIST", SS_SPLIT_BINOM_DIST, 4, 4, 4, { EM_INT, EM_INT, EM_REA, EM_INT } },
+  { "BINOM_DIST_RANGE", SS_SPLIT_BINOM_DIST_RANGE, 3, 4, 4, { EM_INT, EM_REA, EM_INT, EM_INT } },
+  { "FISHER", SS_SPLIT_FISHER, 1, 1, 1, { EM_REA } },
+  { "FISHERINV", SS_SPLIT_FISHERINV, 1, 1, 1, { EM_REA } },
+  { "BESSELI", SS_SPLIT_BESSELI, 2, 2, 1, { EM_REA } },
+  { "BESSELK", SS_SPLIT_BESSELK, 2, 2, 1, { EM_REA } },
+  { "NORM_DIST", SS_SPLIT_NORM_DIST, 3, 4, 4, { EM_REA, EM_REA, EM_REA, EM_INT } },
+  { "NORM_S_DIST", SS_SPLIT_NORM_S_DIST, 1, 2, 3, { EM_REA, EM_INT, EM_INT } },
+  { "LOGNORM_DIST", SS_SPLIT_LOGNORM_DIST, 1, 4, 4, { EM_REA, EM_REA, EM_REA, EM_INT } },
+  { "PHI", SS_SPLIT_PHI, 1, 1, 1, { EM_REA } },
+  { "DELTA", SS_SPLIT_DELTA, 1, 2, 1, { EM_REA } },
+  { "GESTEP", SS_SPLIT_GESTEP, 1, 2, 1, { EM_REA } },
+  { "ODF_INT", SS_SPLIT_ODF_INT, 1, 1, 1, { EM_INT|EM_REA|EM_DAT } },
+  { "FREQUENCY", SS_SPLIT_FREQUENCY, 2, 2, 1, { EM_ARY } },
+  { "M_UNIT", SS_SPLIT_M_UNIT, 1, 1, 1, { EM_INT } },
+  { "ODF_IRR", SS_SPLIT_ODF_IRR, 1, 2, 0, { 0 } },
+  { "NORM_INV", SS_SPLIT_NORM_INV, 3, 3, 1, { EM_REA } },
+  { "NORM_S_INV", SS_SPLIT_NORM_S_INV, 1, 1, 1, { EM_REA } },
+  { "ODF_LOG10", SS_SPLIT_ODF_LOG10, 1, 1, 1, { EM_REA } },
+  { "GAMMA", SS_SPLIT_GAMMA, 1, 1, 1, { EM_REA } },
+  { "NEGBINOM_DIST", SS_SPLIT_NEGBINOM_DIST, 3, 4, 4, { EM_INT, EM_INT, EM_REA, EM_INT } },
+  { "ODF_INDEX", SS_SPLIT_ODF_INDEX, 3, 4, 2, { EM_ARY, EM_INT } },
+  { "GAMMA_DIST", SS_SPLIT_GAMMA_DIST, 3, 4, 4, { EM_REA, EM_REA, EM_REA, EM_INT } },
+  { "GAMMA_INV", SS_SPLIT_GAMMA_INV, 3, 3, 1, { EM_REA } },
+  { "BETA_DIST", SS_SPLIT_BETA_DIST, 3, 6, 6, { EM_REA, EM_REA, EM_REA, EM_INT, EM_REA, EM_REA } },
+  { "ODF_BETADIST", SS_SPLIT_ODF_BETADIST, 3, 6, 6, { EM_REA, EM_REA, EM_REA, EM_REA, EM_REA, EM_INT } },
+  { "BETA_INV", SS_SPLIT_BETA_INV, 3, 5, 1, { EM_REA } },
+  { "CORREL", SS_SPLIT_CORREL, 2, 2, 1, { EM_ARY } },
+  { "NA", SS_SPLIT_NA, 0, 0, 0, { 0 } },
+  { "CHISQ_DIST", SS_SPLIT_CHISQ_DIST, 2, 3, 3, { EM_REA, EM_INT, EM_INT } },
+  { "CHISQ_INV", SS_SPLIT_CHISQ_INV, 2, 2, 3, { EM_REA, EM_INT, EM_INT } },
+  { "CHISQ_DIST_RT", SS_SPLIT_CHISQ_DIST_RT, 2, 2, 3, { EM_REA, EM_INT, EM_INT } },
+  { "CHISQ_INV_RT", SS_SPLIT_CHISQ_INV_RT, 2, 2, 3, { EM_REA, EM_INT, EM_INT } },
+  { "F_DIST", SS_SPLIT_F_DIST, 3, 4, 4, { EM_REA, EM_REA, EM_REA, EM_INT } },
+  { "F_INV", SS_SPLIT_F_INV, 3, 3, 1, { EM_REA } },
+  { "F_DIST_RT", SS_SPLIT_F_DIST_RT, 3, 3, 1, { EM_REA } },
+  { "F_INV_RT", SS_SPLIT_F_INV_RT, 3, 3, 1, { EM_REA } },
+  { "T_DIST", SS_SPLIT_T_DIST, 2, 3, 3, { EM_REA, EM_REA, EM_INT } },
+  { "T_INV", SS_SPLIT_T_INV, 2, 2, 1, { EM_REA } },
+  { "T_DIST_2T", SS_SPLIT_T_DIST_2T, 2, 2, 1, { EM_REA } },
+  { "T_INV_2T", SS_SPLIT_T_INV_2T, 2, 2, 1, { EM_REA } },
+  { "T_DIST_RT", SS_SPLIT_T_DIST_RT, 2, 2, 1, { EM_REA } },
+  { "ODF_TDIST", SS_SPLIT_ODF_TDIST, 3, 3, 1, { EM_REA } },
+  { "CONFIDENCE_NORM", SS_SPLIT_CONFIDENCE_NORM, 3, 3, 1, { EM_REA } },
+  { "CONFIDENCE_T", SS_SPLIT_CONFIDENCE_T, 3, 3, 1, { EM_REA } },
+  { "PERCENTILE_EXC", SS_SPLIT_PERCENTILE_EXC, 2, 2, 2, { EM_ARY, EM_REA } },
+  { "QUARTILE_EXC", SS_SPLIT_QUARTILE_EXC, 2, 2, 2, { EM_ARY, EM_INT } },
+  { "BINOM_INV", SS_SPLIT_BINOM_INV, 3, 3, 3, { EM_INT, EM_REA, EM_REA } },
+  { "Z_TEST", SS_SPLIT_Z_TEST, 2, 3, 2, { EM_ARY, EM_REA } },
+  { "PROB", SS_SPLIT_PROB, 3, 4, 3, { EM_ARY, EM_ARY, EM_REA } },
+  { "CHISQ_TEST", SS_SPLIT_CHISQ_TEST, 2, 2, 1, { EM_ARY } },
+  { "F_TEST", SS_SPLIT_F_TEST, 2, 2, 1, { EM_ARY } },
+  { "T_TEST", SS_SPLIT_T_TEST, 4, 4, 3, { EM_ARY, EM_ARY, EM_REA } },
+  { "ODF_IMABS", SS_SPLIT_ODF_IMABS, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMAGINARY", SS_SPLIT_ODF_IMAGINARY, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMARGUMENT", SS_SPLIT_ODF_IMARGUMENT, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMCONJUGATE", SS_SPLIT_ODF_IMCONJUGATE, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMCOS", SS_SPLIT_ODF_IMCOS, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMDIV", SS_SPLIT_ODF_IMDIV, 2, 2, 1, { EM_REA|EM_STR } },
+  { "ODF_IMEXP", SS_SPLIT_ODF_IMEXP, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMLN", SS_SPLIT_ODF_IMLN, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMLOG10", SS_SPLIT_ODF_IMLOG10, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMLOG2", SS_SPLIT_ODF_IMLOG2, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMPOWER", SS_SPLIT_ODF_IMPOWER, 2, 2, 1, { EM_REA|EM_STR } },
+  { "ODF_IMPRODUCT", SS_SPLIT_ODF_IMPRODUCT, 2, 2, 1, { EM_REA|EM_STR } },
+  { "ODF_IMREAL", SS_SPLIT_ODF_IMREAL, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMSIN", SS_SPLIT_ODF_IMSIN, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMSQRT", SS_SPLIT_ODF_IMSQRT, 1, 1, 1, { EM_REA|EM_STR } },
+  { "ODF_IMSUB", SS_SPLIT_ODF_IMSUB, 2, 2, 1, { EM_REA|EM_STR } },
+  { "ODF_IMSUM", SS_SPLIT_ODF_IMSUM, 2, 2, 1, { EM_REA|EM_STR } },
+  { "C_IMAGINARY", SS_SPLIT_C_IMAGINARY, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_REAL", SS_SPLIT_C_REAL, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "C_ROUND", SS_SPLIT_C_ROUND, 1, 2, 2, { EM_REA|EM_ARY, EM_INT } },
+  { "C_SQRT", SS_SPLIT_C_SQRT, 1, 1, 1, { EM_REA|EM_ARY } },
+  { "ODF_COMPLEX", SS_SPLIT_ODF_COMPLEX, 2, 3, 3, { EM_REA, EM_REA, EM_STR } },
+  { "LOGNORM_INV", SS_SPLIT_LOGNORM_INV, 3, 3, 1, { EM_REA } },
+  { "PERCENTRANK_EXC", SS_SPLIT_PERCENTRANK_EXC, 2, 3, 3, { EM_ARY, EM_REA, EM_INT } },
+  { "EDATE", SS_SPLIT_EDATE, 2, 2, 2, { EM_DAT, EM_INT } },
+  { "EOMONTH", SS_SPLIT_EOMONTH, 2, 2, 2, { EM_DAT, EM_INT } },
+  { "ODF_MOD", SS_SPLIT_ODF_MOD, 2, 2, 1, { EM_INT|EM_REA } },
+  { "BIN2DEC", SS_SPLIT_BIN2DEC, 1, 1, 2, { EM_REA|EM_STR, EM_INT } },
+  { "BIN2HEX", SS_SPLIT_BIN2HEX, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "BIN2OCT", SS_SPLIT_BIN2OCT, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "DEC2BIN", SS_SPLIT_DEC2BIN, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "DEC2HEX", SS_SPLIT_DEC2HEX, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "DEC2OCT", SS_SPLIT_DEC2OCT, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "HEX2BIN", SS_SPLIT_HEX2BIN, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "HEX2DEC", SS_SPLIT_HEX2DEC, 1, 1, 2, { EM_REA|EM_STR, EM_INT } },
+  { "HEX2OCT", SS_SPLIT_HEX2OCT, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "OCT2BIN", SS_SPLIT_OCT2BIN, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "OCT2DEC", SS_SPLIT_OCT2DEC, 1, 1, 2, { EM_REA|EM_STR, EM_INT } },
+  { "OCT2HEX", SS_SPLIT_OCT2HEX, 1, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "BITAND", SS_SPLIT_BITAND, 2, 2, 1, { EM_REA } },
+  { "BITLSHIFT", SS_SPLIT_BITLSHIFT, 2, 2, 2, { EM_REA, EM_INT } },
+  { "BITOR", SS_SPLIT_BITOR, 2, 2, 1, { EM_REA } },
+  { "BITRSHIFT", SS_SPLIT_BITRSHIFT, 2, 2, 2, { EM_REA, EM_INT } },
+  { "BITXOR", SS_SPLIT_BITXOR, 2, 2, 1, { EM_REA } },
+  { "BASE", SS_SPLIT_BASE, 2, 3, 2, { EM_REA|EM_INT, EM_INT } },
+  { "DECIMAL", SS_SPLIT_DECIMAL, 2, 2, 2, { EM_REA|EM_STR, EM_INT } },
+  { "ISOWEEKNUM", SS_SPLIT_ISOWEEKNUM, 1, 1, 1, { EM_DAT } },
+  { "DAYS", SS_SPLIT_DAYS, 2, 2, 1, { EM_DAT } }
+};
+static U32 s0, s1, s2, s3;
+static U32 rnd (void) { U32 t = s0 ^ (s0 << 11); s0 = s1; s1 = s2; s2 = s3; return s3 = s3 ^ (s3 >> 19) ^ t ^ (t >> 8); }
+static void seed (U32 a) { s0 = 123456789u ^ a; s1 = 362436069; s2 = 521288629; s3 = 88675123; for (a = 0; a < 20; a++) rnd (); }
+typedef union { F64 d; U32 w[2]; } D;
+static const F64 sp[] = { 0.0, 1.0, -1.0, 0.5, -0.5, 2.0, 3.0, 10.0, 0.125, 100.0, -2.0, 1.5, 0.25, 0.75, 0.9375, 20.0, 5.0, -10.0, 1000.0, 0.0625 };
+static F64 real (void)
+{
+  D x; U32 k = rnd () % 16, r = rnd ();
+  if (k < 4) return sp[r % (sizeof sp / sizeof sp[0])];
+  if (k < 8) return (F64) (r >> 2) / 1073741824.0;			/* 0 to 1 */
+  if (k < 11) return (F64) (S32) (r >> 1) / 134217728.0 * ((rnd () & 3) ? 1.0 : -1.0);	/* to 16 */
+  if (k < 13) return (F64) (S32) (r >> 1) / 16777216.0;		/* to 128 */
+  if (k < 14) return (F64) (S32) (r % 40);
+  x.w[1] = rnd (); x.w[0] = (r & 0x800FFFFFu) | (1023u - 20 + rnd () % 41) << 20; return x.d;	/* 2^-20 to 2^20 */
+}
+static S32 whole (void)
+{
+  U32 k = rnd () % 8, r = rnd ();
+  if (k < 3) return (S32) (r % 8);
+  if (k < 5) return (S32) (r % 30) - 5;
+  if (k < 7) return (S32) (r % 100) + 1;
+  return (S32) (r % 60) + 1980;
+}
+static const char *const words[] = { "1", "2.5", "3+4i", "-1.5-0.25i", "i", "abc", "FF", "1011", "777", "-7", "1e3", "0.1", "12.75", "Hello world", "", "#,##0.00", "0.000e+00", "2i", "1+i", "31/12/1999" };
+static jmp_buf jb; static volatile int sigs;
+static void onsig (int s) { signal (s, onsig); sigs++; longjmp (jb, s); }
+static void text (FILE *f, PC_SS_DATA p)
+{
+  int x, y;
+  if (ss_data_is_real (p)) { D d; d.d = ss_data_get_real (p); fprintf (f, " R%08x%08x", d.w[0], d.w[1]); }
+  else if (ss_data_is_string (p)) { U32 i; fputs (" S", f); for (i = 0; i < p->arg.string.size; i++) { int c = p->arg.string.uchars[i]; fputc (c > 32 && c < 127 ? c : '_', f); } }
+  else if (ss_data_is_array (p)) { fprintf (f, " A%d,%d(", (int) p->arg.ss_array.x_size, (int) p->arg.ss_array.y_size);
+    for (y = 0; y < p->arg.ss_array.y_size && y < 12; y++) for (x = 0; x < p->arg.ss_array.x_size && x < 12; x++) text (f, ss_array_element_index_borrow (p, x, y)); fputs (" )", f); }
+  else if (ss_data_is_error (p)) fprintf (f, " E%d", (int) p->arg.ss_error.status);
+  else if (ss_data_is_date (p)) fprintf (f, " D%d,%d", (int) p->arg.ss_date.date, (int) p->arg.ss_date.time);
+  else if (ss_data_is_blank (p)) fputs (" B", f);
+  else fprintf (f, " I%d", (int) p->arg.integer);
+}
+static int nx, ny, seq, cplx1;
+static void make (P_SS_DATA p, EV_TYPE t)
+{
+  int k = rnd () & 7, x, y;
+  if (cplx1 && (t & EM_ARY) && k > 1)	/* a complex number: an array two across */
+    { if (ss_array_make (p, 2, 1) < 0) exit (9); for (y = 0; y < 2; y++) ss_data_set_real (ss_array_element_index_wr (p, y, 0), real ()); return; }
+  if ((t & EM_ARY) && (!(t & EM_REA) || (k & 1)))
+    {
+      if (ss_array_make (p, nx, ny) < 0) exit (9);
+      for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) ss_data_set_real (ss_array_element_index_wr (p, x, y), seq ? fabs (real ()) : real ());
+      return;
+    }
+  if ((t & EM_STR) && (!(t & (EM_REA | EM_INT)) || k > 5)) { if (ss_string_make_ustr (p, (PC_USTR) words[rnd () % (sizeof words / 4)]) < 0) exit (9); return; }
+  if ((t & EM_DAT) && !(t & EM_REA)) { S32 d = 700000 + (S32) (rnd () % 40000), h = SS_TIME_NULL; if (rnd () & 1) h = (S32) (rnd () % 86400); ss_data_set_date (p, d, h); return; }
+  if ((t & EM_INT) && (!(t & EM_REA) || k < 3)) { ss_data_set_integer (p, whole ()); return; }
+  ss_data_set_real (p, real ());
+}
+static void one (const FN *g, int i, int k, FILE *f, int times)
+{
+  static SS_DATA a[EV_MAX_ARGS], keep, res; static EV_SPLIT_EXEC_DATA e; static EV_SLR slr; int j, n, v;
+  seed ((U32) i * 65537u + (U32) k);
+  n = g->lo + (g->hi > g->lo ? (int) (rnd () % (g->hi - g->lo + 1)) : 0);
+  cplx1 = !strncmp (g->name, "C_", 2);
+  nx = 1; if (rnd () & 1) nx += (int) (rnd () % 3); ny = 2 + (int) (rnd () % 5); if ((rnd () & 3) == 0) ny = nx = 2 + (int) (rnd () % 3); seq = rnd () & 1;
+  for (j = 0; j < n; j++) { make (&a[j], g->t[j < g->nt ? j : g->nt - 1]); e.args[j] = &a[j]; }
+  if (!strncmp (g->name, "BESSEL", 6)) ss_data_set_real (&a[1], (F64) (whole () % 13));	/* (Fireworkz takes for ever over a high order) */
+  if (f) { fprintf (f, "%s", g->name); for (j = 0; j < n; j++) text (f, &a[j]); fputs (" =", f); }
+  ss_data_set_integer (&res, 0);
+  e.object_table_index = g->index; e.n_args = n; e.p_ss_data_res = &res; e.p_cur_slr = &slr;
+  v = setjmp (jb);
+  if (!v) { for (j = 0; j < times; j++) { if (j) { ss_data_free_resources (&res); ss_data_set_integer (&res, 0); } object_ss (P_DOCU_NONE, T5_MSG_SS_RPN_EXEC, &e); } }
+  if (f) { if (v) fprintf (f, " E%d SIG%d\n", (int) EVAL_ERR_FPERROR, v); else { text (f, &res); fputc ('\n', f); } }
+  if (!v) ss_data_free_resources (&res);
+  for (j = 0; j < n; j++) ss_data_free_resources (&a[j]);
+}
+int main (int argc, char **argv)
+{
+  int i, k, n = atoi (argv[2]); FILE *f = fopen (argv[1], "w"); clock_t t;
+  report_enable (FALSE); muldiv64_init (); host_os_version_determine (); g_dynamic_area_limit = 64 * 1024 * 1024;
+  if (aligator_init () < 0) { puts ("aligator_init failed"); return 1; }
+  sk_alpha_startup ();
+  signal (SIGFPE, onsig); signal (SIGSEGV, onsig); signal (SIGILL, onsig);
+  setvbuf (f, 0, _IOFBF, 65536);
+  if (n < 0)					/* how long each takes: -n sets of arguments */
+    {
+      for (i = 0; i < (int) (sizeof fn / sizeof fn[0]); i++)
+	{ int r = 1; do { r *= 4; t = clock (); for (k = 0; k < -n; k++) one (&fn[i], i, k, 0, r); t = clock () - t; } while (t < 10 && r < 1000000); fprintf (f, "%s %d %d\n", fn[i].name, r * -n, (int) t); }
+      fclose (f); return 0;
+    }
+  for (i = 0; i < (int) (sizeof fn / sizeof fn[0]); i++) { if (argc > 3 && strcmp (argv[3], fn[i].name)) continue; for (k = 0; k < n; k++) one (&fn[i], i, k, f, 1); fflush (f); }
+  fclose (f); printf ("%d functions, %d signals\n", (int) (sizeof fn / sizeof fn[0]), sigs); return 0;
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Segoe UI, Arial, sans-serif">
+<title id="t">Building a program with MWCCLib</title><desc id="d">Your C files, the options for cc and link that change, and the program they make.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#51606f"/></marker></defs>
+<!-- Copyright (c) 2026 Andrew Youll. MIT licence. Made by art/make-diagrams.py -->
+<rect width="1120" height="500" fill="#ffffff"/>
+<text x="28" y="42" font-size="26" fill="#0e1b2e" text-anchor="start" font-weight="700">Building a program with MWCCLib</text>
+<text x="28" y="70" font-size="15" fill="#4b5a6b" text-anchor="start">The C files stay as they are, but for some with complex numbers. Everything that uses float or double is compiled the same way.</text>
+<rect x="28" y="100" width="300" height="118" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="42" y="128" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Your C files</text>
+<text x="42" y="151" font-size="14" fill="#0e1b2e" text-anchor="start">Usually not changed</text>
+<text x="42" y="174" font-size="14" fill="#0e1b2e" text-anchor="start">Your own libraries too, if they use float or</text>
+<text x="42" y="193" font-size="14" fill="#0e1b2e" text-anchor="start">double</text>
+<rect x="28" y="250" width="300" height="210" rx="8" fill="#dfe6fb" stroke="#1b3fb5" stroke-width="2"/>
+<text x="42" y="278" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Your makefile</text>
+<circle cx="46" cy="296" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="301" font-size="14" fill="#0e1b2e" text-anchor="start">cc: -apcs 3/32bit/softfp</text>
+<circle cx="46" cy="318" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="323" font-size="14" fill="#0e1b2e" text-anchor="start">cc: -jMWCCLib:,C:</text>
+<circle cx="46" cy="340" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="345" font-size="14" fill="#0e1b2e" text-anchor="start">cc: -zpz0, after any -O</text>
+<circle cx="46" cy="362" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="367" font-size="14" fill="#0e1b2e" text-anchor="start">link: MWCCLib:o.MWCCLib in place of</text>
+<text x="56" y="386" font-size="14" fill="#0e1b2e" text-anchor="start">C:o.stubs</text>
+<circle cx="46" cy="403" r="2.6" fill="#0e1b2e"/>
+<text x="56" y="408" font-size="14" fill="#0e1b2e" text-anchor="start">cc: -DMWC_FPA, if you want CLib's own</text>
+<text x="56" y="427" font-size="14" fill="#0e1b2e" text-anchor="start">answers</text>
+<rect x="410" y="100" width="300" height="118" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="424" y="128" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">cc</text>
+<text x="424" y="151" font-size="14" fill="#0e1b2e" text-anchor="start">Each sum becomes a call, such as _dmul.</text>
+<text x="424" y="170" font-size="14" fill="#0e1b2e" text-anchor="start">MWCCLib's headers are found before C:'s</text>
+<rect x="410" y="250" width="300" height="118" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
+<text x="424" y="278" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">link</text>
+<text x="424" y="301" font-size="14" fill="#0e1b2e" text-anchor="start">Its "calling standard" warnings are</text>
+<text x="424" y="320" font-size="14" fill="#0e1b2e" text-anchor="start">expected</text>
+<rect x="792" y="100" width="300" height="118" rx="8" fill="#dfe6fb" stroke="#1b3fb5" stroke-width="2"/>
+<text x="806" y="128" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">MWCCLib</text>
+<text x="806" y="151" font-size="14" fill="#0e1b2e" text-anchor="start">Sums, maths, printf and CLib's stubs, in</text>
+<text x="806" y="170" font-size="14" fill="#0e1b2e" text-anchor="start">one library</text>
+<rect x="792" y="250" width="300" height="210" rx="8" fill="#d5f1ef" stroke="#0f8f8c" stroke-width="2"/>
+<text x="806" y="278" font-size="17" fill="#0e1b2e" text-anchor="start" font-weight="700">Your program</text>
+<circle cx="810" cy="296" r="2.6" fill="#0e1b2e"/>
+<text x="820" y="301" font-size="14" fill="#0e1b2e" text-anchor="start">No FPA used on a machine with VFPv3</text>
+<circle cx="810" cy="318" r="2.6" fill="#0e1b2e"/>
+<text x="820" y="323" font-size="14" fill="#0e1b2e" text-anchor="start">float and double on any core, with</text>
+<text x="820" y="342" font-size="14" fill="#0e1b2e" text-anchor="start">VFPv3 and MWC</text>
+<circle cx="810" cy="359" r="2.6" fill="#0e1b2e"/>
+<text x="820" y="364" font-size="14" fill="#0e1b2e" text-anchor="start">One program for every machine from</text>
+<text x="820" y="383" font-size="14" fill="#0e1b2e" text-anchor="start">StrongARM on</text>
+<circle cx="810" cy="400" r="2.6" fill="#0e1b2e"/>
+<text x="820" y="405" font-size="14" fill="#0e1b2e" text-anchor="start">Still uses the Shared C Library in the</text>
+<text x="820" y="424" font-size="14" fill="#0e1b2e" text-anchor="start">ROM</text>
+<path d="M328 159L410 159" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M328 340L370 340L370 200L410 200" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M328 340L410 340" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M560 218L560 250" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M792 134L710 134" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="751" y="126" font-size="13" fill="#4b5a6b" text-anchor="middle">headers</text>
+<path d="M792 175L751 175L751 290L710 290" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M710 330L792 330" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>

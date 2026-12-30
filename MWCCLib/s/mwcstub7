@@ -1,0 +1,114 @@
+; Copyright 2002 Pace Micro Technology plc
+; Copyright (C) Acorn Computers Ltd., 1988.
+; Made by make/stubs.py from RISC_OSLib's clib.s.cl_stub5 (Apache licence: see LICENSE-RISC_OSLib). Do not edit.
+; Changed for MWCCLib by Andrew Youll, December 2026: the functions that MWCCLib has itself have new names
+; here (__clib_sin and so on), so that a program that calls sin gets MWCCLib's.
+        AREA    |Stub$$Init|, CODE, READONLY
+        DCD     &9
+        DCD     |Stub$$Entries|
+        DCD     |Stub$$Entries.64|
+        DCD     &0
+        DCD     &0
+        AREA    |Stub$$Entries|, CODE, READONLY
+        EXPORT  |atoll|
+|atoll|
+        MOV     pc, #0
+        EXPORT  |strtoll|
+|strtoll|
+        MOV     pc, #0
+        EXPORT  |strtoull|
+|strtoull|
+        MOV     pc, #0
+        EXPORT  |imaxabs|
+|imaxabs|
+        MOV     pc, #0
+        EXPORT  |imaxdiv|
+|imaxdiv|
+        MOV     pc, #0
+        EXPORT  |strtoimax|
+|strtoimax|
+        MOV     pc, #0
+        EXPORT  |strtoumax|
+|strtoumax|
+        MOV     pc, #0
+        EXPORT  |__assert2|
+|__assert2|
+        MOV     pc, #0
+        EXPORT  |__clib__Exit|
+|__clib__Exit|
+        MOV     pc, #0
+        EXPORT  |isblank|
+|isblank|
+        MOV     pc, #0
+        EXPORT  |__clib_strtof|
+|__clib_strtof|
+        MOV     pc, #0
+        EXPORT  |_fgetpos64|
+|_fgetpos64|
+        MOV     pc, #0
+        EXPORT  |_fopen64|
+|_fopen64|
+        MOV     pc, #0
+        EXPORT  |_freopen64|
+|_freopen64|
+        MOV     pc, #0
+        EXPORT  |_fseeko64|
+|_fseeko64|
+        MOV     pc, #0
+        EXPORT  |_fsetpos64|
+|_fsetpos64|
+        MOV     pc, #0
+        EXPORT  |_ftello64|
+|_ftello64|
+        MOV     pc, #0
+        EXPORT  |_tmpfile64|
+|_tmpfile64|
+        MOV     pc, #0
+        EXPORT  |aligned_alloc|
+|aligned_alloc|
+        MOV     pc, #0
+        EXPORT  |__clib_at_quick_exit|
+|__clib_at_quick_exit|
+        MOV     pc, #0
+        EXPORT  |__clib_quick_exit|
+|__clib_quick_exit|
+        MOV     pc, #0
+        EXPORT  |timespec_get|
+|timespec_get|
+        MOV     pc, #0
+        EXPORT  |_vswi|
+|_vswi|
+        MOV     pc, #0
+        EXPORT  |_vswix|
+|_vswix|
+        MOV     pc, #0
+        EXPORT  |_clib_at_destruction|
+|_clib_at_destruction|
+        MOV     pc, #0
+|Stub$$Entries.64|
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        END

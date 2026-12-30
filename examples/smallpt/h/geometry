@@ -1,0 +1,35 @@
+#pragma include_only_once
+
+//-----------------------------------------------------------------------------
+// Includes
+//-----------------------------------------------------------------------------
+
+#include "vector.h"
+
+
+//-----------------------------------------------------------------------------
+// Declarations and Definitions: Ray
+//-----------------------------------------------------------------------------
+
+typedef struct Ray {
+	Vector3 o, d;
+	double tmin, tmax;
+	int depth;
+} Ray;
+
+
+//-----------------------------------------------------------------------------
+// Declarations and Definitions: Ray Utilities
+//-----------------------------------------------------------------------------
+
+inline const Vector3 eval_r(const Ray* r, double t) {
+	const Vector3 dt = mul_v3d(&r->d, t);
+	return add_v3v3(&r->o, &dt);
+}
+
+inline void print_r(const Ray* r) {
+	printf("o: [%f %f %f]\nd: [%f %f %f]\n", 
+		   r->o.x, r->o.y, r->o.z, r->d.x, r->d.y, r->d.z);
+}
+
+

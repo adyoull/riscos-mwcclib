@@ -1,0 +1,28 @@
+--- a/t5/common/mf_mid
++++ b/t5/common/mf_mid
+@@ -21,7 +21,7 @@
+ AS=objasm
+ 
+ CC=cc
+-CCstubs=C:o.stubs
++CCstubs=MWCCLib:o.MWCCLib
+ CCflexlib=C:o.flexlib
+ CCwimplib=C:o.wimplib
+ 
+--- a/t5/common/mf_mid32
++++ b/t5/common/mf_mid32
+@@ -20,12 +20,12 @@
+ 
+ # NB _INC_RAM and _INC_2 are substituted by configure
+ # trunk has function names whereas branches for release don't
+-CCflags_BASE=-c _INC_RAM_ -I$(T5) _INC_2_ -D$(NAME) -fafh -throwback
++CCflags_BASE=-c -apcs 3/32bit/softfp -jMWCCLib:,C: _INC_RAM_ -I$(T5) _INC_2_ -D$(NAME) -fafh -throwback
+ # -arch 2 -cpu 3 gives code I prefer to look at e.g. STMs, multiple exit LDMs
+ #CCflags_BASE=-c _INC_RAM_ -I$(T5) _INC_2_ -D$(NAME) -fafh -throwback -arch 2 -cpu 3
+ # -arch 3M to allow use of SMULL/UMULL with -Otime
+ #CCflags_BASE=-c _INC_RAM_ -I$(T5) _INC_2_ -D$(NAME) -fafh -throwback -arch 3M -cpu 7 -DNORCROFT_ARCH_M
+-CCflags=$(CCflags_BASE) -Otime
++CCflags=$(CCflags_BASE) -Ospace -zpz0
+ 
+ # -I$(T5).external.RISC_OSLib.rlib no longer need patched & pruned RISC_OSLib - explictly use AcornC/C++'s one
+ 

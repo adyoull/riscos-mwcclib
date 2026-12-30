@@ -1,0 +1,25 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* zlib without its gz files: every level and strategy, there and back, with checksums */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "zlib.h"
+#define N 200000
+int main (void)
+{
+  static Bytef a[N], b[N + 5000], c[N]; int i, l, s, k; unsigned r = 1; uLong bad = 0;
+  for (k = 0; k < 3; k++)
+    {
+      for (i = 0; i < N; i++) { r = r * 1103515245u + 12345u; a[i] = (Bytef) (k == 0 ? "The quick brown fox "[i % 20] + (r >> 28 == 0) : k == 1 ? r >> 24 : (r >> 28) * (i / 997 % 3)); }
+      printf ("data %d: adler %08lx crc %08lx\n", k, adler32 (1, a, N), crc32 (0, a, N));
+      for (l = 0; l <= 9; l++) for (s = 0; s <= 4; s++)
+	{
+	  z_stream z; int e; memset (&z, 0, sizeof z); if (deflateInit2 (&z, l, Z_DEFLATED, s & 1 ? 31 : 15, 8, s)) { puts ("init"); return 1; }
+	  z.next_in = a; z.avail_in = N; z.next_out = b; z.avail_out = sizeof b; e = deflate (&z, Z_FINISH); printf ("%d %d %d: %lu %08lx", l, s, e, z.total_out, crc32 (0, b, z.total_out)); i = (int) z.total_out; deflateEnd (&z);
+	  memset (&z, 0, sizeof z); inflateInit2 (&z, 47); z.next_in = b; z.avail_in = i; z.next_out = c; z.avail_out = 0; memset (c, 0, N);
+	  do { z.avail_out = 777; if (z.total_out + 777 > N) z.avail_out = N - z.total_out; e = inflate (&z, Z_NO_FLUSH); } while (e == Z_OK); inflateEnd (&z);
+	  if (e != Z_STREAM_END || memcmp (a, c, N)) { bad++; printf (" WRONG %d", e); } puts ("");
+	}
+    }
+  printf ("zlib %s, %lu wrong\n", zlibVersion (), bad); return 0;
+}

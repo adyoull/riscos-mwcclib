@@ -1,0 +1,38 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. An example from the MWCCLib developer guide */
+#include <stdio.h>
+#include <math.h>
+#include <fenv.h>
+#include <errno.h>
+#include <signal.h>
+#include <setjmp.h>
+
+static jmp_buf back;
+static void stopped (int sig) { sig = sig; signal (SIGFPE, stopped); longjmp (back, 1); }
+
+static double divide (double a, double b) { return a / b; }
+
+static const char *kind (double x) { return isnan (x) ? "NaN" : isinf (x) ? "infinity" : "a number"; }
+
+int main (void)
+{
+  volatile double x;
+  fenv_t env;
+
+  /* 1: let it happen. FPA stops the program here; signal catches that */
+  signal (SIGFPE, stopped);
+  if (setjmp (back) == 0) { x = divide (1, 0); printf ("1/0 went on: %s\n", kind (x)); }
+  else printf ("1/0 stopped with SIGFPE\n");
+
+  /* 2: ask for no stops, then look at the flags: the same in every build */
+  feholdexcept (&env);
+  x = divide (1, 0);
+  printf ("1/0 with feholdexcept: %s, divide-by-zero flag %s\n", kind (x), fetestexcept (FE_DIVBYZERO) ? "set" : "clear");
+  fesetenv (&env);
+
+  /* 3: a maths function's own error */
+  errno = 0; x = log (-1);
+  printf ("log (-1): %s, errno %s\n", kind (x), errno == EDOM ? "EDOM" : "0");
+  errno = 0; x = exp (1000);
+  printf ("exp (1000): %s, equal to HUGE_VAL: %s, errno %s\n", kind (x), x == HUGE_VAL ? "yes" : "no", errno == ERANGE ? "ERANGE" : "0");
+  return 0;
+}

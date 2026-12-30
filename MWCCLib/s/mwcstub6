@@ -1,0 +1,214 @@
+; Copyright 2002 Pace Micro Technology plc
+; Copyright (C) Acorn Computers Ltd., 1988.
+; Made by make/stubs.py from RISC_OSLib's clib.s.cl_stub4 (Apache licence: see LICENSE-RISC_OSLib). Do not edit.
+; Changed for MWCCLib by Andrew Youll, December 2026: the functions that MWCCLib has itself have new names
+; here (__clib_sin and so on), so that a program that calls sin gets MWCCLib's.
+        AREA    |Stub$$Init|, CODE, READONLY
+        DCD     &8
+        DCD     |Stub$$Entries|
+        DCD     |Stub$$Entries.C8|
+        DCD     &0
+        DCD     &0
+        AREA    |Stub$$Entries|, CODE, READONLY
+        EXPORT  |__clib__cxd_mul| [FPREGARGS]
+|__clib__cxd_mul|
+        MOV     pc, #0
+        EXPORT  |__clib__cxf_mul| [FPREGARGS]
+|__clib__cxf_mul|
+        MOV     pc, #0
+        EXPORT  |__clib__cxd_div| [FPREGARGS]
+|__clib__cxd_div|
+        MOV     pc, #0
+        EXPORT  |__clib__cxf_div| [FPREGARGS]
+|__clib__cxf_div|
+        MOV     pc, #0
+        EXPORT  |__clib__cxd_rdv| [FPREGARGS]
+|__clib__cxd_rdv|
+        MOV     pc, #0
+        EXPORT  |__clib__cxf_rdv| [FPREGARGS]
+|__clib__cxf_rdv|
+        MOV     pc, #0
+        EXPORT  |__clib_cacos|
+|__clib_cacos|
+        MOV     pc, #0
+        EXPORT  |__clib_cacosf|
+|__clib_cacosf|
+        MOV     pc, #0
+        EXPORT  |__clib_casin|
+|__clib_casin|
+        MOV     pc, #0
+        EXPORT  |__clib_casinf|
+|__clib_casinf|
+        MOV     pc, #0
+        EXPORT  |__clib_catan|
+|__clib_catan|
+        MOV     pc, #0
+        EXPORT  |__clib_catanf|
+|__clib_catanf|
+        MOV     pc, #0
+        EXPORT  |__clib_ccos|
+|__clib_ccos|
+        MOV     pc, #0
+        EXPORT  |__clib_ccosf|
+|__clib_ccosf|
+        MOV     pc, #0
+        EXPORT  |__clib_csin|
+|__clib_csin|
+        MOV     pc, #0
+        EXPORT  |__clib_csinf|
+|__clib_csinf|
+        MOV     pc, #0
+        EXPORT  |__clib_ctan|
+|__clib_ctan|
+        MOV     pc, #0
+        EXPORT  |__clib_ctanf|
+|__clib_ctanf|
+        MOV     pc, #0
+        EXPORT  |__clib_cacosh|
+|__clib_cacosh|
+        MOV     pc, #0
+        EXPORT  |__clib_cacoshf|
+|__clib_cacoshf|
+        MOV     pc, #0
+        EXPORT  |__clib_casinh|
+|__clib_casinh|
+        MOV     pc, #0
+        EXPORT  |__clib_casinhf|
+|__clib_casinhf|
+        MOV     pc, #0
+        EXPORT  |__clib_catanh|
+|__clib_catanh|
+        MOV     pc, #0
+        EXPORT  |__clib_catanhf|
+|__clib_catanhf|
+        MOV     pc, #0
+        EXPORT  |__clib_ccosh|
+|__clib_ccosh|
+        MOV     pc, #0
+        EXPORT  |__clib_ccoshf|
+|__clib_ccoshf|
+        MOV     pc, #0
+        EXPORT  |__clib_csinh|
+|__clib_csinh|
+        MOV     pc, #0
+        EXPORT  |__clib_csinhf|
+|__clib_csinhf|
+        MOV     pc, #0
+        EXPORT  |__clib_ctanh|
+|__clib_ctanh|
+        MOV     pc, #0
+        EXPORT  |__clib_ctanhf|
+|__clib_ctanhf|
+        MOV     pc, #0
+        EXPORT  |__clib_cexp|
+|__clib_cexp|
+        MOV     pc, #0
+        EXPORT  |__clib_cexpf|
+|__clib_cexpf|
+        MOV     pc, #0
+        EXPORT  |__clib_clog|
+|__clib_clog|
+        MOV     pc, #0
+        EXPORT  |__clib_clogf|
+|__clib_clogf|
+        MOV     pc, #0
+        EXPORT  |__clib_cabs|
+|__clib_cabs|
+        MOV     pc, #0
+        EXPORT  |__clib_cabsf|
+|__clib_cabsf|
+        MOV     pc, #0
+        EXPORT  |__clib_cpow|
+|__clib_cpow|
+        MOV     pc, #0
+        EXPORT  |__clib_cpowf|
+|__clib_cpowf|
+        MOV     pc, #0
+        EXPORT  |__clib_csqrt|
+|__clib_csqrt|
+        MOV     pc, #0
+        EXPORT  |__clib_csqrtf|
+|__clib_csqrtf|
+        MOV     pc, #0
+        EXPORT  |__clib_carg|
+|__clib_carg|
+        MOV     pc, #0
+        EXPORT  |__clib_cargf|
+|__clib_cargf|
+        MOV     pc, #0
+        EXPORT  |__clib_cimag|
+|__clib_cimag|
+        MOV     pc, #0
+        EXPORT  |__clib_cimagf|
+|__clib_cimagf|
+        MOV     pc, #0
+        EXPORT  |__clib_conj|
+|__clib_conj|
+        MOV     pc, #0
+        EXPORT  |__clib_conjf|
+|__clib_conjf|
+        MOV     pc, #0
+        EXPORT  |__clib_cproj|
+|__clib_cproj|
+        MOV     pc, #0
+        EXPORT  |__clib_cprojf|
+|__clib_cprojf|
+        MOV     pc, #0
+        EXPORT  |__clib_creal|
+|__clib_creal|
+        MOV     pc, #0
+        EXPORT  |__clib_crealf|
+|__clib_crealf|
+        MOV     pc, #0
+|Stub$$Entries.C8|
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        %       4
+        END

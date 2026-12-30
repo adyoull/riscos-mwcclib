@@ -1,0 +1,5 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence. */
+/* MSVC's fopen_s, which c-smallpt uses, for any other compiler */
+#include <stdio.h>
+#include <stdlib.h>
+#define fopen_s(p, name, mode) ((*(p) = fopen (name, mode)) == 0)

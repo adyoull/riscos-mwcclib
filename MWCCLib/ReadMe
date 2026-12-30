@@ -1,0 +1,196 @@
+MWCCLib 0.07 (30 December 2026)
+Copyright (c) 2026 Andrew Youll. MIT licence, with parts under RISC_OSLib's
+Apache licence, musl's MIT licence, LLVM's Apache licence with exceptions and
+FPEmulator's BSD licence
+(the LICENSE files).
+
+float and double for DDE C programs without FPA, so that they work on MWC's
+worker cores as well as core 0. It takes the place of C:o.stubs. The Shared C
+Library itself is not changed. A program's source stays as it is: only its
+makefile changes.
+
+The developer guide, with diagrams and timings, is docs/DEVELOPER-GUIDE.md,
+beside this directory, and at https://github.com/adyoull/riscos-mwcclib. Its
+worked examples are in examples/guide: run BuildAll.
+
+Using it
+  Set MWCCLib$Path to this directory (with a dot on the end), then
+
+    cc -c -c99 -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.prog c.prog
+    link -aif -o prog o.prog MWCCLib:o.MWCCLib
+
+  -zpz0 is needed, and must come after any -O: see "The compiler's fault" below.
+  C:o.stubs isn't: MWCCLib has all that's in it. It does no harm after MWCCLib's
+  (before it, the linker says "multiply defined").
+
+  In a makefile, then, three things: the two options for cc, -zpz0 last, and
+  MWCCLib:o.MWCCLib for C:o.stubs. If cc stops with "corrupted register" or
+  another internal error, try -Ospace for -Otime. Fireworkz builds like this,
+  with its source as it is.
+
+  The source needs no changes: include <math.h>, <stdio.h>, <stdlib.h>,
+  <fenv.h>, <time.h> and <complex.h> as usual. It must be -j, not -I, or cc finds C:'s own
+  headers first. The linker gives "calling standard" warnings, about main and
+  about MWCCLib's own functions. The program was tested with them there.
+  Libraries of your own that use float or double go before MWCCLib's.
+
+Fast, or CLib's own answers
+  It's one library, and one link line. A macro chooses:
+
+    cc -c -c99 -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.prog c.prog
+          fast: VFP, right to the last digit or two.
+    cc -c -c99 -DMWC_FPA -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.prog c.prog
+          the same answers as ordinary FPA code and CLib, and the same errors
+          (a few exceptions are below): 1.0/0.0 stops the program with SIGFPE
+          ("division by zero"), and HUGE_VAL is DBL_MAX. CLIB'S MISTAKES ARE
+          COPIED TOO: see the next section. The answers are the same on every
+          machine.
+
+  It can be "#define MWC_FPA" before the headers instead. It's for the whole
+  program, not a file: if any file has it (and includes one of the headers
+  above), all of the program gets CLib's answers. It adds 95 KB to 130 KB. A
+  program without it has none of that in it.
+  With it, an error on a worker core makes the job fail (mwcj_poll gives -1).
+
+  Time in ns on a Pi 4 (ARMX6), with the number's load and store, which trap
+  with FPA as well:
+               CLib (FPA)      MWC_FPA         fast
+    multiply     286 (496)         8 (32)          8 (27)
+    sin         6256 (9460)     1030 (3510)       48 (210)
+    exp         5341 (8545)     1183 (3967)       26 (119)
+    pow        13428 (21362)    2975 (9766)       74 (315)
+  Slower than CLib: sprintf's %g (fast, on the ARMX6), sqrtf with MWC_FPA, and
+  hypot with MWC_FPA on the ARMX6.
+
+CLib's mistakes, copied with -DMWC_FPA
+  ** With -DMWC_FPA the answers below are WRONG ON PURPOSE. ** They are CLib
+  6.23's own mistakes, copied so that a program gives the answers it always has.
+  Without -DMWC_FPA they are right. If you want the right answers, leave it out.
+  Each value here was run in all three: CLib with FPA, with it, and without it.
+
+                            right           CLib, and with -DMWC_FPA
+  Complex numbers
+    catan (1+1i)            1.0172+0.4024i  0.6662+1.0613i: asin's answer, for
+                                            an imaginary part positive or +0
+    catan (0.5)             0.4636          0.5236
+    catanh (-1-1i)          -0.4024-1.0172i -1.0613-0.6662i: asinh's answer, for
+                                            a real part negative or -0
+    (and catanf, catanhf, catanl, catanhl)
+  Wrong numbers
+    log2f (8), log2f (1)    3, 0            -893, -896: every power of 2 is 896
+                                            too small (log2 is right)
+    llrintf (-0.7)          -1              4294967295: for an answer of -1
+    llroundf (-0.5)         -1              from a number between -1 and -0.5
+    round (4503599627370497)  itself        one more: odd whole numbers from
+    roundf (8388609)          itself        2^52 (roundf: 2^23)
+    remquo (1, 1e10, &q)    q is 0          q isn't set (remquof too)
+    tgamma (x), lgamma (x)  1, 0            0.893, -0.113: x just below 1, such
+                                            as 0.9999999999999993
+    printf ("%.20g", 1e18)  1 and 18 noughts   1: noughts at the end are lost,
+                            if the precision is over 17 and the number is from
+                            1e18 up to 10^precision
+    strtod ("1e")           1               0
+  Errors and infinities (right is C99's answer)
+    sqrt (-1), log (-1), acos (2), asin (2)
+                            NaN             -DBL_MAX
+    sin, cos, tan (1e10)    the answer      -DBL_MAX (sinf and so on: NaN)
+    exp (1000)              infinity        DBL_MAX
+    atan2 (2, infinity)     0               2
+    atan2 (0, 0)            0               -DBL_MAX
+    atan2 (-1e-200, -1e200) -pi             +pi: the sign is lost if y/x is too
+                                            small for a double
+    pow (1, infinity), pow (-1, infinity)
+                            1               -DBL_MAX
+    modf (NaN, &i)          NaN             0
+
+  These are the ones found so far; there may be others.
+
+  CLib's cproj is wrong too, but can't be copied: it ignores its argument and
+  gives back whatever is in FPA's F0 and F1. Nor can its printf ("%a"), which
+  often rounds up by mistake, depending on what is left on the stack.
+  MWCCLib has both right both ways.
+
+What it covers: sums, compares, conversions (64-bit ones too), all the real
+functions of C99's <math.h>, <complex.h>, <fenv.h>, printf, scanf, strtod and their family.
+
+Which machines
+  One program runs on all of them. It looks when it starts:
+  - with VFPv3 (Pi 2 or later, ARMX6, Titanium...): everything is VFP, on any
+    core;
+  - without (Iyonix, StrongARM Risc PC, Pi 1 and Zero, or no VFPSupport
+    module): sums are done in whole numbers, and the maths functions are CLib's
+    own, which use FPA (with MWC_FPA, most are in whole numbers too). MWC
+    doesn't run on those machines. (Not the ARM610, ARM710 and A7000: they have
+    no long multiply.)
+  *Set MWCCLib$FPA 1 makes any machine use the second way, for a test. Don't
+  use MWC's cores then: they have no FPA.
+
+The compiler's fault
+  cc 5.97 (13 Dec 2025) goes wrong with /softfp where a function uses more than
+  one double (or long long) that is "static const" and not in an array:
+
+    static const double A = 1.25, B = -0.5, C = 3.0, D = 7.0;
+    double f (double z) { return A + z * (B + z * (C + z * D)); }
+
+  f (2) should be 68.25 and is 82.5. (An ordinary FPA program has it too, with
+  static const long long.) -zpz0 turns off the part of the optimiser that does
+  it. -Otime and -Ospace turn it on again, so it must come after them.
+  MWCCLib's headers turn it off as well, but only from there on in a file that
+  includes one (MWC_KEEP_CSE, defined first, stops them).
+  - Don't use -zpz0 for ordinary FPA code: x - K*K, with K a static const
+    double, then goes wrong.
+  - With it, a static const int less itself (K - K) is wrong. K - J is right.
+
+What to know
+  - Every part of the program that uses float or double must be compiled this
+    way. An object or library built for FPA that takes or returns them, or that
+    calls a maths function, strtod, atof or one of <fenv.h>'s, gives wrong
+    answers with it, and the linker doesn't always say so.
+  - A program can have its own round, fmin, erf and so on. But if it also uses
+    another of C99's from the same one of s.mwcmisc99, mwctrig99, mwcexp99 and
+    mwcspec99, it won't link ("multiply defined"). C:o.stubs has the same
+    trouble, with other groups.
+  - Without MWC_FPA sums don't trap: 1.0/0.0 is infinity, with no SIGFPE, and
+    HUGE_VAL is infinity. Without VFP, CLib's functions keep their own ways:
+    exp (1e4) is DBL_MAX, C99 ones such as log2 (0) can stop the program, and
+    sums don't set <fenv.h>'s flags.
+  - Complex numbers: catan and catanh are right without MWC_FPA, and wrong as
+    CLib's are with it (see above). With MWC_FPA the last digits can still
+    differ from FPA's. casinh and catanh lose digits near 0, as CLib's do. cc 5.97 has faults of its own with them and
+    /softfp, and says nothing about most:
+      -z loses the imaginary part         write z * -1
+      x - I*y, x and y real, is x + 0i    write CMPLX (x, -y)
+      float complex compares are wrong    cast them to double complex
+      a double complex with a float imaginary takes it as real, and a float
+        times a float imaginary is wrong  write CMPLX (0, f) for the imaginary
+      imaginary variables                 minus one is 0, and cc stops at a real
+                                          times one: keep to CMPLX (0, y)
+    With MWC_FPA, a complex divide with an infinity or NaN in it can also stop
+    the program where CLib's doesn't, if another of its numbers is near 1E308
+    or below 1E-308.
+    <tgmath.h> isn't tested.
+  - What isn't the same as FPA with MWC_FPA:
+    - the spare bits in a NaN that a function gives back.
+    - a signalling NaN in a float: making it a double doesn't stop the program
+      (and without VFP, isnan and the like of one do).
+    - <fenv.h>'s flags after an error that stopped the program and was caught
+      (SIGFPE). With VFP, that error's flag, and inexact for an overflow, are
+      then clear, where with FPA one that was set before still is (tgamma and
+      lgamma lose the inexact they'd set, too). Without VFP, an overflow can
+      leave inexact set.
+    - whether errors stop the program (feholdexcept) is each thread's own, not
+      the whole program's.
+    That, and FPA's underflow flag, are in two bits of VFP's status, QC and
+    IDC. NEON code that saturates sets QC, which turns errors off until the
+    next fesetenv.
+  - Each sum is a call to a small routine. VFP written in ObjAsm is quicker.
+  - printf gives 18 digits, then zeros. With MWC_FPA it's CLib's 17, and its
+    mistakes: "%.20g" of 70837978493230531000 loses the three zeros.
+  - printf and scanf always use '.', whatever setlocale says.
+  - After a failed assert the VFP context isn't given back (a little memory).
+  - In a job: sprintf, sscanf, strtod and the maths are fine. Don't use printf,
+    files or malloc there. errno is one word for all the cores.
+
+Tested on an ARMX6 (C 5.97) and a Pi 4 (C 5.92), with MWC 1.27 and CLib 6.23.
+The fast way also in RPCEmu as a StrongARM Risc PC with RISC OS 5.31 and
+FPEmulator. Not yet tested on a real Iyonix or a real StrongARM Risc PC.

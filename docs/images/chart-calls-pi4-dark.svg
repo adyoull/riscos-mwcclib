@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552" role="img" font-size="13" font-family="Helvetica Neue, Segoe UI, Arial, sans-serif">
+<!-- Copyright (c) 2026 Andrew Youll. MIT licence. Made by art/make-charts.py -->
+<title>On a Pi 4 the fast build runs sin 131 times quicker than CLib</title><rect width="960" height="552" fill="#0d1826"/>
+<text x="20.0" y="28.0" fill="#eef4fa" font-size="17" font-weight="600">On a Pi 4 the fast build runs sin 131 times quicker than CLib</text>
+<text x="20.0" y="50.0" fill="#b4c2d0" >Time for one call, Pi 4 at 1800 MHz. Further left is quicker. Each gridline is ten times the last.</text>
+<circle cx="616.0" cy="84.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<text x="628.0" y="88.0" fill="#eef4fa" font-weight="600">CLib (FPA)</text>
+<circle cx="716.0" cy="84.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<text x="728.0" y="88.0" fill="#eef4fa" font-weight="600">-DMWC_FPA</text>
+<circle cx="846.0" cy="84.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="858.0" y="88.0" fill="#eef4fa" font-weight="600">Fast</text>
+<line x1="215.0" x2="215.0" y1="100" y2="516" stroke="#b4c2d0" opacity=".3"/>
+<text x="215.0" y="534.0" fill="#b4c2d0" text-anchor="middle" font-size="12">1 ns</text>
+<line x1="282.0" x2="282.0" y1="100" y2="516" stroke="#b4c2d0" opacity=".3"/>
+<text x="282.0" y="534.0" fill="#b4c2d0" text-anchor="middle" font-size="12">10 ns</text>
+<line x1="349.0" x2="349.0" y1="100" y2="516" stroke="#b4c2d0" opacity=".3"/>
+<text x="349.0" y="534.0" fill="#b4c2d0" text-anchor="middle" font-size="12">100 ns</text>
+<line x1="416.0" x2="416.0" y1="100" y2="516" stroke="#b4c2d0" opacity=".3"/>
+<text x="416.0" y="534.0" fill="#b4c2d0" text-anchor="middle" font-size="12">1,000 ns</text>
+<line x1="483.0" x2="483.0" y1="100" y2="516" stroke="#b4c2d0" opacity=".3"/>
+<text x="483.0" y="534.0" fill="#b4c2d0" text-anchor="middle" font-size="12">10,000 ns</text>
+<line x1="550.0" x2="550.0" y1="100" y2="516" stroke="#b4c2d0" opacity=".3"/>
+<text x="550.0" y="534.0" fill="#b4c2d0" text-anchor="middle" font-size="12">100,000 ns</text>
+<text x="20.0" y="126.0" fill="#eef4fa" font-weight="600">a * b</text>
+<line x1="274.4" x2="379.6" y1="122" y2="122" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="379.6" cy="122.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="275.5" cy="122.0" r="9" fill="#33598a" stroke="#0d1826"/>
+<circle cx="274.4" cy="122.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="126.0" fill="#eef4fa" >286 ns</text>
+<text x="710.0" y="126.0" fill="#eef4fa" >36× (8 ns)</text>
+<text x="840.0" y="126.0" fill="#eef4fa" >37× (8 ns)</text>
+<text x="20.0" y="160.0" fill="#eef4fa" font-weight="600">a + b</text>
+<line x1="274.4" x2="380.5" y1="156" y2="156" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="380.5" cy="156.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="275.5" cy="156.0" r="9" fill="#33598a" stroke="#0d1826"/>
+<circle cx="274.4" cy="156.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="160.0" fill="#eef4fa" >296 ns</text>
+<text x="710.0" y="160.0" fill="#eef4fa" >37× (8 ns)</text>
+<text x="840.0" y="160.0" fill="#eef4fa" >38× (8 ns)</text>
+<text x="20.0" y="194.0" fill="#eef4fa" font-weight="600">a / b</text>
+<line x1="278.6" x2="387.2" y1="190" y2="190" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="387.2" cy="190.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="278.6" cy="190.0" r="9" fill="#33598a" stroke="#0d1826"/>
+<circle cx="278.6" cy="190.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="194.0" fill="#eef4fa" >372 ns</text>
+<text x="710.0" y="194.0" fill="#eef4fa" >42× (9 ns)</text>
+<text x="840.0" y="194.0" fill="#eef4fa" >42× (9 ns)</text>
+<text x="20.0" y="228.0" fill="#eef4fa" font-weight="600">sqrt</text>
+<line x1="296.9" x2="410.9" y1="224" y2="224" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="410.9" cy="224.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="296.9" cy="224.0" r="9" fill="#33598a" stroke="#0d1826"/>
+<circle cx="296.9" cy="224.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="228.0" fill="#eef4fa" >839 ns</text>
+<text x="710.0" y="228.0" fill="#eef4fa" >50× (17 ns)</text>
+<text x="840.0" y="228.0" fill="#eef4fa" >50× (17 ns)</text>
+<text x="20.0" y="262.0" fill="#eef4fa" font-weight="600">exp</text>
+<line x1="310.0" x2="464.7" y1="258" y2="258" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="464.7" cy="258.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="420.9" cy="258.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="310.0" cy="258.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="262.0" fill="#eef4fa" >5,341 ns</text>
+<text x="710.0" y="262.0" fill="#eef4fa" >4.5× (1,183 ns)</text>
+<text x="840.0" y="262.0" fill="#eef4fa" >204× (26 ns)</text>
+<text x="20.0" y="296.0" fill="#eef4fa" font-weight="600">log</text>
+<line x1="313.8" x2="468.6" y1="292" y2="292" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="468.6" cy="292.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="432.4" cy="292.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="313.8" cy="292.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="296.0" fill="#eef4fa" >6,104 ns</text>
+<text x="710.0" y="296.0" fill="#eef4fa" >3.5× (1,755 ns)</text>
+<text x="840.0" y="296.0" fill="#eef4fa" >205× (30 ns)</text>
+<text x="20.0" y="330.0" fill="#eef4fa" font-weight="600">sin</text>
+<line x1="327.5" x2="469.4" y1="326" y2="326" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="469.4" cy="326.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="416.9" cy="326.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="327.5" cy="326.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="330.0" fill="#eef4fa" >6,256 ns</text>
+<text x="710.0" y="330.0" fill="#eef4fa" >6.1× (1,030 ns)</text>
+<text x="840.0" y="330.0" fill="#eef4fa" >131× (48 ns)</text>
+<text x="20.0" y="364.0" fill="#eef4fa" font-weight="600">atan2</text>
+<line x1="346.9" x2="478.4" y1="360" y2="360" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="478.4" cy="360.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="437.0" cy="360.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="346.9" cy="360.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="364.0" fill="#eef4fa" >8,545 ns</text>
+<text x="710.0" y="364.0" fill="#eef4fa" >4.1× (2,060 ns)</text>
+<text x="840.0" y="364.0" fill="#eef4fa" >92× (93 ns)</text>
+<text x="20.0" y="398.0" fill="#eef4fa" font-weight="600">pow</text>
+<line x1="340.2" x2="491.6" y1="394" y2="394" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="491.6" cy="394.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="447.7" cy="394.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="340.2" cy="394.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="398.0" fill="#eef4fa" >13,428 ns</text>
+<text x="710.0" y="398.0" fill="#eef4fa" >4.5× (2,975 ns)</text>
+<text x="840.0" y="398.0" fill="#eef4fa" >182× (74 ns)</text>
+<text x="20.0" y="432.0" fill="#eef4fa" font-weight="600">erf</text>
+<line x1="318.1" x2="506.7" y1="428" y2="428" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="506.7" cy="428.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="456.1" cy="428.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="318.1" cy="428.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="432.0" fill="#eef4fa" >22,583 ns</text>
+<text x="710.0" y="432.0" fill="#eef4fa" >5.7× (3,967 ns)</text>
+<text x="840.0" y="432.0" fill="#eef4fa" >653× (35 ns)</text>
+<text x="20.0" y="466.0" fill="#eef4fa" font-weight="600">strtod</text>
+<line x1="388.7" x2="452.5" y1="462" y2="462" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="452.5" cy="462.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="418.9" cy="462.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="388.7" cy="462.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="466.0" fill="#eef4fa" >3,510 ns</text>
+<text x="710.0" y="466.0" fill="#eef4fa" >3.2× (1,106 ns)</text>
+<text x="840.0" y="466.0" fill="#eef4fa" >9.0× (391 ns)</text>
+<text x="20.0" y="500.0" fill="#eef4fa" font-weight="600">sprintf %g</text>
+<line x1="408.1" x2="455.0" y1="496" y2="496" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="455.0" cy="496.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="408.1" cy="496.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="441.0" cy="496.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="500.0" fill="#eef4fa" >3,815 ns</text>
+<text x="710.0" y="500.0" fill="#eef4fa" >5.0× (763 ns)</text>
+<text x="840.0" y="500.0" fill="#eef4fa" >1.6× (2,365 ns)</text>
+</svg>

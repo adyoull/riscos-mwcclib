@@ -1,0 +1,71 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; MWCCLib: made by make/cplx.py. Do not edit.
+; cc compares complex numbers with these: EQ if they are equal, and no register is changed
+        AREA    |C$$code|, CODE, READONLY
+        IMPORT  |__mwc_cxd_eq|
+        IMPORT  |__mwc_cxf_eq|
+        EXPORT  |_cxd_cmp|
+|_cxd_cmp|
+        STMFD   sp!, {a1-a4,ip,lr}
+        SUB     sp, sp, #16
+        ADD     ip, sp, #40
+        LDMIA   ip, {a1-a4}
+        STMIA   sp, {a1-a4}
+        ADD     ip, sp, #16
+        LDMIA   ip, {a1-a4}
+        BL      |__mwc_cxd_eq|
+        ADD     sp, sp, #16
+        CMP     a1, #1
+        LDMFD   sp!, {a1-a4,ip,pc}
+        EXPORT  |_cxd_cmpr|
+|_cxd_cmpr|
+        STMFD   sp!, {a1-a4,ip,lr}
+        SUB     sp, sp, #16
+        ADD     ip, sp, #40
+        LDMIA   ip, {a1,a2}
+        MOV     a3, #0
+        MOV     a4, #0
+        STMIA   sp, {a1-a4}
+        ADD     ip, sp, #16
+        LDMIA   ip, {a1-a4}
+        BL      |__mwc_cxd_eq|
+        ADD     sp, sp, #16
+        CMP     a1, #1
+        LDMFD   sp!, {a1-a4,ip,pc}
+        EXPORT  |_cxd_cmpi|
+|_cxd_cmpi|
+        STMFD   sp!, {a1-a4,ip,lr}
+        SUB     sp, sp, #16
+        ADD     ip, sp, #40
+        LDMIA   ip, {a3,a4}
+        MOV     a1, #0
+        MOV     a2, #0
+        STMIA   sp, {a1-a4}
+        ADD     ip, sp, #16
+        LDMIA   ip, {a1-a4}
+        BL      |__mwc_cxd_eq|
+        ADD     sp, sp, #16
+        CMP     a1, #1
+        LDMFD   sp!, {a1-a4,ip,pc}
+        EXPORT  |_cxf_cmp|
+|_cxf_cmp|
+        STMFD   sp!, {a1-a4,ip,lr}
+        BL      |__mwc_cxf_eq|
+        CMP     a1, #1
+        LDMFD   sp!, {a1-a4,ip,pc}
+        EXPORT  |_cxf_cmpr|
+|_cxf_cmpr|
+        STMFD   sp!, {a1-a4,ip,lr}
+        MOV     a4, #0
+        BL      |__mwc_cxf_eq|
+        CMP     a1, #1
+        LDMFD   sp!, {a1-a4,ip,pc}
+        EXPORT  |_cxf_cmpi|
+|_cxf_cmpi|
+        STMFD   sp!, {a1-a4,ip,lr}
+        MOV     a4, a3
+        MOV     a3, #0
+        BL      |__mwc_cxf_eq|
+        CMP     a1, #1
+        LDMFD   sp!, {a1-a4,ip,pc}
+        END

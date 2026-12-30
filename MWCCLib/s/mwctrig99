@@ -1,0 +1,46 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/build.py. Do not edit. C99's names for the routines in s.mwctrig
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY, ALIGN=3
+        IMPORT  |__mwc_acosf|
+        EXPORT  |acosf|
+        EXPORT  |__mwc_99_acosf|
+|acosf|
+|__mwc_99_acosf|
+        B       |__mwc_acosf|
+        IMPORT  |__mwc_asinf|
+        EXPORT  |asinf|
+        EXPORT  |__mwc_99_asinf|
+|asinf|
+|__mwc_99_asinf|
+        B       |__mwc_asinf|
+        IMPORT  |__mwc_atan2f|
+        EXPORT  |atan2f|
+        EXPORT  |__mwc_99_atan2f|
+|atan2f|
+|__mwc_99_atan2f|
+        B       |__mwc_atan2f|
+        IMPORT  |__mwc_atanf|
+        EXPORT  |atanf|
+        EXPORT  |__mwc_99_atanf|
+|atanf|
+|__mwc_99_atanf|
+        B       |__mwc_atanf|
+        IMPORT  |__mwc_cosf|
+        EXPORT  |cosf|
+        EXPORT  |__mwc_99_cosf|
+|cosf|
+|__mwc_99_cosf|
+        B       |__mwc_cosf|
+        IMPORT  |__mwc_sinf|
+        EXPORT  |sinf|
+        EXPORT  |__mwc_99_sinf|
+|sinf|
+|__mwc_99_sinf|
+        B       |__mwc_sinf|
+        IMPORT  |__mwc_tanf|
+        EXPORT  |tanf|
+        EXPORT  |__mwc_99_tanf|
+|tanf|
+|__mwc_99_tanf|
+        B       |__mwc_tanf|
+        END

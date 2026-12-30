@@ -1,0 +1,51 @@
+/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
+/* For a program compiled with -DMWC_FPA: FPA's errors. A sum with one that traps (at first: invalid operation, divide by
+   zero, overflow) stops the program as FPA's own would. */
+#include <errno.h>
+#include "mwxnames.h"
+extern int __clib_feraiseexcept (int);		/* CLib's own: it does a sum that has the error, on FPA */
+/* Without VFP, sums are in whole numbers, and note here what they lost (underflow 8, inexact 16). CLib's
+   <fenv.h> functions, which look in FPA's status, get it from here first */
+static int __mwc_sflags;
+void __mwc_sfnote (int f) { __mwc_sflags |= f; }
+int __mwc_sfget (void) { return __mwc_sflags; }
+extern int __clib_feclearexcept (int), __clib_fegetexceptflag (void *, int), __clib_fesetexceptflag (const void *, int), __clib_fetestexcept (int);
+extern int __clib_fegetenv (void *), __clib_feholdexcept (void *), __clib_fesetenv (const void *), __clib_feupdateenv (const void *);
+static void sync (void) { if (__mwc_sflags) { int f = __mwc_sflags; __mwc_sflags = 0; __clib_fesetexceptflag (&f, f); } }
+int __mwc_e_feclearexcept (int e) { sync (); return __clib_feclearexcept (e); }
+int __mwc_e_fegetexceptflag (void *p, int e) { sync (); return __clib_fegetexceptflag (p, e); }
+int __mwc_e_fesetexceptflag (const void *p, int e) { sync (); return __clib_fesetexceptflag (p, e); }
+int __mwc_e_feraiseexcept (int e) { sync (); return __clib_feraiseexcept (e); }
+int __mwc_e_fetestexcept (int e) { sync (); return __clib_fetestexcept (e); }
+int __mwc_e_fegetenv (void *p) { sync (); return __clib_fegetenv (p); }
+int __mwc_e_feholdexcept (void *p) { sync (); return __clib_feholdexcept (p); }
+int __mwc_e_fesetenv (const void *p) { sync (); return __clib_fesetenv (p); }
+int __mwc_e_feupdateenv (const void *p) { sync (); return __clib_feupdateenv (p); }
+
+extern int __mwc_fpa;			/* no VFP here: CLib's <fenv.h> is in use, traps and all */
+int __mwc_fpnote (int flags, int clear);	/* this thread's own flags; 1 if it has said not to stop */
+
+/* On core 0 CLib's sum gives FPA's own error, SIGFPE and message. A worker core has no FPA:
+   there it stops the thread, and the job fails. As with FPA, an error that stops isn't noted.
+   Whether to stop is each thread's own, in its VFP status (see g_miscx.c).
+   f: the flags, as in <fenv.h> (invalid 1, divide by zero 2, overflow 4, underflow 8, inexact 16), and
+   32: VFP has noted them already   64: feraiseexcept asked   128: CLib notes this one even if it stops */
+void __mwc_fpraise (int f)
+{
+  int t = f & 7, how = f & ~31;
+  f &= 31;
+  if ((how & 64) && (f & 12)) f |= 16;	/* CLib does an overflow and an underflow with a sum: inexact too */
+  if (__mwc_fpa)			/* no VFP: the flags that never stop are kept here, as FPA costs a trap */
+    {
+      if (how & 128) __clib_fesetexceptflag (&t, t);
+      if (t) __clib_feraiseexcept (t & -t); if (t & (t - 1)) __clib_feraiseexcept (t & (t - 1));
+      __mwc_sflags |= f & 24;
+      return;
+    }
+  if (!t || __mwc_fpnote (0, 0)) { __mwc_fpnote (f, 0); return; }
+  if (how & 128) __mwc_fpnote (t, 0);
+  else if (how & 32) __mwc_fpnote (0, t & 4 ? t | 16 : t);	/* (one that was there before goes too) */
+  __clib_feraiseexcept (t & -t);
+}
+
+void __mwc_seterr (int e) { errno = e == 1 ? EDOM : ERANGE; }

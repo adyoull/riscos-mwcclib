@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; HUGE_VAL: infinity. DBL_MAX, as CLib's, in a program that uses FPA's answers (c.mwcinit)
+        AREA    |C$$data$$MWC|, DATA
+        EXPORT  |__mwc_huge_val|
+|__mwc_huge_val|
+        DCD     &7FF00000, 0
+        END
