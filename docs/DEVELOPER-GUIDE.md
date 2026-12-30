@@ -6,6 +6,7 @@
 MWCCLib makes floating point much quicker in C programs built with ROOL’s DDE. It uses the processor’s own floating-point unit, VFP, in place of FPA, which RISC OS has to emulate. You change the makefile, not the source. The one exception is some code with complex numbers, because of faults in the compiler: see worked example 5.
 
 - **Speed:** in the fast build, maths functions such as sin run about 75 times quicker than CLib’s on a Pi 4 and 31 times on an ARMX6, on average.
+- **FPA compatibility mode:** add `-DMWC_FPA` when you compile, and your program gets CLib’s own answers and errors. It still runs on VFP, so it’s still much quicker.
 - **More than one core:** your program can do floating point on every core, with MWC. FPA only works on core 0.
 - **Nothing to replace on the machine:** the Shared C Library stays as it is. MWCCLib takes the place of `C:o.stubs` when you link.
 
@@ -29,7 +30,7 @@ It was tested with Norcroft C 5.92 on a Pi 4 and C 5.97 on an ARMX6. The timed p
 | VFP | The floating-point unit built into newer ARM processors |
 | CLib (FPA) | The ordinary build: linked with `C:o.stubs`, so its maths is done by CLib and FPA |
 | Fast | The quickest build with MWCCLib |
-| `-DMWC_FPA` | The build with MWCCLib that gives CLib’s own answers |
+| `-DMWC_FPA` | FPA compatibility mode: the build with MWCCLib that gives CLib’s own answers |
 | MWC, worker core | MWC is the module that runs work on the processor’s other cores, the worker cores. RISC OS itself runs on core 0. MWCCLib doesn’t need MWC |
 | Stubs | The small library that joins your program to the C library in the ROM |
 | Sum | Any +, -, \* or /, or a compare, on a float or double |
@@ -95,7 +96,7 @@ Two large programs, the Fireworkz document processor (221 C files) and the PipeD
   <img src="images/which.svg" alt="Leave a program alone if it does little floating point, and none on a worker core; use -DMWC_FPA if it needs CLib's own answers; otherwise use Fast">
 </picture>
 
-Start with the fast build. Add `-DMWC_FPA` only if your program has to give exactly the answers it gave before, or relies on errors such as 1/0 stopping it.
+Start with the fast build. The other one is FPA compatibility mode: add `-DMWC_FPA` only if your program has to give exactly the answers it gave before, or relies on errors such as 1/0 stopping it.
 
 |  | -DMWC_FPA | Fast |
 | --- | --- | --- |
@@ -672,7 +673,7 @@ To test the way that machines without VFP work, type `*Set MWCCLib$FPA 1` before
 
 | Name | Where | What it does |
 | --- | --- | --- |
-| `MWC_FPA` | `-DMWC_FPA`, or `#define` before the headers | CLib’s own answers, errors and mistakes, for the whole program |
+| `MWC_FPA` | `-DMWC_FPA`, or `#define` before the headers | FPA compatibility mode: CLib’s own answers, errors and mistakes, for the whole program |
 | `MWC_KEEP_CSE` | `#define` before the headers | Stops the headers from turning off the optimisation that `-zpz0` turns off |
 | `MWCCLib$Path` | System variable, when you build | Where the library is |
 | `MWCCLib$FPA` | System variable, when you run | Set to 1 to act as a machine without VFP, for a test |

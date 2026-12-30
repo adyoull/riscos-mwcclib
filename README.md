@@ -3,6 +3,8 @@
 
 MWCCLib makes `float` and `double` much quicker in C programs built with ROOL's DDE for RISC OS. It uses the processor's own floating-point unit, VFP, in place of FPA, which RISC OS has to emulate. **You change the makefile, not the source.** The exception is some code with complex numbers, because of faults in the compiler.
 
+**There's an FPA compatibility mode.** If your program relies on the exact answers or errors that FPA gives, add `-DMWC_FPA` when you compile. It still runs on VFP, so it's still much quicker.
+
 With [MWC](https://github.com/adyoull/riscos-mwc), your program can also share floating-point work among the processor's other cores: [worked example 4](docs/DEVELOPER-GUIDE.md#worked-example-4-using-the-worker-cores) shows how. MWCCLib doesn't need MWC.
 
 - **Version:** 0.07 (30 December 2026). [What's changed](CHANGELOG.md).
@@ -17,7 +19,7 @@ With [MWC](https://github.com/adyoull/riscos-mwc), your program can also share f
   <img src="docs/images/chart-programs-pi4.svg" alt="On a Pi 4 the fast build runs 15 to 83 times quicker than CLib on one core">
 </picture>
 
-Each dot is a time, and further left is quicker. CLib (FPA) is the ordinary build, linked with `C:o.stubs`. The other two are built with MWCCLib: `-DMWC_FPA` gives CLib's own answers, and Fast is usually the quickest. [The guide](docs/DEVELOPER-GUIDE.md#performance) has the ARMX6's chart, and single functions. The Pi 4 ran at 1800 MHz, and the ARMX6 at 852 MHz.
+Each dot is a time, and further left is quicker. CLib (FPA) is the ordinary build, linked with `C:o.stubs`. The other two are built with MWCCLib: `-DMWC_FPA` is FPA compatibility mode, which gives CLib's own answers, and Fast is usually the quickest. [The guide](docs/DEVELOPER-GUIDE.md#performance) has the ARMX6's chart, and single functions. The Pi 4 ran at 1800 MHz, and the ARMX6 at 852 MHz.
 
 What the programs do:
 
@@ -56,7 +58,7 @@ Delete all your old object files first: a mixture links without an error and giv
   <img src="docs/images/which.svg" alt="Leave a program alone if it does little floating point, and none on a worker core; use -DMWC_FPA if it needs CLib's own answers; otherwise use Fast">
 </picture>
 
-If your program must give exactly the answers it gave before, or relies on 1/0 stopping it, add `-DMWC_FPA`. That copies CLib's mistakes too, on purpose.
+If your program must give exactly the answers it gave before, or relies on 1/0 stopping it, use FPA compatibility mode: add `-DMWC_FPA`. In complex functions the last digits can still differ. It copies CLib's mistakes too, on purpose.
 
 ## How it works
 
