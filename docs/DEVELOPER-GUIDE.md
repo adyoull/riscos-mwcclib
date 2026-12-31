@@ -12,7 +12,7 @@ MWCCLib makes floating point much quicker in C programs built with ROOL’s DDE.
 
 Use it when your program does real floating-point work, or needs `float` or `double` on a worker core. A program that only uses whole numbers gains nothing from it.
 
-It was tested with Norcroft C 5.92 on a Pi 4 and C 5.97 on an ARMX6. The timed programs were built once, with C 5.97, and the same files were run on both machines. This guide is for version 0.08. The number goes up by 0.01 with every build, and it’s on the first line of the library’s ReadMe.
+Version 0.08 was built with Norcroft C 5.97, and the same files were run on a Pi 4 and an ARMX6, both with MWC 1.34. Version 0.07 was also tested with C 5.92 on the Pi 4. This guide is for version 0.08. The number goes up by 0.01 with every build, and it’s on the first line of the library’s ReadMe.
 
 ### Where to start
 
@@ -107,7 +107,7 @@ Start with the fast build. The other one is FPA compatibility mode: add `-DMWC_F
 | `log(-1)` | -DBL_MAX, as CLib | NaN |
 | `HUGE_VAL` | DBL_MAX, as CLib | Infinity |
 | `errno` | Set | Set |
-| Size | Adds 110 KB to 125 KB more than Fast in the same examples | Adds about 45 KB to 105 KB in this guide’s worked examples |
+| Size | Adds about 110 KB more than Fast | Adds about 45 KB to 105 KB in this guide’s worked examples |
 
 SIGFPE is C’s signal for a floating-point error. DBL_MAX is the largest `double`, about 1.8E308.
 
@@ -127,7 +127,7 @@ With `/softfp`, cc turns every `float` or `double` sum into a call to a small fu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/program-dark.svg">
-  <img src="images/program.svg" alt="Your C files and makefile go through cc and link, with MWCCLib, to make your program">
+  <img src="images/program.svg" alt="The options for cc and link before, with CLib, and after, with MWCCLib">
 </picture>
 
 ### One sum
@@ -136,7 +136,7 @@ An FPA instruction stops the processor and is worked out by FPEmulator, which on
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/sum-dark.svg">
-  <img src="images/sum.svg" alt="Where a multiplication goes with CLib and with MWCCLib, on core 0 and on a worker core">
+  <img src="images/sum.svg" alt="A multiplication with CLib traps to FPEmulator, on core 0 only; with MWCCLib it’s one VFP instruction, on any core, and far quicker">
 </picture>
 
 ### Starting up
@@ -145,7 +145,7 @@ Before `main`, MWCCLib looks at the machine and at how the program was built, an
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/start-dark.svg">
-  <img src="images/start.svg" alt="At start-up MWCCLib checks for VFPv3, then for -DMWC_FPA, and picks its routines before main">
+  <img src="images/start.svg" alt="A table: what does the sums and maths, with and without VFPv3, in the Fast and -DMWC_FPA builds">
 </picture>
 
 ### Which library answers each call
@@ -211,7 +211,7 @@ This is what each program does in the charts:
 - All the MWCCLib builds were made with this version of the library.
 - The clock counts in 0.01 s, so the shortest times are rough.
 
-MWC lowers the ARMX6’s clock while any program has MWC threads: to 852 MHz as this one was set up, or 948 MHz if you leave MWC 1.27 as it comes. Without them it can run at 1020 MHz, so its times can vary between runs. Compare times taken together.
+MWC lowers the ARMX6’s clock while any program has MWC threads: to 852 MHz from MWC 1.35, and to 948 MHz with 1.27. Without them it can run at 1020 MHz, so its times can vary between runs. Compare times taken together.
 
 How much you gain depends on what the program does. Programs full of `exp`, `sin` and `pow` gain most from the fast build, because `-DMWC_FPA` has to follow FPA’s own methods step by step. Programs that mostly add, multiply and take square roots gain about as much from either on the Pi 4, and up to about a quarter less from `-DMWC_FPA` on the ARMX6.
 
@@ -427,11 +427,13 @@ int main (void)
 | `exp (1000)` | A number (DBL_MAX), `ERANGE` | Infinity, `ERANGE` |
 | `exp (1000) == HUGE_VAL` | Yes | Yes |
 
-To write code that behaves the same in every build:
+**On a machine without VFP, the Fast build is different:** its sums set no flags, and its maths functions are CLib’s, so `exp (1000)` gives DBL_MAX, which isn’t equal to `HUGE_VAL`.
 
-- **Check before you divide,** or call `feholdexcept` first and look at the flags after.
+To write code that works in every build:
+
+- **Check before you divide.** Or call `feholdexcept` first and look at the flags after, if every machine you care about has VFP.
 - **Test `errno`,** not the value, after a maths function.
-- **Compare with `HUGE_VAL`,** never with a number such as `1e308`.
+- **Don’t compare the value with a number such as `1e308`.** `HUGE_VAL` works with VFP, but not in the Fast build without it.
 - **If a user can see the result,** test it with `isfinite` before you print it. The fast build prints `inf` or `nan` where CLib would have stopped with an error.
 
 ## Worked example 4: using the worker cores
@@ -440,7 +442,7 @@ This finds the area under exp(-x²) with four million sums and `exp` calls, spli
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/cores-dark.svg">
-  <img src="images/cores.svg" alt="mwcj_start gives items to a thread on each worker core, core 0 helps in mwcj_wait, and each item writes its own result">
+  <img src="images/cores.svg" alt="A timeline: 14 items one after another on one core, then shared by core 0 and three worker cores">
 </picture>
 
 ### The work, as a function
@@ -531,6 +533,7 @@ The answer was the same to the last bit on one core and on four. The CLib build 
 - **Each item writes its own memory,** or takes a lock with `mwcj_lock`.
 - **The stack is 16 KB, of which 15 KB is yours,** and can’t grow. Put big arrays in the struct.
 - **With `-DMWC_FPA`, an error such as 1/0 on a worker makes the whole job fail,** and `mwcj_wait` or `mwcj_poll` gives -1. In the fast build it gives infinity and carries on.
+- **On core 0, the same error can end your program.** Core 0 does items too: in `mwcj_wait`, and all of them if MWC isn’t loaded. There, `-DMWC_FPA` raises `SIGFPE`, as in any other code. If errors are possible, call `feholdexcept (&env)` at the start of the function and `fesetenv (&env)` before it returns: nothing between them stops, on any core. Without the `fesetenv`, errors stay off in your main program too, once core 0 has done an item.
 
 ### What’s shared between the cores
 
@@ -545,9 +548,9 @@ Your function can run on every core at the same moment. This is what MWCCLib kee
 | `errno` | **No** | A maths function on any core can change it. `atof` puts back the value it found, which can undo another core’s |
 | `rand`, `strtok` | **No** | They’re the Shared C Library’s, and keep one state for the program. Don’t use them |
 
-The library’s own test gave the same answers, to the last bit, on core 0 and on three workers, in both builds.
+The library’s own test, `cltest` in the `test` folder, gave the same answers, to the last bit, on core 0 and on three workers, in both builds.
 
-**What makes a job fail with `-DMWC_FPA`:** a sum that’s invalid (such as 0/0), divides by zero or overflows, and some of C99’s functions, such as `log2(0)`. MWCCLib finds these in software afterwards, and stops that thread. An error on a worker doesn’t raise `SIGFPE` in your program, so check for -1 from `mwcj_wait`. Underflow and inexact answers never stop a job, and nor do C90’s functions, such as `log(-1)` and `exp(1000)`: they set `errno` and give CLib’s value.
+**What makes a job fail with `-DMWC_FPA`:** a sum that’s invalid (such as 0/0), divides by zero or overflows, and some of C99’s functions, such as `log2(0)`. MWCCLib finds these in software afterwards, and stops that thread. An error on a worker doesn’t raise `SIGFPE` in your program, so check for -1 from `mwcj_wait`. An error in an item that core 0 does will raise it. Underflow and inexact answers never stop a job, and nor do C90’s functions, such as `log(-1)` and `exp(1000)`: they set `errno` and give CLib’s value.
 
 These need a machine with VFP, which is every machine that MWC runs on.
 
@@ -687,7 +690,7 @@ A difference in step 2 usually means an object is still compiled for FPA. `MWCCL
 
 Leave clocks and random numbers out of the comparison: they change on every run.
 
-This is how Fireworkz and PipeDream 4 were checked. PipeDream’s CLib and `-DMWC_FPA` builds saved the same files for 18 of 19 example sheets, apart from the random numbers in one. The nineteenth shows the time. GenANN’s trained networks are the same bit for bit too.
+This is how Fireworkz and PipeDream 4 were checked. With version 0.07, PipeDream’s CLib and `-DMWC_FPA` builds saved the same files for 18 of 19 example sheets, apart from the random numbers in one. The nineteenth shows the time. GenANN’s trained networks are the same bit for bit too.
 
 ## Troubleshooting
 

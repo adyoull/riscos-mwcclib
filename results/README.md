@@ -24,6 +24,6 @@ What the programs printed on 30 December 2026, on a Raspberry Pi 4 (`bench-30dec
 | `sjtestF`, `sjtestP` | `test/setjmp` |
 | `guide` | The developer guide's examples, built with 0.08. Example 3's CLib and `-DMWC_FPA` output isn't here, as the error it makes on purpose also ended the saving to a file |
 
-`bench-31dec-pictures.txt` and `bench-30dec-pictures.txt` have the `cksum` of each picture drawn, and of GenANN's trained networks (`w...`). `guide-pi4` and `guide-armx6` have what the developer guide's examples printed; `half` is example 2 with one object left from the CLib build. `clib-mistakes` is `test/clib-mistakes` in the three builds. A few stray bytes that weren't the program's were taken off the front of `guide-pi4/firstA`.
+`bench-31dec-pictures.txt` and `bench-30dec-pictures.txt` have the `cksum` of each picture drawn, and of GenANN's trained networks (`w...`). `guide-pi4` and `guide-armx6` have what the developer guide's examples printed with 0.07; `half` is example 2 with one object left from the CLib build. `clib-mistakes` is `test/clib-mistakes` in the three builds, with 0.07; it prints the same with 0.08. A few stray bytes that weren't the program's were taken off the front of `guide-pi4/firstA`.
 
 `accuracy/accuracy.txt` is from `test/accuracy` with version 0.08, run on 31 December 2026: every figure behind [`docs/ACCURACY.md`](../docs/ACCURACY.md).

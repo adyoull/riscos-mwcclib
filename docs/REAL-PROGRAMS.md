@@ -5,9 +5,11 @@ These are real programs, large and small, that were built with MWCCLib. Each one
 
 Here, **CLib (FPA)** means the ordinary build: linked with `C:o.stubs`, so its maths is done by CLib and FPA. `-DMWC_FPA` and Fast are the two builds with MWCCLib.
 
+**Which version:** smallpt, GenANN and all the times under [How quick they are](#how-quick-they-are) are from version 0.08. Fireworkz’s 31,100 direct calls and its program sizes are too. Everything else here was tested with 0.07 or a build before it, and hasn’t been run again: Fireworkz’s sheets and speed, PipeDream 4, Lua, cJSON and zlib. The fast build’s answers haven’t changed since 0.07.
+
 | Program | What it is | Where it ran | Outcome |
 | --- | --- | --- | --- |
-| [Fireworkz](#fireworkz) | A document processor and spreadsheet, 221 C files | Pi 4 and ARMX6 | With `-DMWC_FPA`, CLib’s answers, except in some complex functions (version 0.07; 0.08 is closer). Three makefile lines changed |
+| [Fireworkz](#fireworkz) | A document processor and spreadsheet, 221 C files | Pi 4 and ARMX6 | With `-DMWC_FPA`, CLib’s answers: all 31,100 direct calls the same to the last bit. Three makefile lines changed |
 | [PipeDream 4](#pipedream-4) | A spreadsheet | ARMX6 | With `-DMWC_FPA`, the same saved files as CLib’s, apart from the clock and random numbers |
 | [smallpt](#smallpt-on-every-core) | A ray tracer | Pi 4 and ARMX6 | The same picture. On a Pi 4, 37 times quicker, or 141 times on four cores |
 | [GenANN](#genann) | A neural network library | Pi 4 and ARMX6 | All 521,556 of its own tests pass. On a Pi 4, 24 times quicker |
@@ -18,13 +20,13 @@ To use MWCCLib in a program of your own, start with the [MWCCLib developer guide
 
 ## Fireworkz
 
-Fireworkz builds with MWCCLib by changing three makefile lines. None of its 221 C files change, and it no longer needs FPA on a machine with VFPv3.
+Fireworkz builds with MWCCLib by changing three makefile lines. None of its 221 C files change, and its sums and maths no longer use FPA on a machine with VFPv3.
 
 | Check | Outcome |
 | --- | --- |
 | Maths test sheet, 157 formulas, Pi 4 and ARMX6 | CLib build 155 right; -DMWC_FPA the same 155; fast build 156 |
 | Fireworkz’s 17 example sheets, both machines | With -DMWC_FPA, the same answers as the CLib build, apart from the clock and one last digit |
-| 311 functions called directly, 100 sets of arguments each, Pi 4 and ARMX6 | With -DMWC_FPA, 30,115 of 31,100 answers are the same to the last bit; all the others are complex functions |
+| 311 functions called directly, 100 sets of arguments each, in an emulator | With -DMWC_FPA, all 31,100 answers are the same to the last bit |
 
 The one formula that every build gets wrong is LARGE, which is a fault in Fireworkz itself. The CLib build also gets C_ATAN wrong, because CLib’s `catan` is faulty. `-DMWC_FPA` copies that fault on purpose; the fast build is right.
 
@@ -71,11 +73,6 @@ For Fireworkz, add `-DMWC_FPA` to `CCflags_BASE`. Fireworkz expects FPA to stop 
 
 ### Building it
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/build-dark.svg">
-  <img src="images/build.svg" alt="Fireworkz's source, the makefile and MWCCLib going through cc and link to make !RunImage">
-</picture>
-
 1. Make the three changes above.
 2. Run the DDE’s `!SetPaths`, then set `MWCCLib$Path`.
 3. Delete the old objects. FPA and /softfp objects must not be mixed.
@@ -89,7 +86,7 @@ cc -o o.ev_fnsta -c -apcs 3/32bit/softfp -jMWCCLib:,C: -DMWC_FPA -I<Fireworkz$Di
    -DFIREWORKZ -fafh -Ospace -zpz0 cmodules.c.ev_fnsta
 ```
 
-The `-DMWC_FPA` program was built twice: from the makefile’s own commands in an emulator, and by `amu` with the makefile on an ARMX6. The two were the same, byte for byte. That was before CLib’s mistakes were added to the library; the program has only been linked again since, in the emulator.
+The `-DMWC_FPA` program was built twice: from the makefile’s own commands in an emulator, and by `amu` with the makefile on an ARMX6. The two were the same, byte for byte. That was before CLib’s mistakes were added to the library; the program has only been linked again since, in the emulator. The sizes below are with version 0.08.
 
 link prints about 2,650 warnings like the one below. They are harmless: cc marks each definition with its calling standard, but not each reference.
 
@@ -100,8 +97,8 @@ ARM Linker: (Warning) Code/data or FP calling standard conflict for symbol ...
 | Build | !RunImage |
 | --- | --- |
 | CLib (FPA) | 1,281 KB |
-| -DMWC_FPA | 1,663 KB |
-| Fast | 1,570 KB |
+| -DMWC_FPA | 1,680 KB |
+| Fast | 1,571 KB |
 
 ### Testing every maths function
 
@@ -119,13 +116,13 @@ Run mathsF out.F 100
 
 | Compared with CLib (FPA), 31,100 answers | -DMWC_FPA | Fast |
 | --- | --- | --- |
-| Same to the last bit | 30,115 | 27,948 |
-| Within 4 units in the last place | 745 | 1,248 |
-| Within 1e-9 | 162 | 975 |
-| Further apart | 75 | 310 |
-| A different kind of answer | 3 | 619 |
+| Same to the last bit | 31,100 | 27,948 |
+| Within 4 units in the last place | 0 | 1,248 |
+| Within 1e-9 | 0 | 975 |
+| Further apart | 0 | 310 |
+| A different kind of answer | 0 | 619 |
 
-With `-DMWC_FPA`, all 985 differences are in complex functions. The 75 that are further apart differ by less than 1.2e-16, in answers near 0. In the fast build, most of the 619 are errors in the CLib build that come out as `inf` or `nan`.
+That was run in the emulator with version 0.08. With 0.07, run on the Pi 4 and the ARMX6 too, 985 answers from complex functions differed with `-DMWC_FPA`. In the fast build, most of the 619 are errors in the CLib build that come out as `inf` or `nan`.
 
 #### A sheet with known answers
 
@@ -145,13 +142,13 @@ LARGE returns the value before the one asked for. In `cmodules/ev_fnstb.c`, `iy 
 
 #### Fireworkz’s own example sheets
 
-All 17 give the same answers in the CLib and `-DMWC_FPA` builds on both machines, apart from the time of day and the last digit of one complex angle.
+With version 0.07, all 17 gave the same answers in the CLib and `-DMWC_FPA` builds on both machines, apart from the time of day and the last digit of one complex angle.
 
 ![Fireworkz’s own complex numbers sheet on the Pi 4](images/fireworkz-complex-pi4.png)
 
 *Fireworkz’s own complex numbers sheet on the Pi 4, -DMWC_FPA build.*
 
-The Pi 4 ran all 17 on the latest build. The ARMX6 ran the complex sheet on it, and the others on the build before, which differs only in complex functions.
+The Pi 4 ran all 17 on 0.07. The ARMX6 ran the complex sheet on it, and the others on the build before, which differs only in complex functions.
 
 #### Not covered
 
@@ -160,7 +157,7 @@ The Pi 4 ran all 17 on the latest build. The ARMX6 ran the complex sheet on it, 
 
 ### How quick its own functions are
 
-With `-DMWC_FPA`, Fireworkz’s functions run 4.2 times quicker on a Pi 4 and 2.3 times on an ARMX6, as a geometric mean over 311 functions. The fast build is 9.7 times quicker on a Pi 4 and 5.7 times on an ARMX6. About a quarter of those functions do no maths; date and text ones run at about 0.8 times the old speed, because the build uses `-Ospace -zpz0`.
+With version 0.07 and `-DMWC_FPA`, Fireworkz’s functions ran 4.2 times quicker on a Pi 4 and 2.3 times on an ARMX6, as a geometric mean over 311 functions. The fast build was 9.7 times quicker on a Pi 4 and 5.7 times on an ARMX6. About a quarter of those functions do no maths; date and text ones run at about 0.8 times the old speed, because the build uses `-Ospace -zpz0`.
 
 One maths function, `CONFIDENCE.T`, is about 5 times slower in the fast build, on both machines. Most of its test calls end in an error. The CLib build stops 25 of the 100 at an overflow; the fast build doesn’t stop there, and ends those 25 with Fireworkz’s own error.
 
@@ -215,7 +212,7 @@ The CLib build wasn’t run at 200 samples, because it would take hours. Going b
 
 ### Step 1: MWCCLib, in the makefile
 
-The floating point has to go first, because a worker core has no FPEmulator:
+The floating point has to go first, because a worker core has no FPEmulator. In `examples/smallpt`, after !SetPaths and with `MWCCLib$Path` set:
 
 ```
 cc -c -apcs 3/32bit -Otime -IC: -o o.mwcjobs c.mwcjobs
@@ -254,7 +251,7 @@ The same program still runs without MWC; core 0 then does all the rows.
 - No two rows may write to the same memory
 - Stay within the thread’s stack, 16 KB by default, of which 15 KB is yours
 
-MWCCLib’s own test on the worker cores passes on the Pi 4 and the ARMX6 in both builds: 64 of 64 groups of answers are the same as on core 0.
+MWCCLib’s own test on the worker cores, `test/cltest`, passes on the Pi 4 and the ARMX6 in both builds: 64 of 64 groups of answers are the same as on core 0.
 
 cc has no nameless structs, so `Vector3` lost its `raw[3]` view in every build, CLib’s included.
 

@@ -15,7 +15,8 @@ Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
 - The library is about 22 KB bigger.
 - New: `CheckObjs`, in the `MWCCLib` folder. It names the object files and libraries that still use FPA, so that a mixture is found before you link.
 - New: `docs/ACCURACY.md`, with the largest error found in each maths function, and `PROVENANCE.md`, with the version of every source.
-- The guide says what's shared between the cores.
+- Fireworkz's 311 functions, called 31,100 times with `-DMWC_FPA`, now give CLib's answers every time, to the last bit. With 0.07 it was 30,115.
+- The guide says what's shared between the cores, and that with `-DMWC_FPA` an error in an item that core 0 does can end the program.
 - Credited: about 1 KB of GCC's libgcc, which is in 0.07 too. Its licence is now `LICENSE-libgcc`.
 
 ## 0.07 (30 December 2026)

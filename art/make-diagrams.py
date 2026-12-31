@@ -84,88 +84,100 @@ class D:
         s.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{s.t[col]}" stroke="{s.t[col+"L"]}" stroke-width="2"/>')
         s.text(x + w / 2, y + h / 2 + (5 if not line else -3), head, size, True, "ink", "middle")
         if line: s.text(x + w / 2, y + h / 2 + 16, line, 13, False, "ink", "middle")
+    def pill(s, cx, y, v, w=92, col="teal"):
+        s.o.append(f'<rect x="{cx-w/2:g}" y="{y}" width="{w}" height="26" rx="13" fill="{s.t[col]}" stroke="{s.t[col+"L"]}" stroke-width="2"/>')
+        s.text(cx, y + 18, v, 14, True, "ink", "middle")
+    def code(s, x, y, parts, size=14):
+        """parts: (text, changed?) one after the other, in a fixed-width font"""
+        s.o.append(f'<text x="{x}" y="{y}" font-size="{size}" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="{s.t["ink"]}">'
+                   + ''.join(f'<tspan font-weight="700" fill="{s.t["blueL"]}">{escape(v)}</tspan>' if c else f'<tspan>{escape(v)}</tspan>' for v, c in parts) + '</text>')
+    def bar(s, x, y, w, h, col):
+        s.o.append(f'<rect x="{x}" y="{y}" width="{w:g}" height="{h}" rx="3" fill="{s.t[col]}"/>')
     def save(s, name):
         s.o.append("</svg>\n")
         open(os.path.join(HERE, name), "w").write("\n".join(s.o))
 
 
 def sum_(t):
-    d = D(1120, 590, "Where a sum goes", "An FPA program's sum against one built with MWCCLib, on core 0 and on a worker core.", t)
-    d.para(28, 70, 1060, "The same line of C. No machine that runs MWC has an FPA chip, so each FPA instruction is a trap that FPEmulator answers.", 15, False, "soft")
-    d.text(28, 122, "With CLib: C:o.stubs, FPA", 18, True)
-    d.box(28, 138, 200, 96, "off", "a = b * c", ["cc makes an FPA instruction: MUFD"])
-    d.box(300, 138, 236, 96, "orange", "Undefined instruction", ["The processor has no FPA, so it stops and traps"])
-    d.box(608, 138, 236, 96, "road", "FPEmulator", ["Works it out in whole numbers. Core 0 only"])
-    d.box(916, 138, 176, 96, "off", "Pi 4: 286 ns", ["ARMX6: 496 ns, with the load and store"])
-    d.arrow([(228, 186), (300, 186)]); d.arrow([(536, 186), (608, 186)], "core 0", 572, 176); d.arrow([(844, 186), (916, 186)])
-    d.box(608, 252, 484, 70, "orange", "On a worker core: no FPEmulator", ["The thread stops, and the job fails"], dash=True)
-    d.arrow([(418, 234), (418, 285), (608, 285)], "worker", 512, 277, dash=True)
-    d.text(28, 372, "With MWCCLib, fast: MWCCLib:o.MWCCLib, VFP", 18, True)
-    d.box(28, 388, 200, 96, "off", "a = b * c", ["The same source. cc makes a call: _dmul"])
-    d.box(300, 388, 236, 96, "blue", "_dmul, in MWCCLib", ["In the program itself, so there's no trap and no SWI"])
-    d.box(608, 388, 236, 96, "teal", "VFP", ["One VFP instruction. Every core has VFP"])
-    d.box(916, 388, 176, 96, "off", "Pi 4: 8 ns", ["ARMX6: 27 ns, with the load and store"])
-    d.arrow([(228, 436), (300, 436)]); d.arrow([(536, 436), (608, 436)], "any core", 572, 426); d.arrow([(844, 436), (916, 436)])
-    d.para(28, 530, 1060, "The answer is the same to the last bit: VFP and FPA both round a double sum as IEEE 754 says. What differs is an error such as 1/0: CLib stops the program, the fast build gives infinity, and -DMWC_FPA does as CLib does.", 15, False, "soft")
+    d = D(1120, 640, "Where a sum goes", "An FPA program's sum against one built with MWCCLib: the steps, which cores can do it, and how long it takes.", t)
+    d.text(28, 86, "With CLib: C:o.stubs, FPA", 18, True)
+    d.box(28, 102, 210, 84, "off", "a = b * c", ["cc makes an FPA instruction: MUFD"])
+    d.box(310, 102, 250, 84, "orange", "Undefined instruction", ["The processor has no FPA, so it stops and traps"])
+    d.box(632, 102, 270, 84, "road", "FPEmulator", ["Works it out in whole numbers, then goes back to the program"])
+    d.arrow([(238, 144), (310, 144)]); d.arrow([(560, 144), (632, 144)])
+    d.pill(1012, 131, "Core 0 only", 130, "orange")
+    d.para(632, 208, 460, "On a worker core there's no FPEmulator: the thread stops, and the job fails.", 14, False, "soft")
+    d.text(28, 268, "With MWCCLib, Fast: MWCCLib:o.MWCCLib, VFP", 18, True)
+    d.box(28, 284, 210, 84, "off", "a = b * c", ["The same source. cc makes a call: _dmul"])
+    d.box(310, 284, 250, 84, "blue", "_dmul, in MWCCLib", ["In the program itself: no trap and no SWI"])
+    d.box(632, 284, 270, 84, "teal", "VFP", ["One instruction. Every core has VFP"])
+    d.arrow([(238, 326), (310, 326)]); d.arrow([(560, 326), (632, 326)])
+    d.pill(1012, 313, "Any core", 130)
+    d.text(28, 420, "How long one takes, with its load and store", 18, True)
+    k = 700 / 515
+    for y, who, col, ns in ((436, "Pi 4, CLib", "orangeL", 286), (464, "Pi 4, Fast", "tealL", 8), (504, "ARMX6, CLib", "orangeL", 515), (532, "ARMX6, Fast", "tealL", 27)):
+        d.text(28, y + 16, who, 14); d.bar(180, y, ns * k, 20, col); d.text(180 + ns * k + 8, y + 16, "%d ns" % ns, 14, True)
+    d.para(28, 584, 1060, "The answer is the same to the last bit: VFP and FPA both round a double sum as IEEE 754 says. An error such as 1/0 differs: CLib stops the program, and so does -DMWC_FPA, but Fast gives infinity.", 15, False, "soft")
     return d
 
 def calls(t):
-    d = D(1120, 610, "What answers each call", "The program's calls: which go to MWCCLib and which still go to the Shared C Library.", t)
+    d = D(1120, 690, "What answers each call", "The program's calls: which MWCCLib answers itself, which of those work on any core, and which go on to the Shared C Library.", t)
     d.para(28, 70, 1060, "MWCCLib takes the place of C:o.stubs. It has the floating point itself and passes the rest on to CLib, which isn't changed.", 15, False, "soft")
-    d.box(28, 150, 210, 334, "off", "Your program", ["Source usually as it was", "- Sums: + - * / and compares", "- Maths: sin, pow, sqrt ...", "- Text: printf, sscanf, strtod, atof", "- The rest: malloc, fopen, strcpy, qsort ..."], size=16)
-    d.o.append(f'<rect x="312" y="104" width="470" height="482" rx="12" fill="none" stroke="{t["blueL"]}" stroke-width="2" stroke-dasharray="7 5"/>')
+    d.text(28, 128, "Your program uses", 14, False, "soft")
+    d.o.append(f'<rect x="312" y="104" width="524" height="564" rx="12" fill="none" stroke="{t["blueL"]}" stroke-width="2" stroke-dasharray="7 5"/>')
     d.text(328, 128, "o.MWCCLib, linked into the program", 14, False, "soft")
-    d.box(328, 142, 438, 78, "teal", "Sums: _dadd, _dmul, _ddiv ...", ["VFP. Whole numbers where there's no VFPv3"])
-    d.box(328, 234, 438, 78, "blue", "Maths and <fenv.h>", ["musl's functions, or FPA's own methods with -DMWC_FPA"])
-    d.box(328, 326, 438, 78, "blue", "printf, scanf, strtod", ["CLib's source without FPA. sprintf, sscanf, strtod: any core"])
-    d.box(328, 418, 438, 154, "off", "CLib's stubs, from ROOL's source", ["- Every entry in its usual place", "- Floating-point ones renamed: sin is __clib_sin here, so that sin is MWCCLib's", "- The rest as they were"])
-    d.box(876, 142, 216, 118, "teal", "Any core", ["Core 0 or MWC's workers: nothing to trap, nothing shared but errno"])
-    d.box(876, 418, 216, 154, "road", "Shared C Library", ["In the ROM, unchanged", "- Heap and files: core 0 only", "- memcpy, strlen and so on: any core"])
-    d.arrow([(238, 181), (328, 181)]); d.arrow([(238, 273), (328, 273)]); d.arrow([(238, 365), (328, 365)]); d.arrow([(238, 455), (328, 455)])
-    d.arrow([(766, 181), (876, 181)]); d.arrow([(766, 273), (820, 273), (820, 230), (876, 230)]); d.o.append(f'<path d="M766 365L820 365L820 273" fill="none" stroke="{t["line"]}" stroke-width="2.5"/>'); d.arrow([(766, 495), (876, 495)], "malloc ...", 829, 485); d.arrow([(766, 390), (984, 390), (984, 418)], "printf's output", 890, 381)
+    rows = [(142, 78, ["+ - * / and compares"], "blue", "Sums: _dadd, _dmul, _ddiv ...", ["VFP. Whole numbers where there's no VFPv3"], ""),
+            (234, 78, ["sin, pow, sqrt ..."], "blue", "Maths and <fenv.h>", ["musl's functions, or FPA's own methods with -DMWC_FPA"], ""),
+            (326, 96, ["sprintf, sscanf, strtod,", "printf, scanf, fprintf ..."], "blue", "Text and numbers", ["CLib's source without FPA", "printf, scanf and fprintf: core 0 only"], "files"),
+            (436, 96, ["setjmp, longjmp"], "blue", "setjmp, longjmp", ["On a worker core: MWCCLib's own, without FPA", "On core 0: CLib's"], "core 0"),
+            (546, 106, ["malloc, fopen, strcpy,", "qsort and the rest"], "off", "CLib's stubs, from ROOL's source", ["- Every entry in its usual place", "- Those that MWCCLib has itself are renamed: sin is __clib_sin"], "all")]
+    for y, h, use, col, head, lines, out in rows:
+        m = y + h // 2
+        d.box(28, y, 210, h, "off", None)
+        for i, u in enumerate(use):
+            d.text(42, m + 5 + (i * 20 - (len(use) - 1) * 10), u, 15)
+        d.box(328, y, 492, h, col, head, lines)
+        if col == "blue":
+            d.pill(762, y + 8, "Any core")
+        d.arrow([(238, m), (328, m)])
+        if out:
+            d.arrow([(820, m), (908, m)], out, 872, m - 8)
+    d.box(908, 142, 184, 134, "teal", "Any core", ["Core 0 or MWC's workers: nothing to trap, nothing shared but errno"])
+    d.box(908, 326, 184, 326, "road", "Shared C Library", ["In the ROM, unchanged", "- Heap and files: core 0 only", "- Its own setjmp and longjmp use FPA: core 0 only", "- memcpy, strlen and so on: any core"])
     return d
 
 def start(t):
-    d = D(1120, 640, "What happens when the program starts", "How MWCCLib picks its routines before main, for the machine and for -DMWC_FPA.", t)
-    d.box(400, 66, 320, 66, "road", "CLib starts the program", ["and calls MWCCLib before main"])
-    d.diamond(560, 214, 380, 104, ["Is there a VFPv3?", "VFPSupport is asked", "for 32 registers"], "teal")
-    d.arrow([(560, 132), (560, 162)])
-    d.box(40, 174, 270, 124, "orange", "Whole numbers", ["Iyonix, StrongARM Risc PC, Pi 1. Sums need no trap; maths functions use CLib's FPA; with -DMWC_FPA, most don't"])
-    d.box(836, 174, 256, 124, "teal", "VFP", ["Pi 2 and later, ARMX6, Titanium. Any core, with nothing to emulate"])
-    d.arrow([(370, 214), (310, 214)]); d.tag(340, 204, "no"); d.arrow([(750, 214), (836, 214)]); d.tag(792, 204, "yes")
-    d.diamond(560, 396, 400, 116, ["Built with -DMWC_FPA?", "One file is enough:", "it's for all the program"], "blue")
-    d.arrow([(175, 298), (175, 326), (560, 326), (560, 338)]); d.arrow([(964, 298), (964, 326), (560, 326), (560, 338)])
-    d.box(40, 344, 270, 112, "blue", "Fast", ["Right to the last digit or two. 1/0 is infinity; with VFP, nothing stops"])
-    d.box(836, 344, 256, 112, "orange", "CLib's own answers", ["Its errors and mistakes too. The ReadMe lists the few answers that can differ"])
-    d.arrow([(360, 396), (310, 396)]); d.tag(336, 386, "no"); d.arrow([(760, 396), (836, 396)]); d.tag(798, 386, "yes")
-    d.box(300, 520, 520, 92, "off", "main", ["A branch has been put at the start of each routine that needs one, so nothing has to be decided later"])
-    d.arrow([(175, 456), (175, 566), (300, 566)]); d.arrow([(964, 456), (964, 566), (820, 566)])
-    return d
-
-def build(t):
-    d = D(1120, 500, "Building Fireworkz with MWCCLib", "Three makefile lines change, in two files. The 221 C files don't.", t)
-    d.para(28, 70, 1060, "Three makefile lines change, in two files. The 221 C files are compiled as they are.", 15, False, "soft")
-    d.box(28, 100, 300, 118, "off", "Fireworkz's source", ["221 C files, 0 changed", "From github.com/skswales/ colton-software-fireworkz"])
-    d.box(28, 250, 300, 210, "blue", "The makefile", ["- common.mf_mid32: /softfp, -jMWCCLib:,C: and -Ospace -zpz0", "- common.mf_mid: MWCCLib:o.MWCCLib in place of C:o.stubs", "- -DMWC_FPA, if CLib's own answers are wanted"])
-    d.box(410, 100, 300, 118, "off", "cc", ["Each sum becomes a call. MWCCLib's headers are found before C:'s"])
-    d.box(410, 250, 300, 118, "off", "link", ["Ignore its \"calling standard\" warnings: cc's marks, not faults"])
-    d.box(792, 100, 300, 118, "blue", "MWCCLib", ["Sums, maths, printf and the stubs, in one library"])
-    d.box(792, 250, 300, 210, "teal", "!RunImage", ["- CLib (FPA): 1,281 KB", "- -DMWC_FPA: 1,663 KB", "- Fast: 1,570 KB", "One program for every machine from StrongARM on"])
-    d.arrow([(328, 159), (410, 159)]); d.arrow([(328, 340), (370, 340), (370, 200), (410, 200)]); d.arrow([(328, 340), (410, 340)])
-    d.arrow([(560, 218), (560, 250)], ); d.arrow([(792, 134), (710, 134)], "headers", 751, 126); d.arrow([(792, 175), (751, 175), (751, 290), (710, 290)]); d.arrow([(710, 330), (792, 330)])
+    d = D(1120, 560, "What happens when the program starts", "MWCCLib picks its routines before main, from the machine and the way the program was built. A table of the four results.", t)
+    d.para(28, 70, 1060, "Before main, MWCCLib asks two questions: is there a VFPv3, and was the program built with -DMWC_FPA? It then puts a branch at the start of each routine that needs one, so nothing has to be decided later. One program runs on all these machines.", 15, False, "soft")
+    d.box(270, 122, 400, 66, "blue", "Fast", ["Right to the last digit or two"])
+    d.box(692, 122, 400, 66, "orange", "-DMWC_FPA", ["CLib's own answers, errors and mistakes"])
+    d.box(28, 200, 220, 160, "teal", "VFPv3", ["Pi 2 and later, ARMX6, Titanium", "VFPSupport is asked for 32 registers"])
+    d.box(28, 376, 220, 160, "off", "No VFPv3", ["Iyonix, StrongARM Risc PC, Pi 1 and Zero"])
+    cells = {(270, 200): ("teal", ["- Sums: VFP", "- Maths: musl's functions, on VFP", "- 1/0: gives infinity"], "Any core"),
+             (692, 200): ("teal", ["- Sums: VFP, with FPA's errors", "- Maths: FPA's own methods", "- 1/0: stops the program"], "Any core"),
+             (270, 376): ("off", ["- Sums: whole numbers, with no trap", "- Maths: CLib's, which uses FPA", "- 1/0: gives infinity"], "Core 0"),
+             (692, 376): ("off", ["- Sums: whole numbers, with FPA's errors", "- Maths: mostly whole numbers; CLib's for the rest", "- 1/0: stops the program"], "Core 0")}
+    for (x, y), (col, lines, core) in cells.items():
+        d.box(x, y, 400, 160, col, None, lines, 15)
+        d.pill(x + 68, y + 122, core, 104, "teal" if core == "Any core" else "orange")
     return d
 
 def program(t):
-    d = D(1120, 500, "Building a program with MWCCLib", "Your C files, the options for cc and link that change, and the program they make.", t)
-    d.para(28, 70, 1060, "The C files stay as they are, but for some with complex numbers. Everything that uses float or double is compiled the same way.", 15, False, "soft")
-    d.box(28, 100, 300, 118, "off", "Your C files", ["Usually not changed", "Your own libraries too, if they use float or double"])
-    d.box(28, 250, 300, 210, "blue", "Your makefile", ["- cc: -apcs 3/32bit/softfp", "- cc: -jMWCCLib:,C:", "- cc: -zpz0, after any -O", "- link: MWCCLib:o.MWCCLib in place of C:o.stubs", "- cc: -DMWC_FPA, if you want CLib's own answers"])
-    d.box(410, 100, 300, 118, "off", "cc", ["Each sum becomes a call, such as _dmul. MWCCLib's headers are found before C:'s"])
-    d.box(410, 250, 300, 118, "off", "link", ["Its \"calling standard\" warnings are expected"])
-    d.box(792, 100, 300, 118, "blue", "MWCCLib", ["Sums, maths, printf and CLib's stubs, in one library"])
-    d.box(792, 250, 300, 210, "teal", "Your program", ["- No FPA used on a machine with VFPv3", "- float and double on any core, with VFPv3 and MWC", "- One program for every machine from StrongARM on", "- Still uses the Shared C Library in the ROM"])
-    d.arrow([(328, 159), (410, 159)]); d.arrow([(328, 340), (370, 340), (370, 200), (410, 200)]); d.arrow([(328, 340), (410, 340)])
-    d.arrow([(560, 218), (560, 250)]); d.arrow([(792, 134), (710, 134)], "headers", 751, 126); d.arrow([(792, 175), (751, 175), (751, 290), (710, 290)]); d.arrow([(710, 330), (792, 330)])
+    d = D(1120, 470, "What changes in your makefile", "The options for cc and link before, with CLib, and after, with MWCCLib, and what a sum turns into.", t)
+    d.para(28, 70, 1060, "The C files usually stay as they are; some with complex numbers need a small change. The parts in blue are what's new.", 15, False, "soft")
+    d.text(200, 116, "Before: CLib and FPA", 18, True); d.text(610, 116, "After: MWCCLib and VFP", 18, True)
+    for y, h, name, note in ((130, 104, "Compile", "cc"), (246, 62, "Link", "link"), (320, 104, "A sum, a * b", "in the program")):
+        d.text(28, y + 32, name, 17, True); d.text(28, y + 52, note, 14, False, "soft")
+        d.box(200, y, 380, h, "off", None); d.box(610, y, 482, h, "blue" if h != 104 or y < 300 else "teal", None)
+        d.arrow([(580, y + h // 2), (610, y + h // 2)])
+    d.code(216, 160, [("-c99 -apcs 3/32bit -Otime", 0)]); d.code(216, 184, [("-IC:", 0)])
+    d.code(626, 160, [("-c99 -apcs 3/32bit", 0), ("/softfp", 1), (" -Otime ", 0), ("-zpz0", 1)]); d.code(626, 184, [("-jMWCCLib:,C:", 1)])
+    d.code(626, 212, [("-DMWC_FPA", 1)]); d.text(722, 212, "only if you want CLib's own answers", 14, False, "soft")
+    d.code(216, 282, [("C:o.stubs", 0)]); d.code(626, 282, [("MWCCLib:o.MWCCLib", 1)])
+    d.text(216, 350, "An FPA instruction, MUFD", 15); d.text(216, 372, "FPEmulator does it, on core 0 only", 15)
+    d.text(626, 350, "A call, _dmul, to one VFP instruction", 15); d.text(626, 372, "On any core, with MWC", 15)
+    d.pill(276, 388, "Core 0 only", 120, "orange"); d.pill(680, 388, "Any core", 108)
+    d.text(28, 452, "-zpz0 must come after any -O. Compile every file that uses float or double the same way, your own libraries too.", 15, False, "soft")
     return d
 
 def which(t):
@@ -173,7 +185,7 @@ def which(t):
     d.diamond(270, 142, 460, 124, ["Does it need float or double?", "For a lot of sums or maths,", "or on a worker core"], "teal")
     d.diamond(270, 330, 460, 132, ["Must it act just as before?", "The same answers to the last digit,", "or 1/0 has to stop it"], "blue")
     d.box(640, 88, 452, 108, "off", "CLib (FPA): leave it as it is", ["Linked with C:o.stubs. With little floating point there's little to gain, and with none, nothing"])
-    d.box(640, 276, 452, 108, "orange", "-DMWC_FPA", ["CLib's own answers and errors, and its mistakes. Usually quicker than CLib; in complex numbers, last digits can differ"])
+    d.box(640, 276, 452, 108, "orange", "-DMWC_FPA", ["CLib's own answers and errors, and its mistakes, with a few rare exceptions. Usually quicker than CLib"])
     d.box(40, 446, 460, 92, "blue", "Fast", ["Usually the quickest, and right to the last digit or two. 1/0 gives infinity. Start here if you aren't sure"])
     d.box(640, 446, 452, 92, "teal", "On more cores", ["Both MWCCLib builds can use MWC's worker cores: see worked example 4"])
     d.arrow([(500, 142), (640, 142)]); d.tag(570, 132, "no"); d.arrow([(270, 204), (270, 264)]); d.tag(292, 240, "yes", "start")
@@ -182,24 +194,35 @@ def which(t):
     return d
 
 def cores(t):
-    d = D(1120, 640, "How work reaches the other cores", "mwcj_start hands items to a thread on each worker core; core 0 helps in mwcj_wait; mwcj_end frees the job.", t)
-    d.para(28, 70, 1060, "MWCJobs calls your function once for each item. MWCCLib's sums and maths need nothing from core 0, so each core works on its own.", 15, False, "soft")
-    d.box(28, 110, 300, 104, "off", "Your program, on core 0", ["job = mwcj_start (strip, w, STRIPS, 0)"])
-    d.box(410, 110, 300, 104, "road", "MWC", ["Runs a thread on each worker core. Each thread takes the next item"])
-    d.arrow([(328, 162), (410, 162)])
-    xs = (28, 304, 580, 856)
-    for i, x in enumerate(xs):
-        c = "off" if i == 0 else "blue"
-        d.box(x, 290, 236, 84, c, "Core %d" % i, ["strip (w, i), in mwcj_wait" if i == 0 else "strip (w, i)"])
-        d.box(x, 400, 236, 84, "teal", "MWCCLib and VFP", ["exp, + and * on this core"])
-        d.arrow([(x + 118, 374), (x + 118, 400)])
-    d.o.append(f'<path d="M560 214L560 250M422 250L974 250" fill="none" stroke="{t["line"]}" stroke-width="2.5"/>')
-    for x in xs[1:]: d.arrow([(x + 118, 250), (x + 118, 290)])
-    d.arrow([(146, 214), (146, 290)], "mwcj_wait (job)", 160, 256, anchor="start")
-    d.box(28, 530, 1064, 78, "off", "w->part[i]", ["Each item writes its own place, so no lock is needed. When all are done, core 0 calls mwcj_end (job) and adds them up"])
-    for x in xs: d.arrow([(x + 118, 484), (x + 118, 530)])
+    d = D(1120, 500, "How work reaches the other cores", "The same 14 items on one core, then shared by four with MWCJobs. Time runs from left to right.", t)
+    d.para(28, 70, 1060, "MWCJobs calls your function once for each item. An illustration, not a measurement: the same 14 items on one core, then on four.", 15, False, "soft")
+    work = [1, .9, 1.15, 1, .85, 1.1, .95, 1.2, .9, 1, 1.05, .9, 1.1, .9]
+    x0, k = 150, 64
+
+    def item(n, start, y, col):
+        w = work[n] * k
+        d.o.append(f'<rect x="{x0+start*k:.1f}" y="{y}" width="{w-2:.1f}" height="34" rx="4" fill="{t[col]}" stroke="{t[col+"L"]}" stroke-width="1.5"/>')
+        d.text(round(x0 + start * k + w / 2 - 1, 1), y + 22, str(n), 14, True, "ink", "middle")
+    d.text(28, 116, "One core", 18, True); d.text(28, 146, "Core 0", 15, True)
+    at = 0
+    for n in range(14):
+        item(n, at, 124, "off"); at += work[n]
+    d.text(28, 206, "Four cores", 18, True)
+    ys = (218, 260, 302, 344); free = [.55, .4, .4, .4]
+    for c, y in enumerate(ys):
+        d.text(28, y + 22, "Core %d" % c, 15, True); d.text(88, y + 22, "" if c == 0 else "worker", 13, False, "soft")
+    d.bar(x0, ys[0], .55 * k - 2, 34, "line")
+    order = []
+    for n in range(14):
+        c = min(range(4), key=lambda i: (free[i], i)); item(n, free[c], ys[c], "off" if c == 0 else "blue"); free[c] += work[n]
+    end = max(free); d.bar(round(x0 + end * k, 1), ys[0], .35 * k, 34, "line")
+    xe = round(x0 + end * k, 1)
+    d.o.append(f'<path d="M{xe} 212L{xe} 386" stroke="{t["line"]}" stroke-width="2" stroke-dasharray="5 4"/>')
+    d.text(x0, 404, "mwcj_start", 13, False, "soft"); d.text(xe, 404, "all done: mwcj_wait returns", 13, False, "soft", "middle")
+    d.box(560, 206, 532, 212, "off", "What happens", ["- mwcj_start gives the job to MWC, which runs a thread on each worker core", "- Core 0 joins in when the program calls mwcj_wait", "- Whichever core is free takes the next item, so a slow one holds nothing up", "- Each item writes its own place, w->part[i], so no lock is needed", "- At the end core 0 frees the job with mwcj_end, and adds the parts up"], 15)
+    d.para(28, 446, 1060, "With MWCCLib, sums and exp need nothing from core 0, so every core works on its own. With FPA the job would fail: the worker cores have no FPEmulator.", 15, False, "soft")
     return d
 
 if __name__ == "__main__":
-    for name, f in dict(sum=sum_, calls=calls, start=start, build=build, program=program, which=which, cores=cores).items():
+    for name, f in dict(sum=sum_, calls=calls, start=start, program=program, which=which, cores=cores).items():
         for th, t in THEMES.items(): f(t).save(f"{name}{th}.svg")

@@ -1,60 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Segoe UI, Arial, sans-serif">
-<title id="t">Building a program with MWCCLib</title><desc id="d">Your C files, the options for cc and link that change, and the program they make.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Segoe UI, Arial, sans-serif">
+<title id="t">What changes in your makefile</title><desc id="d">The options for cc and link before, with CLib, and after, with MWCCLib, and what a sum turns into.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb0c1"/></marker></defs>
 <!-- Copyright (c) 2026 Andrew Youll. MIT licence. Made by art/make-diagrams.py -->
-<rect width="1120" height="500" fill="#0d1826"/>
-<text x="28" y="42" font-size="26" fill="#eef4fa" text-anchor="start" font-weight="700">Building a program with MWCCLib</text>
-<text x="28" y="70" font-size="15" fill="#b4c2d0" text-anchor="start">The C files stay as they are, but for some with complex numbers. Everything that uses float or double is compiled the same way.</text>
-<rect x="28" y="100" width="300" height="118" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
-<text x="42" y="128" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">Your C files</text>
-<text x="42" y="151" font-size="14" fill="#eef4fa" text-anchor="start">Usually not changed</text>
-<text x="42" y="174" font-size="14" fill="#eef4fa" text-anchor="start">Your own libraries too, if they use float or</text>
-<text x="42" y="193" font-size="14" fill="#eef4fa" text-anchor="start">double</text>
-<rect x="28" y="250" width="300" height="210" rx="8" fill="#1b2c5c" stroke="#86a4ff" stroke-width="2"/>
-<text x="42" y="278" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">Your makefile</text>
-<circle cx="46" cy="296" r="2.6" fill="#eef4fa"/>
-<text x="56" y="301" font-size="14" fill="#eef4fa" text-anchor="start">cc: -apcs 3/32bit/softfp</text>
-<circle cx="46" cy="318" r="2.6" fill="#eef4fa"/>
-<text x="56" y="323" font-size="14" fill="#eef4fa" text-anchor="start">cc: -jMWCCLib:,C:</text>
-<circle cx="46" cy="340" r="2.6" fill="#eef4fa"/>
-<text x="56" y="345" font-size="14" fill="#eef4fa" text-anchor="start">cc: -zpz0, after any -O</text>
-<circle cx="46" cy="362" r="2.6" fill="#eef4fa"/>
-<text x="56" y="367" font-size="14" fill="#eef4fa" text-anchor="start">link: MWCCLib:o.MWCCLib in place of</text>
-<text x="56" y="386" font-size="14" fill="#eef4fa" text-anchor="start">C:o.stubs</text>
-<circle cx="46" cy="403" r="2.6" fill="#eef4fa"/>
-<text x="56" y="408" font-size="14" fill="#eef4fa" text-anchor="start">cc: -DMWC_FPA, if you want CLib's own</text>
-<text x="56" y="427" font-size="14" fill="#eef4fa" text-anchor="start">answers</text>
-<rect x="410" y="100" width="300" height="118" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
-<text x="424" y="128" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">cc</text>
-<text x="424" y="151" font-size="14" fill="#eef4fa" text-anchor="start">Each sum becomes a call, such as _dmul.</text>
-<text x="424" y="170" font-size="14" fill="#eef4fa" text-anchor="start">MWCCLib's headers are found before C:'s</text>
-<rect x="410" y="250" width="300" height="118" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
-<text x="424" y="278" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">link</text>
-<text x="424" y="301" font-size="14" fill="#eef4fa" text-anchor="start">Its "calling standard" warnings are</text>
-<text x="424" y="320" font-size="14" fill="#eef4fa" text-anchor="start">expected</text>
-<rect x="792" y="100" width="300" height="118" rx="8" fill="#1b2c5c" stroke="#86a4ff" stroke-width="2"/>
-<text x="806" y="128" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">MWCCLib</text>
-<text x="806" y="151" font-size="14" fill="#eef4fa" text-anchor="start">Sums, maths, printf and CLib's stubs, in</text>
-<text x="806" y="170" font-size="14" fill="#eef4fa" text-anchor="start">one library</text>
-<rect x="792" y="250" width="300" height="210" rx="8" fill="#123b42" stroke="#39c6c0" stroke-width="2"/>
-<text x="806" y="278" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">Your program</text>
-<circle cx="810" cy="296" r="2.6" fill="#eef4fa"/>
-<text x="820" y="301" font-size="14" fill="#eef4fa" text-anchor="start">No FPA used on a machine with VFPv3</text>
-<circle cx="810" cy="318" r="2.6" fill="#eef4fa"/>
-<text x="820" y="323" font-size="14" fill="#eef4fa" text-anchor="start">float and double on any core, with</text>
-<text x="820" y="342" font-size="14" fill="#eef4fa" text-anchor="start">VFPv3 and MWC</text>
-<circle cx="810" cy="359" r="2.6" fill="#eef4fa"/>
-<text x="820" y="364" font-size="14" fill="#eef4fa" text-anchor="start">One program for every machine from</text>
-<text x="820" y="383" font-size="14" fill="#eef4fa" text-anchor="start">StrongARM on</text>
-<circle cx="810" cy="400" r="2.6" fill="#eef4fa"/>
-<text x="820" y="405" font-size="14" fill="#eef4fa" text-anchor="start">Still uses the Shared C Library in the</text>
-<text x="820" y="424" font-size="14" fill="#eef4fa" text-anchor="start">ROM</text>
-<path d="M328 159L410 159" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M328 340L370 340L370 200L410 200" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M328 340L410 340" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M560 218L560 250" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M792 134L710 134" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
-<text x="751" y="126" font-size="13" fill="#b4c2d0" text-anchor="middle">headers</text>
-<path d="M792 175L751 175L751 290L710 290" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M710 330L792 330" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<rect width="1120" height="470" fill="#0d1826"/>
+<text x="28" y="42" font-size="26" fill="#eef4fa" text-anchor="start" font-weight="700">What changes in your makefile</text>
+<text x="28" y="70" font-size="15" fill="#b4c2d0" text-anchor="start">The C files usually stay as they are; some with complex numbers need a small change. The parts in blue are what's new.</text>
+<text x="200" y="116" font-size="18" fill="#eef4fa" text-anchor="start" font-weight="700">Before: CLib and FPA</text>
+<text x="610" y="116" font-size="18" fill="#eef4fa" text-anchor="start" font-weight="700">After: MWCCLib and VFP</text>
+<text x="28" y="162" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">Compile</text>
+<text x="28" y="182" font-size="14" fill="#b4c2d0" text-anchor="start">cc</text>
+<rect x="200" y="130" width="380" height="104" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
+<rect x="610" y="130" width="482" height="104" rx="8" fill="#1b2c5c" stroke="#86a4ff" stroke-width="2"/>
+<path d="M580 182L610 182" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="28" y="278" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">Link</text>
+<text x="28" y="298" font-size="14" fill="#b4c2d0" text-anchor="start">link</text>
+<rect x="200" y="246" width="380" height="62" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
+<rect x="610" y="246" width="482" height="62" rx="8" fill="#1b2c5c" stroke="#86a4ff" stroke-width="2"/>
+<path d="M580 277L610 277" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="28" y="352" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">A sum, a * b</text>
+<text x="28" y="372" font-size="14" fill="#b4c2d0" text-anchor="start">in the program</text>
+<rect x="200" y="320" width="380" height="104" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
+<rect x="610" y="320" width="482" height="104" rx="8" fill="#123b42" stroke="#39c6c0" stroke-width="2"/>
+<path d="M580 372L610 372" fill="none" stroke="#9fb0c1" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="216" y="160" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#eef4fa"><tspan>-c99 -apcs 3/32bit -Otime</tspan></text>
+<text x="216" y="184" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#eef4fa"><tspan>-IC:</tspan></text>
+<text x="626" y="160" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#eef4fa"><tspan>-c99 -apcs 3/32bit</tspan><tspan font-weight="700" fill="#86a4ff">/softfp</tspan><tspan> -Otime </tspan><tspan font-weight="700" fill="#86a4ff">-zpz0</tspan></text>
+<text x="626" y="184" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#eef4fa"><tspan font-weight="700" fill="#86a4ff">-jMWCCLib:,C:</tspan></text>
+<text x="626" y="212" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#eef4fa"><tspan font-weight="700" fill="#86a4ff">-DMWC_FPA</tspan></text>
+<text x="722" y="212" font-size="14" fill="#b4c2d0" text-anchor="start">only if you want CLib's own answers</text>
+<text x="216" y="282" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#eef4fa"><tspan>C:o.stubs</tspan></text>
+<text x="626" y="282" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#eef4fa"><tspan font-weight="700" fill="#86a4ff">MWCCLib:o.MWCCLib</tspan></text>
+<text x="216" y="350" font-size="15" fill="#eef4fa" text-anchor="start">An FPA instruction, MUFD</text>
+<text x="216" y="372" font-size="15" fill="#eef4fa" text-anchor="start">FPEmulator does it, on core 0 only</text>
+<text x="626" y="350" font-size="15" fill="#eef4fa" text-anchor="start">A call, _dmul, to one VFP instruction</text>
+<text x="626" y="372" font-size="15" fill="#eef4fa" text-anchor="start">On any core, with MWC</text>
+<rect x="216" y="388" width="120" height="26" rx="13" fill="#4a3411" stroke="#ffb547" stroke-width="2"/>
+<text x="276" y="406" font-size="14" fill="#eef4fa" text-anchor="middle" font-weight="700">Core 0 only</text>
+<rect x="626" y="388" width="108" height="26" rx="13" fill="#123b42" stroke="#39c6c0" stroke-width="2"/>
+<text x="680" y="406" font-size="14" fill="#eef4fa" text-anchor="middle" font-weight="700">Any core</text>
+<text x="28" y="452" font-size="15" fill="#b4c2d0" text-anchor="start">-zpz0 must come after any -O. Compile every file that uses float or double the same way, your own libraries too.</text>
 </svg>

@@ -57,19 +57,20 @@ Fast, or CLib's own answers
 
   It can be "#define MWC_FPA" before the headers instead. It's for the whole
   program, not a file: if any file has it (and includes one of the headers
-  above), all of the program gets CLib's answers. It adds 110 KB to 125 KB. A
+  above), all of the program gets CLib's answers. It adds about 110 KB. A
   program without it has none of that in it.
   With it, an error on a worker core makes the job fail (mwcj_poll gives -1).
+  In an item that core 0 does, it raises SIGFPE, which can end the program.
 
   Time in ns on a Pi 4 (ARMX6), with the number's load and store, which trap
   with FPA as well:
                CLib (FPA)      MWC_FPA         fast
-    multiply     286 (496)         8 (32)          8 (27)
-    sin         6256 (9460)     1030 (3510)       48 (210)
+    multiply     286 (515)         8 (32)          8 (27)
+    sin         6256 (9460)     1068 (3662)       48 (210)
     exp         5341 (8545)     1183 (3967)       26 (119)
     pow        13428 (21362)    2975 (9766)       74 (315)
-  Slower than CLib: sprintf's %g (fast, on the ARMX6), sqrtf with MWC_FPA, and
-  hypot with MWC_FPA on the ARMX6.
+  Slower than CLib: sprintf's %g (fast, on the ARMX6) and sqrtf with
+  MWC_FPA.
 
 CLib's mistakes, copied with -DMWC_FPA
   ** With -DMWC_FPA the answers below are WRONG ON PURPOSE. ** They are CLib
@@ -102,7 +103,9 @@ CLib's mistakes, copied with -DMWC_FPA
   Errors and infinities (right is C99's answer)
     sqrt (-1), log (-1), acos (2), asin (2)
                             NaN             -DBL_MAX
-    sin, cos, tan (1e10)    the answer      -DBL_MAX (sinf and so on: NaN)
+    sin, cos, tan (1e10)    the answer      -DBL_MAX (sinf and so on stop the
+                                            program, or give NaN after
+                                            feholdexcept)
     exp (1000)              infinity        DBL_MAX
     atan2 (2, infinity)     0               2
     atan2 (0, 0)            0               -DBL_MAX
@@ -206,6 +209,7 @@ What to know
     (a longjmp must be to a setjmp in the same job function's call). Don't use
     printf, files or malloc there. errno is one word for all the cores.
 
-Tested on an ARMX6 (C 5.97) and a Pi 4 (C 5.92), with MWC 1.27 and CLib 6.23.
+0.08 was built with C 5.97 and run on an ARMX6 and a Pi 4, with MWC 1.34 and
+CLib 6.23. 0.07 was also tested with C 5.92 on the Pi 4.
 The fast way also in RPCEmu as a StrongARM Risc PC with RISC OS 5.31 and
 FPEmulator. Not yet tested on a real Iyonix or a real StrongARM Risc PC.

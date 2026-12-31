@@ -35,11 +35,11 @@ What the programs do:
 
 Two large desktop programs were built with MWCCLib, and their answers compared with the ordinary build's: [every test and result](docs/REAL-PROGRAMS.md). Fireworkz needed only three lines of its makefiles changed.
 
-Fireworkz (221 C files) on an ARMX6, with a sheet that checks 157 formulas against SciPy. This is the `-DMWC_FPA` build: 155 are right, the same as the ordinary build. The fast build gets 156.
+Fireworkz (221 C files) on an ARMX6, with a sheet that checks 157 formulas against SciPy. This is the `-DMWC_FPA` build, with version 0.07: 155 are right, the same as the ordinary build. The fast build gets 156.
 
 ![Fireworkz on an ARMX6, with the maths test sheet](docs/images/fireworkz-maths-armx6.png)
 
-PipeDream 4 on an ARMX6, fast build, with its own Trig sheet:
+PipeDream 4 on an ARMX6, fast build with version 0.07, with its own Trig sheet:
 
 ![PipeDream 4 on an ARMX6, with its Trig sheet](docs/images/pipedream-trig-fast-armx6.png)
 
@@ -64,7 +64,7 @@ If your program must give exactly the answers it gave before, or relies on 1/0 s
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/sum-dark.svg">
-  <img src="docs/images/sum.svg" alt="Where a multiplication goes with CLib and with MWCCLib, on core 0 and on a worker core">
+  <img src="docs/images/sum.svg" alt="A multiplication with CLib traps to FPEmulator, on core 0 only; with MWCCLib it's one VFP instruction, on any core, and far quicker">
 </picture>
 
 The Shared C Library in the ROM isn't changed. MWCCLib is linked into your program, and answers only the floating-point calls:
