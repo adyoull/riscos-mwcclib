@@ -74,6 +74,8 @@
 <rect x="381.0" y="302" width="64.0" height="34" rx="4" fill="#dfe6fb" stroke="#1b3fb5" stroke-width="1.5"/>
 <text x="413.0" y="324" font-size="14" fill="#0e1b2e" text-anchor="middle" font-weight="700">13</text>
 <rect x="447.0" y="218" width="23.1" height="34" rx="3" fill="#51606f"/>
+<rect x="381.0" y="218" width="63.0" height="34" rx="4" fill="none" stroke="#98a4b1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="413.0" y="240" font-size="13" fill="#4b5a6b" text-anchor="middle">waits</text>
 <path d="M447.0 212L447.0 386" stroke="#51606f" stroke-width="2" stroke-dasharray="5 4"/>
 <text x="150" y="404" font-size="13" fill="#4b5a6b" text-anchor="start">mwcj_start</text>
 <text x="447.0" y="404" font-size="13" fill="#4b5a6b" text-anchor="middle">all done: mwcj_wait returns</text>
@@ -85,8 +87,8 @@
 <circle cx="578" cy="295" r="2.6" fill="#0e1b2e"/>
 <text x="588" y="300" font-size="15" fill="#0e1b2e" text-anchor="start">Core 0 joins in when the program calls mwcj_wait</text>
 <circle cx="578" cy="318" r="2.6" fill="#0e1b2e"/>
-<text x="588" y="323" font-size="15" fill="#0e1b2e" text-anchor="start">Whichever core is free takes the next item, so a slow one holds</text>
-<text x="588" y="343" font-size="15" fill="#0e1b2e" text-anchor="start">nothing up</text>
+<text x="588" y="323" font-size="15" fill="#0e1b2e" text-anchor="start">Whichever core is free takes the next item. When none are left, core</text>
+<text x="588" y="343" font-size="15" fill="#0e1b2e" text-anchor="start">0 waits for the last ones</text>
 <circle cx="578" cy="361" r="2.6" fill="#0e1b2e"/>
 <text x="588" y="366" font-size="15" fill="#0e1b2e" text-anchor="start">Each item writes its own place, w-&gt;part[i], so no lock is needed</text>
 <circle cx="578" cy="384" r="2.6" fill="#0e1b2e"/>

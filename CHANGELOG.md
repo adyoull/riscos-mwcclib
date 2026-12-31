@@ -17,6 +17,7 @@ Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
 - New: `docs/ACCURACY.md`, with the largest error found in each maths function, and `PROVENANCE.md`, with the version of every source.
 - Fireworkz's 311 functions, called 31,100 times with `-DMWC_FPA`, now give CLib's answers every time, to the last bit. With 0.07 it was 30,115.
 - The guide says what's shared between the cores, and that with `-DMWC_FPA` an error in an item that core 0 does can end the program.
+- New in the guide: how to pass data to a job, and how a desktop program sleeps until it's done, with an example (`examples/guide/4-cores/c/desk`).
 - Credited: about 1 KB of GCC's libgcc, which is in 0.07 too. Its licence is now `LICENSE-libgcc`.
 
 ## 0.07 (30 December 2026)

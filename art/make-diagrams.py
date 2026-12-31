@@ -217,9 +217,12 @@ def cores(t):
         c = min(range(4), key=lambda i: (free[i], i == 0, i)); item(n, free[c], ys[c], "off" if c == 0 else "blue"); free[c] += work[n]
     end = max(free); d.bar(round(x0 + end * k, 1), ys[0], .35 * k, 34, "line")
     xe = round(x0 + end * k, 1)
+    gap = x0 + free[0] * k                      # core 0 has nothing left to take
+    d.o.append(f'<rect x="{gap:.1f}" y="{ys[0]}" width="{(end-free[0])*k-3:.1f}" height="34" rx="4" fill="none" stroke="{t["offL"]}" stroke-width="1.5" stroke-dasharray="4 3"/>')
+    d.text(round(gap + (end - free[0]) * k / 2 - 1, 1), ys[0] + 22, "waits", 13, False, "soft", "middle")
     d.o.append(f'<path d="M{xe} 212L{xe} 386" stroke="{t["line"]}" stroke-width="2" stroke-dasharray="5 4"/>')
     d.text(x0, 404, "mwcj_start", 13, False, "soft"); d.text(xe, 404, "all done: mwcj_wait returns", 13, False, "soft", "middle")
-    d.box(560, 206, 532, 212, "off", "What happens", ["- mwcj_start gives the job to MWC, which runs a thread on each worker core", "- Core 0 joins in when the program calls mwcj_wait", "- Whichever core is free takes the next item, so a slow one holds nothing up", "- Each item writes its own place, w->part[i], so no lock is needed", "- At the end core 0 frees the job with mwcj_end, and adds the parts up"], 15)
+    d.box(560, 206, 532, 212, "off", "What happens", ["- mwcj_start gives the job to MWC, which runs a thread on each worker core", "- Core 0 joins in when the program calls mwcj_wait", "- Whichever core is free takes the next item. When none are left, core 0 waits for the last ones", "- Each item writes its own place, w->part[i], so no lock is needed", "- At the end core 0 frees the job with mwcj_end, and adds the parts up"], 15)
     d.para(28, 446, 1060, "With MWCCLib, sums and exp need nothing from core 0, so every core works on its own. With FPA the job would fail: the worker cores have no FPEmulator.", 15, False, "soft")
     return d
 

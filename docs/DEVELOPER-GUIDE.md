@@ -524,6 +524,38 @@ The answer was the same to the last bit on one core and on four. The CLib build 
       break;
 ```
 
+### Passing data and waking up
+
+**Data goes in and comes out through one pointer.** `mwcj_start` takes a pointer to a struct of yours, and passes it to your function with each item’s number. Put in it whatever the items need, and a place for each answer. The struct must still be there when the job ends, so make it `static` or get it from `malloc`. While the job runs:
+
+- don’t change what the items read;
+- don’t use the answers until `mwcj_wait` or `mwcj_poll` gives 0.
+
+**A desktop program can sleep until the job is done.** The job has a poll word, which the Wimp watches for you. It stays 0 while the job runs and becomes 1 when it’s finished. This is from `c.desk`, beside `c.cores`, where `swi` is a small function that calls a SWI:
+
+```c
+int *word = mwcj_pollword (job);
+int mask = word ? 1 << 22 : 0;          /* bit 22: r3 is a poll word */
+
+while (left > 0 && !quit)
+{
+  int soon = swi (OS_ReadMonotonicTime, 0, 0, 0, 0) + 100;
+  reason = swi (Wimp_PollIdle, mask, (int) block, soon, (int) word);
+  if (reason == 13) wakes++;            /* the poll word isn't 0: finished, or no MWC */
+  if (reason == 0) looks++;             /* once a second, in case the job failed */
+  if (reason == 13 || reason == 0) left = mwcj_poll (job, 5);
+  if ((reason == 17 || reason == 18) && block[4] == 0) quit = 1;
+}
+mwcj_end (job);                         /* nothing uses w now; the answers are all there if left is 0 */
+```
+
+- **Look once a second as well.** A job that fails doesn’t set the word.
+- **Without MWC,** the word is 1 from the start. The Wimp keeps coming back, and `mwcj_poll` does the work a little at a time.
+
+**You don’t wake the cores yourself.** `mwcj_start` starts the threads. At the end, the last item sets the poll word, which the Wimp looks at. If core 0 is waiting in `mwcj_wait` instead, MWC wakes it with its doorbell, an interrupt from one core to another.
+
+**For threads that stay running** and take work as it arrives, MWCJobs isn’t the right tool. Use MWC’s own threads, with `MWC_FutexWait` to sleep and `MWC_FutexWake` to wake: see [the MWC developer guide](https://github.com/adyoull/riscos-mwc/blob/main/docs/DEVELOPER-GUIDE.md#waiting-and-waking).
+
 ### Rules for the function
 
 - **Fine on a worker:** sums, the maths functions, `sprintf`, `sscanf`, `strtod`, `memcpy`, `strlen`, `setjmp` and `longjmp`.
