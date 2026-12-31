@@ -1,0 +1,7 @@
+core 0: right (0)
+another stack: right (0)
+another stack, with an old mark in it: right (0)
+worker cores: 3
+on them: right
+passed
+

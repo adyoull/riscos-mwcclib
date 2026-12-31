@@ -75,7 +75,7 @@ Each function was given 0, 1, the numbers just either side of 1, small whole num
 
 ## Where -DMWC_FPA isn't CLib to the last bit
 
-In this test, nowhere: all 509,600 answers were the same, even the bits inside a NaN. That's the C 5.97 build in the emulator, with version 0.08. A second test, `test/fpa-exact`, found the same for 120,000 complex answers, and for which of them stop the program.
+In this test, nowhere: all 509,600 answers were the same, even the bits inside a NaN. That's version 0.08, built with C 5.97, in the emulator, on the Pi 4 and on the ARMX6. A second test, `test/fpa-exact`, found the same there for 120,000 complex answers and their error flags. In the emulator, the same complex sums stopped the program.
 
 These few still differ:
 

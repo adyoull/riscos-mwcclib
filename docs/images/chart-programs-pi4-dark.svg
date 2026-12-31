@@ -23,31 +23,31 @@
 <text x="550.0" y="432.0" fill="#b4c2d0" text-anchor="middle" font-size="12">1,000 s</text>
 <text x="20.0" y="126.0" fill="#eef4fa" font-weight="600">Square roots</text>
 <text x="200.0" y="126.0" fill="#b4c2d0" font-size="12" text-anchor="end">one core</text>
-<line x1="284.8" x2="380.5" y1="122" y2="122" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
-<circle cx="380.5" cy="122.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<line x1="282.0" x2="379.1" y1="122" y2="122" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="379.1" cy="122.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
 <circle cx="284.8" cy="122.0" r="9" fill="#33598a" stroke="#0d1826"/>
-<circle cx="284.8" cy="122.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
-<text x="610.0" y="126.0" fill="#eef4fa" >2.95 s</text>
-<text x="710.0" y="126.0" fill="#eef4fa" >27× (0.11 s)</text>
-<text x="840.0" y="126.0" fill="#eef4fa" >27× (0.11 s)</text>
+<circle cx="282.0" cy="122.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="126.0" fill="#eef4fa" >2.81 s</text>
+<text x="710.0" y="126.0" fill="#eef4fa" >26× (0.11 s)</text>
+<text x="840.0" y="126.0" fill="#eef4fa" >28× (0.10 s)</text>
 <text x="20.0" y="160.0" fill="#eef4fa" font-weight="600">Area of exp(-x²)</text>
 <text x="200.0" y="160.0" fill="#b4c2d0" font-size="12" text-anchor="end">one core</text>
-<line x1="313.0" x2="441.7" y1="156" y2="156" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
-<circle cx="441.7" cy="156.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="395.8" cy="156.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<line x1="313.0" x2="441.4" y1="156" y2="156" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="441.4" cy="156.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="396.8" cy="156.0" r="6" fill="#33598a" stroke="#0d1826"/>
 <circle cx="313.0" cy="156.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
-<text x="610.0" y="160.0" fill="#eef4fa" >24.16 s</text>
-<text x="710.0" y="160.0" fill="#eef4fa" >4.8× (5.00 s)</text>
+<text x="610.0" y="160.0" fill="#eef4fa" >23.98 s</text>
+<text x="710.0" y="160.0" fill="#eef4fa" >4.6× (5.17 s)</text>
 <text x="840.0" y="160.0" fill="#eef4fa" >83× (0.29 s)</text>
 <text x="20.0" y="194.0" fill="#eef4fa" font-weight="600"></text>
 <text x="200.0" y="194.0" fill="#b4c2d0" font-size="12" text-anchor="end">4 cores</text>
-<line x1="271.6" x2="441.7" y1="190" y2="190" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
-<circle cx="441.7" cy="190.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="355.7" cy="190.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<line x1="271.6" x2="441.4" y1="190" y2="190" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="441.4" cy="190.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="356.0" cy="190.0" r="6" fill="#33598a" stroke="#0d1826"/>
 <circle cx="271.6" cy="190.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
-<text x="610.0" y="194.0" fill="#eef4fa" >24.16 s</text>
-<text x="710.0" y="194.0" fill="#eef4fa" >19× (1.26 s)</text>
-<text x="840.0" y="194.0" fill="#eef4fa" >345× (0.07 s)</text>
+<text x="610.0" y="194.0" fill="#eef4fa" >23.98 s</text>
+<text x="710.0" y="194.0" fill="#eef4fa" >19× (1.27 s)</text>
+<text x="840.0" y="194.0" fill="#eef4fa" >343× (0.07 s)</text>
 <text x="20.0" y="228.0" fill="#eef4fa" font-weight="600">Mandelbrot</text>
 <text x="200.0" y="228.0" fill="#b4c2d0" font-size="12" text-anchor="end">one core</text>
 <line x1="342.5" x2="421.1" y1="224" y2="224" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
@@ -68,38 +68,38 @@
 <text x="840.0" y="262.0" fill="#eef4fa" >44× (0.27 s)</text>
 <text x="20.0" y="296.0" fill="#eef4fa" font-weight="600">GenANN</text>
 <text x="200.0" y="296.0" fill="#b4c2d0" font-size="12" text-anchor="end">one core</text>
-<line x1="321.6" x2="414.6" y1="292" y2="292" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
-<circle cx="414.6" cy="292.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<line x1="321.6" x2="414.3" y1="292" y2="292" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="414.3" cy="292.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
 <circle cx="321.6" cy="292.0" r="9" fill="#33598a" stroke="#0d1826"/>
 <circle cx="321.6" cy="292.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
-<text x="610.0" y="296.0" fill="#eef4fa" >9.53 s</text>
+<text x="610.0" y="296.0" fill="#eef4fa" >9.42 s</text>
 <text x="710.0" y="296.0" fill="#eef4fa" >24× (0.39 s)</text>
 <text x="840.0" y="296.0" fill="#eef4fa" >24× (0.39 s)</text>
 <text x="20.0" y="330.0" fill="#eef4fa" font-weight="600"></text>
 <text x="200.0" y="330.0" fill="#b4c2d0" font-size="12" text-anchor="end">3 workers</text>
-<line x1="287.3" x2="414.6" y1="326" y2="326" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
-<circle cx="414.6" cy="326.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="287.3" cy="326.0" r="9" fill="#33598a" stroke="#0d1826"/>
-<circle cx="289.6" cy="326.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
-<text x="610.0" y="330.0" fill="#eef4fa" >9.53 s</text>
-<text x="710.0" y="330.0" fill="#eef4fa" >79× (0.12 s)</text>
-<text x="840.0" y="330.0" fill="#eef4fa" >73× (0.13 s)</text>
+<line x1="287.3" x2="414.3" y1="326" y2="326" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="414.3" cy="326.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="289.6" cy="326.0" r="9" fill="#33598a" stroke="#0d1826"/>
+<circle cx="287.3" cy="326.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="330.0" fill="#eef4fa" >9.42 s</text>
+<text x="710.0" y="330.0" fill="#eef4fa" >72× (0.13 s)</text>
+<text x="840.0" y="330.0" fill="#eef4fa" >79× (0.12 s)</text>
 <text x="20.0" y="364.0" fill="#eef4fa" font-weight="600">smallpt</text>
 <text x="200.0" y="364.0" fill="#b4c2d0" font-size="12" text-anchor="end">one core</text>
-<line x1="391.4" x2="496.0" y1="360" y2="360" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
-<circle cx="496.0" cy="360.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="413.7" cy="360.0" r="6" fill="#33598a" stroke="#0d1826"/>
-<circle cx="391.4" cy="360.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
-<text x="610.0" y="364.0" fill="#eef4fa" >156.55 s</text>
-<text x="710.0" y="364.0" fill="#eef4fa" >17× (9.25 s)</text>
-<text x="840.0" y="364.0" fill="#eef4fa" >36× (4.29 s)</text>
+<line x1="391.1" x2="495.8" y1="360" y2="360" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="495.8" cy="360.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="412.9" cy="360.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="391.1" cy="360.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="364.0" fill="#eef4fa" >155.16 s</text>
+<text x="710.0" y="364.0" fill="#eef4fa" >17× (9.00 s)</text>
+<text x="840.0" y="364.0" fill="#eef4fa" >37× (4.25 s)</text>
 <text x="20.0" y="398.0" fill="#eef4fa" font-weight="600"></text>
 <text x="200.0" y="398.0" fill="#b4c2d0" font-size="12" text-anchor="end">4 cores</text>
-<line x1="351.0" x2="496.0" y1="394" y2="394" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
-<circle cx="496.0" cy="394.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="372.9" cy="394.0" r="6" fill="#33598a" stroke="#0d1826"/>
-<circle cx="351.0" cy="394.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
-<text x="610.0" y="398.0" fill="#eef4fa" >156.55 s</text>
-<text x="710.0" y="398.0" fill="#eef4fa" >69× (2.27 s)</text>
-<text x="840.0" y="398.0" fill="#eef4fa" >146× (1.07 s)</text>
+<line x1="351.8" x2="495.8" y1="394" y2="394" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<circle cx="495.8" cy="394.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
+<circle cx="373.7" cy="394.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="351.8" cy="394.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<text x="610.0" y="398.0" fill="#eef4fa" >155.16 s</text>
+<text x="710.0" y="398.0" fill="#eef4fa" >66× (2.34 s)</text>
+<text x="840.0" y="398.0" fill="#eef4fa" >141× (1.10 s)</text>
 </svg>

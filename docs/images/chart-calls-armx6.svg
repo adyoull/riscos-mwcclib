@@ -22,13 +22,13 @@
 <line x1="550.0" x2="550.0" y1="100" y2="516" stroke="#4b5a6b" opacity=".3"/>
 <text x="550.0" y="534.0" fill="#4b5a6b" text-anchor="middle" font-size="12">100,000 ns</text>
 <text x="20.0" y="126.0" fill="#0e1b2e" font-weight="600">a * b</text>
-<line x1="311.3" x2="395.6" y1="122" y2="122" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
-<circle cx="395.6" cy="122.0" r="6" fill="#8a95a1" stroke="#ffffff"/>
+<line x1="311.3" x2="396.7" y1="122" y2="122" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
+<circle cx="396.7" cy="122.0" r="6" fill="#8a95a1" stroke="#ffffff"/>
 <circle cx="315.9" cy="122.0" r="9" fill="#9cc0ea" stroke="#ffffff"/>
 <circle cx="311.3" cy="122.0" r="6" fill="#2f6fbf" stroke="#ffffff"/>
-<text x="610.0" y="126.0" fill="#0e1b2e" >496 ns</text>
-<text x="710.0" y="126.0" fill="#0e1b2e" >15× (32 ns)</text>
-<text x="840.0" y="126.0" fill="#0e1b2e" >18× (27 ns)</text>
+<text x="610.0" y="126.0" fill="#0e1b2e" >515 ns</text>
+<text x="710.0" y="126.0" fill="#0e1b2e" >16× (32 ns)</text>
+<text x="840.0" y="126.0" fill="#0e1b2e" >19× (27 ns)</text>
 <text x="20.0" y="160.0" fill="#0e1b2e" font-weight="600">a + b</text>
 <line x1="311.3" x2="397.7" y1="156" y2="156" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
 <circle cx="397.7" cy="156.0" r="6" fill="#8a95a1" stroke="#ffffff"/>
@@ -38,13 +38,13 @@
 <text x="710.0" y="160.0" fill="#0e1b2e" >18× (30 ns)</text>
 <text x="840.0" y="160.0" fill="#0e1b2e" >19× (27 ns)</text>
 <text x="20.0" y="194.0" fill="#0e1b2e" font-weight="600">a / b</text>
-<line x1="319.0" x2="407.4" y1="190" y2="190" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
+<line x1="320.0" x2="407.4" y1="190" y2="190" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
 <circle cx="407.4" cy="190.0" r="6" fill="#8a95a1" stroke="#ffffff"/>
 <circle cx="331.5" cy="190.0" r="6" fill="#9cc0ea" stroke="#ffffff"/>
-<circle cx="319.0" cy="190.0" r="6" fill="#2f6fbf" stroke="#ffffff"/>
+<circle cx="320.0" cy="190.0" r="6" fill="#2f6fbf" stroke="#ffffff"/>
 <text x="610.0" y="194.0" fill="#0e1b2e" >744 ns</text>
 <text x="710.0" y="194.0" fill="#0e1b2e" >14× (55 ns)</text>
-<text x="840.0" y="194.0" fill="#0e1b2e" >21× (36 ns)</text>
+<text x="840.0" y="194.0" fill="#0e1b2e" >20× (37 ns)</text>
 <text x="20.0" y="228.0" fill="#0e1b2e" font-weight="600">sqrt</text>
 <line x1="324.4" x2="422.7" y1="224" y2="224" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
 <circle cx="422.7" cy="224.0" r="6" fill="#8a95a1" stroke="#ffffff"/>
@@ -72,10 +72,10 @@
 <text x="20.0" y="330.0" fill="#0e1b2e" font-weight="600">sin</text>
 <line x1="370.6" x2="481.4" y1="326" y2="326" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
 <circle cx="481.4" cy="326.0" r="6" fill="#8a95a1" stroke="#ffffff"/>
-<circle cx="452.5" cy="326.0" r="6" fill="#9cc0ea" stroke="#ffffff"/>
+<circle cx="453.8" cy="326.0" r="6" fill="#9cc0ea" stroke="#ffffff"/>
 <circle cx="370.6" cy="326.0" r="6" fill="#2f6fbf" stroke="#ffffff"/>
 <text x="610.0" y="330.0" fill="#0e1b2e" >9,460 ns</text>
-<text x="710.0" y="330.0" fill="#0e1b2e" >2.7× (3,510 ns)</text>
+<text x="710.0" y="330.0" fill="#0e1b2e" >2.6× (3,662 ns)</text>
 <text x="840.0" y="330.0" fill="#0e1b2e" >45× (210 ns)</text>
 <text x="20.0" y="364.0" fill="#0e1b2e" font-weight="600">atan2</text>
 <line x1="378.6" x2="492.9" y1="360" y2="360" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
@@ -110,11 +110,11 @@
 <text x="710.0" y="466.0" fill="#0e1b2e" >1.5× (3,357 ns)</text>
 <text x="840.0" y="466.0" fill="#0e1b2e" >3.9× (1,259 ns)</text>
 <text x="20.0" y="500.0" fill="#0e1b2e" font-weight="600">sprintf %g</text>
-<line x1="441.0" x2="472.7" y1="496" y2="496" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
+<line x1="442.0" x2="472.7" y1="496" y2="496" stroke="#4b5a6b" stroke-width="2" opacity=".5"/>
 <circle cx="465.6" cy="496.0" r="6" fill="#8a95a1" stroke="#ffffff"/>
-<circle cx="441.0" cy="496.0" r="6" fill="#9cc0ea" stroke="#ffffff"/>
+<circle cx="442.0" cy="496.0" r="6" fill="#9cc0ea" stroke="#ffffff"/>
 <circle cx="472.7" cy="496.0" r="6" fill="#2f6fbf" stroke="#ffffff"/>
 <text x="610.0" y="500.0" fill="#0e1b2e" >5,493 ns</text>
-<text x="710.0" y="500.0" fill="#0e1b2e" >2.3× (2,365 ns)</text>
+<text x="710.0" y="500.0" fill="#0e1b2e" >2.3× (2,441 ns)</text>
 <text x="840.0" y="500.0" fill="#0e1b2e" >0.8× (7,019 ns)</text>
 </svg>

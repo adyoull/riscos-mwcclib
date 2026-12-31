@@ -201,13 +201,13 @@ fmod       double CLib      ordinary 0         whole 0         refused 0    not 
 fmod       double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 76   edges 1121 of 1369  e.g. (0.0, 0.0) gave -1.7976931348623157e+308, not nan
 fmod       double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
 fmod       float  CLib      ordinary 0         whole 0         refused 0    not exact 241  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 0.0, not 1.401298464324817e-45
-fmod       float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 241  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 2.278090913452855e-41, not 1.401298464324817e-45
+fmod       float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 241  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 0.0, not 1.401298464324817e-45
 fmod       float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
 remainder  double CLib      ordinary 0         whole 0         refused 0    not exact 66   edges 1265 of 1369  e.g. (5e-324, 0.9999999999999999) gave 3.25959773450175e-310, not 5e-324
 remainder  double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 66   edges 1265 of 1369  e.g. (5e-324, 0.9999999999999999) gave 3.25959773450175e-310, not 5e-324
 remainder  double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
 remainder  float  CLib      ordinary 0         whole 0         refused 0    not exact 220  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 0.0, not 1.401298464324817e-45
-remainder  float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 220  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 2.278090913452855e-41, not 1.401298464324817e-45
+remainder  float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 220  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 0.0, not 1.401298464324817e-45
 remainder  float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
 fdim       double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
 fdim       double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
@@ -239,9 +239,7 @@ fdim       float  Fast      ordinary 0         whole 0         refused 0    not 
 /          float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
 /          float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
 /          float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
--DMWC_FPA differs from CLib: fmod float, 345 answers, first operand up to 1.17549e-38
--DMWC_FPA differs from CLib: remainder float, 324 answers, first operand up to 1.17549e-38
--DMWC_FPA and CLib: 509600 answers, 508931 the same
+-DMWC_FPA and CLib: 509600 answers, 509600 the same
 CLib: edges right 28151 of 29600
 -DMWC_FPA: edges right 28151 of 29600
 Fast: edges right 29600 of 29600

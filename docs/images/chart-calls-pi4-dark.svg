@@ -32,10 +32,10 @@
 <text x="20.0" y="160.0" fill="#eef4fa" font-weight="600">a + b</text>
 <line x1="274.4" x2="380.5" y1="156" y2="156" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
 <circle cx="380.5" cy="156.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="275.5" cy="156.0" r="9" fill="#33598a" stroke="#0d1826"/>
+<circle cx="274.4" cy="156.0" r="9" fill="#33598a" stroke="#0d1826"/>
 <circle cx="274.4" cy="156.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
 <text x="610.0" y="160.0" fill="#eef4fa" >296 ns</text>
-<text x="710.0" y="160.0" fill="#eef4fa" >37× (8 ns)</text>
+<text x="710.0" y="160.0" fill="#eef4fa" >38× (8 ns)</text>
 <text x="840.0" y="160.0" fill="#eef4fa" >38× (8 ns)</text>
 <text x="20.0" y="194.0" fill="#eef4fa" font-weight="600">a / b</text>
 <line x1="278.6" x2="387.2" y1="190" y2="190" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
@@ -72,10 +72,10 @@
 <text x="20.0" y="330.0" fill="#eef4fa" font-weight="600">sin</text>
 <line x1="327.5" x2="469.4" y1="326" y2="326" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
 <circle cx="469.4" cy="326.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="416.9" cy="326.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="417.9" cy="326.0" r="6" fill="#33598a" stroke="#0d1826"/>
 <circle cx="327.5" cy="326.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
 <text x="610.0" y="330.0" fill="#eef4fa" >6,256 ns</text>
-<text x="710.0" y="330.0" fill="#eef4fa" >6.1× (1,030 ns)</text>
+<text x="710.0" y="330.0" fill="#eef4fa" >5.9× (1,068 ns)</text>
 <text x="840.0" y="330.0" fill="#eef4fa" >131× (48 ns)</text>
 <text x="20.0" y="364.0" fill="#eef4fa" font-weight="600">atan2</text>
 <line x1="346.9" x2="478.4" y1="360" y2="360" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
@@ -102,19 +102,19 @@
 <text x="710.0" y="432.0" fill="#eef4fa" >5.7× (3,967 ns)</text>
 <text x="840.0" y="432.0" fill="#eef4fa" >653× (35 ns)</text>
 <text x="20.0" y="466.0" fill="#eef4fa" font-weight="600">strtod</text>
-<line x1="388.7" x2="452.5" y1="462" y2="462" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<line x1="388.0" x2="452.5" y1="462" y2="462" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
 <circle cx="452.5" cy="462.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
 <circle cx="418.9" cy="462.0" r="6" fill="#33598a" stroke="#0d1826"/>
-<circle cx="388.7" cy="462.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
+<circle cx="388.0" cy="462.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
 <text x="610.0" y="466.0" fill="#eef4fa" >3,510 ns</text>
 <text x="710.0" y="466.0" fill="#eef4fa" >3.2× (1,106 ns)</text>
-<text x="840.0" y="466.0" fill="#eef4fa" >9.0× (391 ns)</text>
+<text x="840.0" y="466.0" fill="#eef4fa" >9.2× (382 ns)</text>
 <text x="20.0" y="500.0" fill="#eef4fa" font-weight="600">sprintf %g</text>
-<line x1="408.1" x2="455.0" y1="496" y2="496" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
+<line x1="408.8" x2="455.0" y1="496" y2="496" stroke="#b4c2d0" stroke-width="2" opacity=".5"/>
 <circle cx="455.0" cy="496.0" r="6" fill="#7f8b98" stroke="#0d1826"/>
-<circle cx="408.1" cy="496.0" r="6" fill="#33598a" stroke="#0d1826"/>
+<circle cx="408.8" cy="496.0" r="6" fill="#33598a" stroke="#0d1826"/>
 <circle cx="441.0" cy="496.0" r="6" fill="#6aa9f4" stroke="#0d1826"/>
 <text x="610.0" y="500.0" fill="#eef4fa" >3,815 ns</text>
-<text x="710.0" y="500.0" fill="#eef4fa" >5.0× (763 ns)</text>
+<text x="710.0" y="500.0" fill="#eef4fa" >4.9× (782 ns)</text>
 <text x="840.0" y="500.0" fill="#eef4fa" >1.6× (2,365 ns)</text>
 </svg>

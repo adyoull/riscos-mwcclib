@@ -180,7 +180,7 @@ Its headers are CLib’s own with a small block added for `/softfp`. A program b
 
 The four charts read the same way. Each dot is a time, and further left is quicker. CLib (FPA) is the ordinary build; `-DMWC_FPA` and Fast are the two builds with MWCCLib. The columns give the same times, with how many times quicker than CLib each one was. Where `-DMWC_FPA` and Fast took nearly the same time, `-DMWC_FPA` is the ring round the Fast dot.
 
-**The two machines ran at different clock speeds:** the Pi 4 at 1800 MHz and the ARMX6 at 852 MHz, read that evening after the runs. That’s one reason why the ARMX6’s times are longer. The other is its older processor, a Cortex-A9 against the Pi 4’s Cortex-A72. Compare the builds on one machine, not one machine with the other.
+**The two machines ran at different clock speeds:** the Pi 4 at 1800 MHz and the ARMX6 at 852 MHz, the ARMX6’s read before and after the runs, and the Pi 4’s on the evening before. That’s one reason why the ARMX6’s times are longer. The other is its older processor, a Cortex-A9 against the Pi 4’s Cortex-A72. Compare the builds on one machine, not one machine with the other.
 
 ### Whole programs
 
@@ -197,14 +197,14 @@ This is what each program does in the charts:
   <img src="images/chart-programs-pi4.svg" alt="On a Pi 4 the fast build runs 15 to 83 times quicker than CLib on one core">
 </picture>
 
-*Timed on a Pi 4, 30 December 2026.*
+*Timed on a Pi 4, 31 December 2026.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/chart-programs-armx6-dark.svg">
   <img src="images/chart-programs-armx6.svg" alt="On an ARMX6 the fast build runs 13 to 47 times quicker than CLib on one core">
 </picture>
 
-*Timed on an ARMX6, 30 December 2026.*
+*Timed on an ARMX6, 31 December 2026.*
 
 - “One core” is core 0. “4 cores” is core 0 and MWC’s three workers; “3 workers” leaves core 0 out.
 - CLib’s time is always for one core, in the rows for more cores too, because FPA can’t run on the others.
@@ -222,23 +222,23 @@ How much you gain depends on what the program does. Programs full of `exp`, `sin
   <img src="images/chart-calls-pi4.svg" alt="On a Pi 4 the fast build runs sin 131 times quicker than CLib">
 </picture>
 
-*Timed on one core of a Pi 4, 30 December 2026. Each time includes fetching the numbers from memory and storing the answer.*
+*Timed on one core of a Pi 4, 31 December 2026. Each time includes fetching the numbers from memory and storing the answer.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/chart-calls-armx6-dark.svg">
   <img src="images/chart-calls-armx6.svg" alt="On an ARMX6 the fast build runs sin 45 times quicker than CLib">
 </picture>
 
-*Timed on one core of an ARMX6, 30 December 2026. Each time includes fetching the numbers from memory and storing the answer.*
+*Timed on one core of an ARMX6, 31 December 2026. Each time includes fetching the numbers from memory and storing the answer.*
 
 A few calls aren’t quicker than CLib’s:
 
 - **`sprintf` with `%g`** is slower in the fast build on the ARMX6, because it works out every digit exactly.
 - **`sqrtf`** is slower with `-DMWC_FPA`, on both machines.
-- **`hypot`** is slower with `-DMWC_FPA` on the ARMX6.
+- **`csqrt` and dividing complex numbers** take about as long as CLib’s with `-DMWC_FPA` on the ARMX6.
 - **`sprintf` with `%d`** takes the same time on the ARMX6, and is no slower on the Pi 4.
 
-Only `sprintf` with `%g` is in the charts. The times for the others are in [Real programs built with MWCCLib](REAL-PROGRAMS.md#single-functions). To time them yourself, use `speed` in the `test` folder.
+Only `sprintf` with `%g` is in the charts. The times for `sqrtf` and `sprintf` are in [Real programs built with MWCCLib](REAL-PROGRAMS.md#single-functions). To time them yourself, use `speed` in the `test` folder.
 
 ## The worked examples
 
@@ -298,9 +298,9 @@ Only the time changes. This is on one core:
 
 | Build | Pi 4 | ARMX6 |
 | --- | --- | --- |
-| CLib (FPA) | 2.95 s | 5.28 s |
-| -DMWC_FPA | 0.11 s | 0.40 s |
-| Fast | 0.11 s | 0.36 s |
+| CLib (FPA) | 2.81 s | 5.25 s |
+| -DMWC_FPA | 0.11 s | 0.39 s |
+| Fast | 0.10 s | 0.37 s |
 
 ## Worked example 2: a makefile project with its own library
 
@@ -502,9 +502,9 @@ link -aif -o cores o.cores o.mwcjobs MWCCLib:o.MWCCLib
 
 | Build | Pi 4, core 0 | Pi 4, 4 cores | ARMX6, core 0 | ARMX6, 4 cores |
 | --- | --- | --- | --- | --- |
-| CLib (FPA) | 24.16 s | “The job failed” | 40.65 s | “The job failed” |
-| -DMWC_FPA | 5.00 s | 1.26 s | 16.63 s | 4.15 s |
-| Fast | 0.29 s | 0.07 s | 0.87 s | 0.21 s |
+| CLib (FPA) | 23.98 s | “The job failed” | 40.59 s | “The job failed” |
+| -DMWC_FPA | 5.17 s | 1.27 s | 16.83 s | 4.20 s |
+| Fast | 0.29 s | 0.07 s | 0.86 s | 0.21 s |
 
 The answer was the same to the last bit on one core and on four. The CLib build prints “The job failed” when it tries the other cores, because there’s no FPEmulator there. Without MWC, the MWCCLib program still works, and does every strip on core 0.
 

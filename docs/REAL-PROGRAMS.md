@@ -9,7 +9,7 @@ Here, **CLib (FPA)** means the ordinary build: linked with `C:o.stubs`, so its m
 | --- | --- | --- | --- |
 | [Fireworkz](#fireworkz) | A document processor and spreadsheet, 221 C files | Pi 4 and ARMX6 | With `-DMWC_FPA`, CLib’s answers, except in some complex functions (version 0.07; 0.08 is closer). Three makefile lines changed |
 | [PipeDream 4](#pipedream-4) | A spreadsheet | ARMX6 | With `-DMWC_FPA`, the same saved files as CLib’s, apart from the clock and random numbers |
-| [smallpt](#smallpt-on-every-core) | A ray tracer | Pi 4 and ARMX6 | The same picture. On a Pi 4, 36 times quicker, or 146 times on four cores |
+| [smallpt](#smallpt-on-every-core) | A ray tracer | Pi 4 and ARMX6 | The same picture. On a Pi 4, 37 times quicker, or 141 times on four cores |
 | [GenANN](#genann) | A neural network library | Pi 4 and ARMX6 | All 521,556 of its own tests pass. On a Pi 4, 24 times quicker |
 | [Lua 5.4.7](#lua-cjson-and-zlib) | A programming language | Pi 4, ARMX6 and an emulator | 25 of its 30 test files pass, the same 25 as with CLib |
 | [cJSON and zlib](#lua-cjson-and-zlib) | Libraries for JSON and compression | An emulator only | With `-DMWC_FPA`, the same bytes as with CLib |
@@ -195,19 +195,19 @@ The Misc sheet was left out because its `ALERT` and `INPUT` cells wait for a per
 
 ## smallpt, on every core
 
-smallpt, a small ray tracer, drew the same picture 146 times quicker on a Pi 4 and 80 times quicker on an ARMX6 with MWCCLib and MWC than with CLib. It is [c-smallpt](https://github.com/matt77hias/c-smallpt), drawn here at 256 by 192 with 4 samples a pixel.
+smallpt, a small ray tracer, drew the same picture 141 times quicker on a Pi 4 and 81 times quicker on an ARMX6 with MWCCLib and MWC than with CLib. It is [c-smallpt](https://github.com/matt77hias/c-smallpt), drawn here at 256 by 192 with 4 samples a pixel.
 
 | Build, 4 samples a pixel | Cores | Pi 4 | ARMX6 |
 | --- | --- | --- | --- |
-| CLib (FPA) | 1 | 156.55 s | 271.34 s |
-| -DMWC_FPA | 1 | 9.25 s | 29.62 s |
-| Fast | 1 | 4.29 s | 13.46 s |
-| -DMWC_FPA, with MWC | 4 | 2.27 s | 7.62 s |
-| Fast, with MWC | 4 | 1.07 s | 3.38 s |
+| CLib (FPA) | 1 | 155.16 s | 272.09 s |
+| -DMWC_FPA | 1 | 9.00 s | 29.74 s |
+| Fast | 1 | 4.25 s | 13.50 s |
+| -DMWC_FPA, with MWC | 4 | 2.34 s | 7.80 s |
+| Fast, with MWC | 4 | 1.10 s | 3.38 s |
 
-All ten pictures are the same, byte for byte, CLib’s included. The table is from the last run on each machine. The ARMX6’s times vary: over four runs that day, the fast build took from 12.65 s to 14.20 s on one core. The first and quickest was probably at a higher clock speed.
+All ten pictures are the same, byte for byte, CLib’s included. The table is from the last run on each machine. The ARMX6’s times vary: over four runs on 30 December, the fast build took from 12.65 s to 14.20 s on one core. The first and quickest was probably at a higher clock speed.
 
-All the times above are for 4 samples a pixel, which makes a grainy picture. The one below was drawn with 200 samples a pixel, which is 50 times the work. The fast build with MWC, on four cores, took 52.90 s to draw it on the Pi 4 and 167.48 s on the ARMX6. Both machines drew exactly the same picture.
+All the times above are for 4 samples a pixel, which makes a grainy picture. The one below was drawn with 200 samples a pixel, which is 50 times the work. The fast build with MWC, on four cores, took 54.50 s to draw it on the Pi 4 and 167.60 s on the ARMX6. Both machines drew exactly the same picture.
 
 The CLib build wasn’t run at 200 samples, because it would take hours. Going by the table, it would need about 2 hours 10 minutes on the Pi 4 and 3 hours 45 minutes on the ARMX6.
 
@@ -254,7 +254,7 @@ The same program still runs without MWC; core 0 then does all the rows.
 - No two rows may write to the same memory
 - Stay within the thread’s stack, 16 KB by default, of which 15 KB is yours
 
-MWCCLib’s own test on the worker cores passes on the ARMX6 in both builds: 64 of 64 groups of answers are the same as on core 0.
+MWCCLib’s own test on the worker cores passes on the Pi 4 and the ARMX6 in both builds: 64 of 64 groups of answers are the same as on core 0.
 
 cc has no nameless structs, so `Vector3` lost its `raw[3]` view in every build, CLib’s included.
 
@@ -289,48 +289,47 @@ The Pi 4 ran at 1800 MHz and the ARMX6 at 852 MHz.
 | Program | Machine | CLib (FPA) | -DMWC_FPA | Fast | -DMWC_FPA, with MWC | Fast, with MWC |
 | --- | --- | --- | --- | --- | --- | --- |
 | Mandelbrot, 640 by 480, 3 workers | Pi 4 | 11.91 s | 0.88 s | 0.80 s | 0.30 s | 0.27 s |
-| Mandelbrot, 640 by 480, 3 workers | ARMX6 | 25.99 s | 2.62 s | 2.06 s | 0.86 s | 0.67 s |
-| GenANN, 12 networks, 100 loops, 3 workers | Pi 4 | 9.53 s | 0.39 s | 0.39 s | 0.12 s | 0.13 s |
-| GenANN, 12 networks, 100 loops, 3 workers | ARMX6 | 17.97 s | 1.31 s | 1.03 s | 0.43 s | 0.35 s |
-| smallpt, 4 cores | Pi 4 | 156.55 s | 9.25 s | 4.29 s | 2.27 s | 1.07 s |
-| smallpt, 4 cores | ARMX6 | 271.34 s | 29.62 s | 13.46 s | 7.62 s | 3.38 s |
+| Mandelbrot, 640 by 480, 3 workers | ARMX6 | 26.06 s | 2.65 s | 2.06 s | 0.86 s | 0.67 s |
+| GenANN, 12 networks, 100 loops, 3 workers | Pi 4 | 9.42 s | 0.39 s | 0.39 s | 0.13 s | 0.12 s |
+| GenANN, 12 networks, 100 loops, 3 workers | ARMX6 | 18.00 s | 1.37 s | 1.04 s | 0.46 s | 0.34 s |
+| smallpt, 4 cores | Pi 4 | 155.16 s | 9.00 s | 4.25 s | 2.34 s | 1.10 s |
+| smallpt, 4 cores | ARMX6 | 272.09 s | 29.74 s | 13.50 s | 7.80 s | 3.38 s |
 
 The first three times in each row are on core 0 alone. The number of workers or cores is for the two “with MWC” columns.
 
-Mandelbrot is a short test program of our own, in `test/mandel.c`. All the MWCCLib programs here were built with the final library, and everything was timed on 30 December. “4 cores” is core 0 and MWC’s three workers; “3 workers” leaves core 0 out. With CLib, Mandelbrot can’t run on the workers: the job fails.
+Mandelbrot is a short test program of our own, in `test/mandel.c`. All the MWCCLib programs here were built with version 0.08, and everything was timed on 31 December. “4 cores” is core 0 and MWC’s three workers; “3 workers” leaves core 0 out. With CLib, Mandelbrot can’t run on the workers: the job fails.
 
 ### Single functions
 
-The fast build’s maths functions are about 75 times quicker than CLib’s on a Pi 4 and 31 times on an ARMX6, as a geometric mean over 63 functions. Both machines ran the same test programs on 30 December, with the final library.
+The fast build’s maths functions are about 75 times quicker than CLib’s on a Pi 4 and 31 times on an ARMX6, as a geometric mean over 63 functions. Both machines ran the same test programs on 31 December, with version 0.08.
 
 | Times quicker than CLib (FPA) | Pi 4, -DMWC_FPA | Pi 4, Fast | ARMX6, -DMWC_FPA | ARMX6, Fast |
 | --- | --- | --- | --- | --- |
 | Sums and conversions (11) | 35× | 39× | 14× | 16× |
-| Maths functions (63) | 9.0× | 75× | 4.4× | 31× |
-| printf, scanf, strtod (5) | 3.1× | 3.0× | 1.6× | 1.6× |
+| Maths functions (63) | 9.3× | 75× | 4.5× | 31× |
+| printf, scanf, strtod (5) | 3.0× | 3.0× | 1.6× | 1.6× |
 
 Each time below is for a whole line such as `vd = x + y`, with its load and store. The load and store are included because with FPA they trap as well.
 
 | Function | Pi 4, CLib (FPA) | Pi 4, -DMWC_FPA | Pi 4, Fast | ARMX6, CLib (FPA) | ARMX6, -DMWC_FPA | ARMX6, Fast |
 | --- | --- | --- | --- | --- | --- | --- |
 | add | 296 ns | 8 ns | 8 ns | 534 ns | 30 ns | 27 ns |
-| multiply | 286 ns | 8 ns | 8 ns | 496 ns | 32 ns | 27 ns |
-| divide | 372 ns | 9 ns | 9 ns | 744 ns | 55 ns | 36 ns |
+| multiply | 286 ns | 8 ns | 8 ns | 515 ns | 32 ns | 27 ns |
+| divide | 372 ns | 9 ns | 9 ns | 744 ns | 55 ns | 37 ns |
 | sqrt | 839 ns | 17 ns | 17 ns | 1,259 ns | 43 ns | 69 ns |
-| sin | 6,256 ns | 1,030 ns | 48 ns | 9,460 ns | 3,510 ns | 210 ns |
+| sin | 6,256 ns | 1,068 ns | 48 ns | 9,460 ns | 3,662 ns | 210 ns |
 | exp | 5,341 ns | 1,183 ns | 26 ns | 8,545 ns | 3,967 ns | 119 ns |
 | log | 6,104 ns | 1,755 ns | 30 ns | 9,766 ns | 5,798 ns | 134 ns |
 | pow | 13,428 ns | 2,975 ns | 74 ns | 21,362 ns | 9,766 ns | 315 ns |
 | atan2 | 8,545 ns | 2,060 ns | 93 ns | 14,038 ns | 6,561 ns | 277 ns |
-| tgamma | 32,959 ns | 5,493 ns | 219 ns | 53,711 ns | 18,311 ns | 954 ns |
-| hypot | 1,755 ns | 1,564 ns | 52 ns | 2,976 ns | 4,272 ns | 200 ns |
-| sqrtf | 362 ns | 1,144 ns | 22 ns | 725 ns | 3,052 ns | 62 ns |
-| strtod | 3,510 ns | 1,106 ns | 391 ns | 4,883 ns | 3,357 ns | 1,259 ns |
-| sprintf %g | 3,815 ns | 763 ns | 2,365 ns | 5,493 ns | 2,365 ns | 7,019 ns |
-| sprintf %d | 219 ns or less | 157 ns | 176 ns | 820 ns | 820 ns | 820 ns |
+| tgamma | 31,738 ns | 5,493 ns | 219 ns | 53,711 ns | 18,311 ns | 954 ns |
+| hypot | 1,755 ns | 916 ns | 52 ns | 2,976 ns | 2,747 ns | 200 ns |
+| sqrtf | 362 ns | 515 ns | 22 ns | 725 ns | 1,526 ns | 62 ns |
+| strtod | 3,510 ns | 1,106 ns | 382 ns | 4,883 ns | 3,357 ns | 1,259 ns |
+| sprintf %g | 3,815 ns | 782 ns | 2,365 ns | 5,493 ns | 2,441 ns | 7,019 ns |
+| sprintf %d | 219 ns or less | 172 ns | 172 ns | 820 ns | 820 ns | 820 ns |
 
-MWCCLib is slower than CLib in three of these:
+MWCCLib is slower than CLib in two of these:
 
 - `sprintf` with `%g` in the fast build on the ARMX6, because it works out every digit exactly
 - `sqrtf` with `-DMWC_FPA`, on both machines
-- `hypot` with `-DMWC_FPA` on the ARMX6
