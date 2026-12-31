@@ -1,0 +1,12 @@
+GENANN TEST SUITE
+	basic         pass: 7   fail: 0     50ms
+	xor           pass: 5   fail: 0     50ms
+	backprop      pass: 1   fail: 0     40ms
+	train and     pass: 4   fail: 0     50ms
+	train or      pass: 4   fail: 0     50ms
+	train xor     pass: 4   fail: 0    110ms
+	persist       pass:60765   fail: 0   1540ms
+	copy          pass:60765   fail: 0    160ms
+	sigmoid       pass:400001   fail: 0   6040ms
+ALL TESTS PASSED (521556/521556)
+

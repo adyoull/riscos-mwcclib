@@ -15,6 +15,15 @@ What the programs printed on 30 December 2026, on a Raspberry Pi 4 (`bench-30dec
 | `genann-options` | GenANN with other compiler options and libraries |
 | `first-smallpt` | An earlier run of smallpt on the same day |
 
+**`bench-31dec-armx6` is version 0.08 on the ARMX6,** also at 852 MHz: the same programs, with these as well. The documents' figures are still 30 December's, from version 0.07. Over 79 functions the average time is within 1.1% of 0.07's in every build. With `-DMWC_FPA`, `sqrtf` takes half as long and `hypot` two thirds; the most any function has slowed is 15% (`ceil`).
+
+| File | Program |
+| --- | --- |
+| `csA`, `csP`, `csF` | `test/cxspeed.c`, complex sums. `csA` was run with 100 times fewer of each, so it's only good to 1,000 ns, or 5,000 ns for the last four |
+| `cltestF`, `cltestP` | 64 functions on core 0 and on the three workers: the same answers |
+| `sjtestF`, `sjtestP` | `test/setjmp` |
+| `guide` | The developer guide's examples. Example 3's CLib and `-DMWC_FPA` output isn't here, as the error it makes on purpose also ended the saving to a file |
+
 `bench-30dec-pictures.txt` has the `cksum` of each picture drawn, and of GenANN's trained networks (`w...`). `guide-pi4` and `guide-armx6` have what the developer guide's examples printed; `half` is example 2 with one object left from the CLib build. `clib-mistakes` is `test/clib-mistakes` in the three builds. A few stray bytes that weren't the program's were taken off the front of `guide-pi4/firstA`.
 
 `accuracy/accuracy.txt` is from `test/accuracy`, run on the Pi 4 on 31 December 2026: every figure behind [`docs/ACCURACY.md`](../docs/ACCURACY.md).
