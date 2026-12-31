@@ -15,7 +15,7 @@ What the programs printed on 30 December 2026, on a Raspberry Pi 4 (`bench-30dec
 | `genann-options` | GenANN with other compiler options and libraries |
 | `first-smallpt` | An earlier run of smallpt on the same day |
 
-**`bench-31dec-pi4` and `bench-31dec-armx6` are version 0.08,** run on 31 December 2026, and the documents' figures come from them. They're the same programs as 30 December's, with the ones below as well. The ARMX6 ran at 852 MHz. Over the 79 tests in `test/speed`, the average time (a geometric mean) is within 2.2% of 0.07's in every build. With `-DMWC_FPA`, `sqrtf` takes about half as long as it did and `hypot` about two thirds; the most any test has slowed is 15% (`ceil`, on the ARMX6).
+**`bench-31dec-pi4` and `bench-31dec-armx6` are version 0.08,** run on 31 December 2026, and the documents' figures come from them. They're the same programs as 30 December's, with the ones below as well. The ARMX6 ran at 852 MHz. Over the 79 tests in `test/speed`, the average time (a geometric mean) is within 2.2% of 0.07's in every build. With `-DMWC_FPA`, `sqrtf` takes about half as long as it did and `hypot` about 0.6 of it; the most any test has slowed is 15% (`ceil`, on the ARMX6).
 
 | File | Program |
 | --- | --- |
@@ -24,6 +24,6 @@ What the programs printed on 30 December 2026, on a Raspberry Pi 4 (`bench-30dec
 | `sjtestF`, `sjtestP` | `test/setjmp` |
 | `guide` | The developer guide's examples, built with 0.08. Example 3's CLib and `-DMWC_FPA` output isn't here, as the error it makes on purpose also ended the saving to a file |
 
-`bench-30dec-pictures.txt` has the `cksum` of each picture drawn, and of GenANN's trained networks (`w...`). `guide-pi4` and `guide-armx6` have what the developer guide's examples printed; `half` is example 2 with one object left from the CLib build. `clib-mistakes` is `test/clib-mistakes` in the three builds. A few stray bytes that weren't the program's were taken off the front of `guide-pi4/firstA`.
+`bench-31dec-pictures.txt` and `bench-30dec-pictures.txt` have the `cksum` of each picture drawn, and of GenANN's trained networks (`w...`). `guide-pi4` and `guide-armx6` have what the developer guide's examples printed; `half` is example 2 with one object left from the CLib build. `clib-mistakes` is `test/clib-mistakes` in the three builds. A few stray bytes that weren't the program's were taken off the front of `guide-pi4/firstA`.
 
 `accuracy/accuracy.txt` is from `test/accuracy` with version 0.08, run on 31 December 2026: every figure behind [`docs/ACCURACY.md`](../docs/ACCURACY.md).

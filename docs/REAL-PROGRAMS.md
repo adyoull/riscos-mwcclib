@@ -209,7 +209,7 @@ All ten pictures are the same, byte for byte, CLib’s included. The table is fr
 
 All the times above are for 4 samples a pixel, which makes a grainy picture. The one below was drawn with 200 samples a pixel, which is 50 times the work. The fast build with MWC, on four cores, took 54.50 s to draw it on the Pi 4 and 167.60 s on the ARMX6. Both machines drew exactly the same picture.
 
-The CLib build wasn’t run at 200 samples, because it would take hours. Going by the table, it would need about 2 hours 10 minutes on the Pi 4 and 3 hours 45 minutes on the ARMX6.
+The CLib build wasn’t run at 200 samples, because it would take hours. Going by the table, it would need about 2 hours 10 minutes on the Pi 4 and 3 hours 47 minutes on the ARMX6.
 
 ![smallpt’s picture at 200 samples a pixel](../examples/smallpt/smallpt.png)
 

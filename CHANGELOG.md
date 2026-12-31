@@ -11,7 +11,7 @@ Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
   - The bits inside a NaN, which FPA uses to say what went wrong, in all but a few cases.
 - **`setjmp` and `longjmp` work on MWC's worker cores.** On core 0 they're still CLib's.
 - The fast build's answers haven't changed.
-- With `-DMWC_FPA`, `sqrtf` takes about half the time it did and `hypot` about two thirds. Complex sums are slower than in 0.07. On an ARMX6, `csqrt` and dividing now take about as long as CLib's, and multiplying, `clog`, `cexp` and `casin` are 1.5 to 5 times quicker than CLib's.
+- With `-DMWC_FPA`, `sqrtf` takes about half the time it did and `hypot` about 0.6 of it. Complex sums are slower than in 0.07. On an ARMX6, `csqrt` and dividing now take about as long as CLib's, and multiplying, `clog`, `cexp` and `casin` are 1.5 to 5 times quicker than CLib's.
 - The library is about 22 KB bigger.
 - New: `CheckObjs`, in the `MWCCLib` folder. It names the object files and libraries that still use FPA, so that a mixture is found before you link.
 - New: `docs/ACCURACY.md`, with the largest error found in each maths function, and `PROVENANCE.md`, with the version of every source.

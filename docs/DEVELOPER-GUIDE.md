@@ -213,7 +213,7 @@ This is what each program does in the charts:
 
 MWC lowers the ARMX6’s clock while any program has MWC threads: to 852 MHz as this one was set up, or 948 MHz if you leave MWC 1.27 as it comes. Without them it can run at 1020 MHz, so its times can vary between runs. Compare times taken together.
 
-How much you gain depends on what the program does. Programs full of `exp`, `sin` and `pow` gain most from the fast build, because `-DMWC_FPA` has to follow FPA’s own methods step by step. Programs that mostly add, multiply and take square roots gain about as much from either on the Pi 4, and up to about a fifth less from `-DMWC_FPA` on the ARMX6.
+How much you gain depends on what the program does. Programs full of `exp`, `sin` and `pow` gain most from the fast build, because `-DMWC_FPA` has to follow FPA’s own methods step by step. Programs that mostly add, multiply and take square roots gain about as much from either on the Pi 4, and up to about a quarter less from `-DMWC_FPA` on the ARMX6.
 
 ### Single calls
 
@@ -233,7 +233,7 @@ How much you gain depends on what the program does. Programs full of `exp`, `sin
 
 A few calls aren’t quicker than CLib’s:
 
-- **`sprintf` with `%g`** is slower in the fast build on the ARMX6, because it works out every digit exactly.
+- **`sprintf` with `%g` or `%.15g`** is slower in the fast build on the ARMX6, because it works out every digit exactly.
 - **`sqrtf`** is slower with `-DMWC_FPA`, on both machines.
 - **`csqrt` and dividing complex numbers** take about as long as CLib’s with `-DMWC_FPA` on the ARMX6.
 - **`sprintf` with `%d`** takes the same time on the ARMX6, and is no slower on the Pi 4.
