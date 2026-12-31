@@ -29,4 +29,4 @@ python3 onelib.py build/xs ../MWCCLib
 
 `stubs.py` needs RISC_OSLib's stubs already assembled with ROOL's `objasm`; it says how at its start.
 
-`softfp` is LLVM's whole-number arithmetic. `host` and `fpa` are tests that run on Linux.
+`softfp` is LLVM's whole-number arithmetic. `cx.h` is CLib's way of doing complex sums, for `-DMWC_FPA`. `host` and `fpa` are tests that run on Linux.

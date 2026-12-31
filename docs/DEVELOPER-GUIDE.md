@@ -780,7 +780,7 @@ In the fast build, answers are usually right to the last digit or two. [How accu
 | `MWCCLib` | The library, headers and source, with `ReadMe`, `BuildLib` and `CheckObjs` |
 | `examples/guide` | The worked examples in this guide, with `BuildAll` |
 | `examples/smallpt` | A ray tracer on every core |
-| `test`, `results` | The tests, and what they gave. This guide’s timings are in the two folders whose names start with `bench` |
+| `test`, `results` | The tests, and what they gave. This guide’s timings are in the two folders whose names start with `bench-31dec` |
 | `docs` | This guide, how accurate MWCCLib is, and the real programs built and tested with it |
 
 MWCCLib is copyright © 2026 Andrew Youll, under the MIT licence. Parts are from ROOL’s RISC_OSLib (Apache), musl (MIT), LLVM (Apache with exceptions), FPEmulator (BSD) and GCC’s libgcc (GPL 3 with the Runtime Library Exception). [`PROVENANCE.md`](../PROVENANCE.md) has the versions. The `LICENSE` files come with the library, and your program should carry them too.
