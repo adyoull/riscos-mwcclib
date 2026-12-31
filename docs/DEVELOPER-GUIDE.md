@@ -211,7 +211,7 @@ This is what each program does in the charts:
 - All the MWCCLib builds were made with this version of the library.
 - The clock counts in 0.01 s, so the shortest times are rough.
 
-MWC lowers the ARMX6’s clock while any program has MWC threads: to 852 MHz from MWC 1.35, and to 948 MHz with 1.27. Without them it can run at 1020 MHz, so its times can vary between runs. Compare times taken together.
+MWC lowers the ARMX6’s clock while any program has MWC threads: to 852 MHz from MWC 1.35, and to 948 MHz with 1.27. This one was set to 852 MHz. Without them it can run at 1020 MHz, so its times can vary between runs. Compare times taken together.
 
 How much you gain depends on what the program does. Programs full of `exp`, `sin` and `pow` gain most from the fast build, because `-DMWC_FPA` has to follow FPA’s own methods step by step. Programs that mostly add, multiply and take square roots gain about as much from either on the Pi 4, and up to about a quarter less from `-DMWC_FPA` on the ARMX6.
 

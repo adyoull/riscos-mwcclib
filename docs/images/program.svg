@@ -22,9 +22,9 @@
 <rect x="200" y="320" width="380" height="104" rx="8" fill="#edf0f4" stroke="#98a4b1" stroke-width="2"/>
 <rect x="610" y="320" width="482" height="104" rx="8" fill="#d5f1ef" stroke="#0f8f8c" stroke-width="2"/>
 <path d="M580 372L610 372" fill="none" stroke="#51606f" stroke-width="2.5" marker-end="url(#a)"/>
-<text x="216" y="160" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#0e1b2e"><tspan>-c99 -apcs 3/32bit -Otime</tspan></text>
+<text x="216" y="160" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#0e1b2e"><tspan>-c -c99 -apcs 3/32bit -Otime</tspan></text>
 <text x="216" y="184" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#0e1b2e"><tspan>-IC:</tspan></text>
-<text x="626" y="160" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#0e1b2e"><tspan>-c99 -apcs 3/32bit</tspan><tspan font-weight="700" fill="#1b3fb5">/softfp</tspan><tspan> -Otime </tspan><tspan font-weight="700" fill="#1b3fb5">-zpz0</tspan></text>
+<text x="626" y="160" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#0e1b2e"><tspan>-c -c99 -apcs 3/32bit</tspan><tspan font-weight="700" fill="#1b3fb5">/softfp</tspan><tspan> -Otime </tspan><tspan font-weight="700" fill="#1b3fb5">-zpz0</tspan></text>
 <text x="626" y="184" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#0e1b2e"><tspan font-weight="700" fill="#1b3fb5">-jMWCCLib:,C:</tspan></text>
 <text x="626" y="212" font-size="14" font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" xml:space="preserve" fill="#0e1b2e"><tspan font-weight="700" fill="#1b3fb5">-DMWC_FPA</tspan></text>
 <text x="722" y="212" font-size="14" fill="#4b5a6b" text-anchor="start">only if you want CLib's own answers</text>

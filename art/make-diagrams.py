@@ -154,7 +154,7 @@ def start(t):
     d.box(28, 200, 220, 160, "teal", "VFPv3", ["Pi 2 and later, ARMX6, Titanium", "VFPSupport is asked for 32 registers"])
     d.box(28, 376, 220, 160, "off", "No VFPv3", ["Iyonix, StrongARM Risc PC, Pi 1 and Zero"])
     cells = {(270, 200): ("teal", ["- Sums: VFP", "- Maths: musl's functions, on VFP", "- 1/0: gives infinity"], "Any core"),
-             (692, 200): ("teal", ["- Sums: VFP, with FPA's errors", "- Maths: FPA's own methods", "- 1/0: stops the program"], "Any core"),
+             (692, 200): ("teal", ["- Sums: VFP, with FPA's errors", "- Maths: FPA's own methods", "- 1/0: stops the program; on a worker core, the job fails"], "Any core"),
              (270, 376): ("off", ["- Sums: whole numbers, with no trap", "- Maths: CLib's, which uses FPA", "- 1/0: gives infinity"], "Core 0"),
              (692, 376): ("off", ["- Sums: whole numbers, with FPA's errors", "- Maths: mostly whole numbers; CLib's for the rest", "- 1/0: stops the program"], "Core 0")}
     for (x, y), (col, lines, core) in cells.items():
@@ -170,8 +170,8 @@ def program(t):
         d.text(28, y + 32, name, 17, True); d.text(28, y + 52, note, 14, False, "soft")
         d.box(200, y, 380, h, "off", None); d.box(610, y, 482, h, "blue" if h != 104 or y < 300 else "teal", None)
         d.arrow([(580, y + h // 2), (610, y + h // 2)])
-    d.code(216, 160, [("-c99 -apcs 3/32bit -Otime", 0)]); d.code(216, 184, [("-IC:", 0)])
-    d.code(626, 160, [("-c99 -apcs 3/32bit", 0), ("/softfp", 1), (" -Otime ", 0), ("-zpz0", 1)]); d.code(626, 184, [("-jMWCCLib:,C:", 1)])
+    d.code(216, 160, [("-c -c99 -apcs 3/32bit -Otime", 0)]); d.code(216, 184, [("-IC:", 0)])
+    d.code(626, 160, [("-c -c99 -apcs 3/32bit", 0), ("/softfp", 1), (" -Otime ", 0), ("-zpz0", 1)]); d.code(626, 184, [("-jMWCCLib:,C:", 1)])
     d.code(626, 212, [("-DMWC_FPA", 1)]); d.text(722, 212, "only if you want CLib's own answers", 14, False, "soft")
     d.code(216, 282, [("C:o.stubs", 0)]); d.code(626, 282, [("MWCCLib:o.MWCCLib", 1)])
     d.text(216, 350, "An FPA instruction, MUFD", 15); d.text(216, 372, "FPEmulator does it, on core 0 only", 15)
@@ -196,8 +196,8 @@ def which(t):
 def cores(t):
     d = D(1120, 500, "How work reaches the other cores", "The same 14 items on one core, then shared by four with MWCJobs. Time runs from left to right.", t)
     d.para(28, 70, 1060, "MWCJobs calls your function once for each item. An illustration, not a measurement: the same 14 items on one core, then on four.", 15, False, "soft")
-    work = [1, .9, 1.15, 1, .85, 1.1, .95, 1.2, .9, 1, 1.05, .9, 1.1, .9]
-    x0, k = 150, 64
+    work = [1] * 14
+    x0, k = 150, 66
 
     def item(n, start, y, col):
         w = work[n] * k
@@ -208,13 +208,13 @@ def cores(t):
     for n in range(14):
         item(n, at, 124, "off"); at += work[n]
     d.text(28, 206, "Four cores", 18, True)
-    ys = (218, 260, 302, 344); free = [.55, .4, .4, .4]
+    ys = (218, 260, 302, 344); free = [.5, .5, .5, .5]
     for c, y in enumerate(ys):
         d.text(28, y + 22, "Core %d" % c, 15, True); d.text(88, y + 22, "" if c == 0 else "worker", 13, False, "soft")
-    d.bar(x0, ys[0], .55 * k - 2, 34, "line")
+    d.bar(x0, ys[0], .5 * k - 2, 34, "line")
     order = []
     for n in range(14):
-        c = min(range(4), key=lambda i: (free[i], i)); item(n, free[c], ys[c], "off" if c == 0 else "blue"); free[c] += work[n]
+        c = min(range(4), key=lambda i: (free[i], i == 0, i)); item(n, free[c], ys[c], "off" if c == 0 else "blue"); free[c] += work[n]
     end = max(free); d.bar(round(x0 + end * k, 1), ys[0], .35 * k, 34, "line")
     xe = round(x0 + end * k, 1)
     d.o.append(f'<path d="M{xe} 212L{xe} 386" stroke="{t["line"]}" stroke-width="2" stroke-dasharray="5 4"/>')

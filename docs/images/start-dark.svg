@@ -37,7 +37,8 @@
 <circle cx="710" cy="246" r="2.6" fill="#eef4fa"/>
 <text x="720" y="251" font-size="15" fill="#eef4fa" text-anchor="start">Maths: FPA's own methods</text>
 <circle cx="710" cy="269" r="2.6" fill="#eef4fa"/>
-<text x="720" y="274" font-size="15" fill="#eef4fa" text-anchor="start">1/0: stops the program</text>
+<text x="720" y="274" font-size="15" fill="#eef4fa" text-anchor="start">1/0: stops the program; on a worker core, the job</text>
+<text x="720" y="294" font-size="15" fill="#eef4fa" text-anchor="start">fails</text>
 <rect x="708" y="322" width="104" height="26" rx="13" fill="#123b42" stroke="#39c6c0" stroke-width="2"/>
 <text x="760" y="340" font-size="14" fill="#eef4fa" text-anchor="middle" font-weight="700">Any core</text>
 <rect x="270" y="376" width="400" height="160" rx="8" fill="#1d2836" stroke="#5d6c7c" stroke-width="2"/>
