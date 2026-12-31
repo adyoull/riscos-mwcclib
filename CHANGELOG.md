@@ -7,11 +7,11 @@ Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
 
 - **`-DMWC_FPA` is closer to CLib.** In the tests, these now give CLib's own answers:
   - Complex numbers. In 0.07, about one answer in ten differed in its last digits, or had the other infinity or NaN. A complex sum now stops the program only where CLib's does.
-  - `fmod`, `remainder` and their `float` forms with a subnormal as the first number, in the simple cases: the answer stored as it is, or printed. Others can still differ.
+  - `fmod`, `remainder` and their `float` forms with a subnormal as the first number, in the simple cases: the answer stored as it is or printed, with no minus sign, cast or function of your own in between. Others can still differ.
   - The bits inside a NaN, which FPA uses to say what went wrong, in all but a few cases.
 - **`setjmp` and `longjmp` work on MWC's worker cores.** On core 0 they're still CLib's.
 - The fast build's answers haven't changed.
-- The library is about 21 KB bigger. Complex sums with `-DMWC_FPA` are slower than in 0.07. Most are still quicker than CLib's, but on an ARMX6 `csqrt` can be a little slower.
+- The library is about 22 KB bigger. Complex sums with `-DMWC_FPA` are slower than in 0.07. Most are still quicker than CLib's, but on an ARMX6 `csqrt` can be a little slower.
 - New: `CheckObjs`, in the `MWCCLib` folder. It names the object files and libraries that still use FPA, so that a mixture is found before you link.
 - New: `docs/ACCURACY.md`, with the largest error found in each maths function, and `PROVENANCE.md`, with the version of every source.
 - The guide says what's shared between the cores.
