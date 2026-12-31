@@ -3,7 +3,7 @@
 
 Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
 
-## 0.08 (not released yet)
+## 0.08 (31 December 2026)
 
 - **`-DMWC_FPA` is closer to CLib.** In the tests, these now give CLib's own answers:
   - Complex numbers. In 0.07, about one answer in ten differed in its last digits, or had the other infinity or NaN. A complex sum now stops the program only where CLib's does.

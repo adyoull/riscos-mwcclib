@@ -6,7 +6,7 @@ import hashlib, os, struct, subprocess, sys, zipfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make'))
 from newversion import ROOT, current
 
-STAMP = (2026, 12, 30, 12, 0, 0)            # the same for every file, so that the same files make the same zip
+STAMP = (2026, 12, 31, 12, 0, 0)            # the same for every file, so that the same files make the same zip
 LEAVE = ('art/', '.git', 'release.py', 'AGENTS.md')
 # RISC OS's file types, for the names that don't say
 TYPES = {'.png': 'b60', '.svg': 'aad', '.md': 'fff', '.py': 'fff', '.c': 'fff', '.h': 'fff', '.s': 'fff'}
