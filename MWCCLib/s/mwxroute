@@ -296,11 +296,11 @@
         IMPORT  |__mwf_powf|
         DCD     |__mwc_99_powf|, |__mwf_powf|
         IMPORT  |__mwc_remainder|
-        IMPORT  |__mwf_remainder|
-        DCD     |__mwc_remainder|, |__mwf_remainder|
+        IMPORT  |__mwo_remainder|
+        DCD     |__mwc_remainder|, |__mwo_remainder|
         IMPORT  |__mwc_remainderf|
-        IMPORT  |__mwf_remainderf|
-        DCD     |__mwc_remainderf|, |__mwf_remainderf|
+        IMPORT  |__mwo_remainderf|
+        DCD     |__mwc_remainderf|, |__mwo_remainderf|
         IMPORT  |__mwc_remquo|
         DCD     |__mwc_remquo|, |__mwf_cfn| + 125
         IMPORT  |__mwc_remquof|

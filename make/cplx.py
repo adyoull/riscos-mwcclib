@@ -34,6 +34,10 @@ int __mwc_cx{T}_eq ({p} a, {p} b, {p} c, {p} d) {{ return {w}(a) == {w}(c) && {w
 {t} complex (conj{F}) ({t} complex z) {{ return N (creal{F} (z), -cimag{F} (z)); }}
 #undef N''')
 o.append('''
+/* With -DMWC_FPA: what CLib does, in FPA's extended precision (s.mwxfpa, through s.mwccxx: 0 multiply, 1 divide) */
+extern int __mwc_route; extern void (*const __mwc_cxx[5]) (double *, int);
+#define AS_FPA(n,s,T,a,b,c,d) if (__mwc_route) { double v[4], x, y; v[0] = a; v[1] = b; v[2] = c; v[3] = d; __mwc_cxx[n] (v, s); x = v[0]; y = v[1]; return (T complex) (x + I * y); }
+
 float complex _cxd_to_cxf (double a, double b) { float x = (float) a, y = (float) b; return (float complex) (x + I * y); }
 double complex _cxf_to_cxd (int a, int b) { return (double) W (a) + I * (double) W (b); }
 
@@ -42,7 +46,9 @@ double complex _cxf_to_cxd (int a, int b) { return (double) W (a) + I * (double)
 #define FLAT(x) if (isnan (x)) x = __copysignd (0.0, x)
 double complex _cxd_mul (double a, double b, double c, double d)
 {
-    double ac = a * c, bd = b * d, ad = a * d, bc = b * c, x = ac - bd, y = ad + bc;
+    double ac, bd, ad, bc, x, y;
+    AS_FPA (0, 0, double, c, d, a, b)	/* (cc gives them the other way round from FPA: it matters for which NaN comes out) */
+    ac = a * c; bd = b * d; ad = a * d; bc = b * c; x = ac - bd; y = ad + bc;
     if (x != x && y != y)
     {
         int again = 0;
@@ -68,6 +74,7 @@ static int scale (double *a, double *b)		/* the bigger one to between 1 and 2, i
 double complex _cxd_div (double a, double b, double c, double d)
 {
     double q, x, y, m; int n = 0;
+    AS_FPA (1, 0, double, a, b, c, d)
     if (!(MILD (a) && MILD (b) && MILD (c) && MILD (d))) n = scale (&a, &b) - scale (&c, &d);
     q = c * c + d * d;
     x = a * c + b * d; y = b * c - a * d;
@@ -83,27 +90,31 @@ double complex _cxd_div (double a, double b, double c, double d)
     return x + I * y;
 }
 /* a float's sums can't overflow a double, or lose anything in one */
-float complex _cxf_mul (int a, int b, int c, int d) { return (float complex) _cxd_mul (W (a), W (b), W (c), W (d)); }
-float complex _cxf_div (int a, int b, int c, int d) { return (float complex) _cxd_div (W (a), W (b), W (c), W (d)); }
+float complex _cxf_mul (int a, int b, int c, int d) { AS_FPA (0, 1, float, W (c), W (d), W (a), W (b)) return (float complex) _cxd_mul (W (a), W (b), W (c), W (d)); }
+float complex _cxf_div (int a, int b, int c, int d) { AS_FPA (1, 1, float, W (a), W (b), W (c), W (d)) return (float complex) _cxd_div (W (a), W (b), W (c), W (d)); }
 double complex _cxd_rdv (double a, double b, double c, double d) { return _cxd_div (c, d, a, b); }
-float complex _cxf_rdv (int a, int b, int c, int d) { return (float complex) _cxd_div (W (c), W (d), W (a), W (b)); }
+float complex _cxf_rdv (int a, int b, int c, int d) { return _cxf_div (c, d, a, b); }
 ''')
 open(O+'/c/mwccxop','w').write('\n'.join(o))
 
 NEWF='''extern double __mwc_hypot(double, double);
+extern float __mwc_hypotf(float, float);
 extern int __mwc_route;		/* 1: -DMWC_FPA, so CLib's mistakes are wanted (c.mwcinit) */
+extern void (*const __mwc_cxx[5])(double *, int);	/* CLib's own, in FPA's extended precision (s.mwccxx: 2 log |z|, 3 csqrt, 4 carg) */
 /* <math.h>'s, but with C99's infinities and NaNs in place of HUGE_VAL. The plain names, so that -DMWC_FPA's
    are used if they're wanted; not log1p, as a program can have one of its own */
+extern double (*const __mwc_cxr[8])(double);		/* and its sin, cos, tan, sqrt, exp, cosh, sinh, tanh (s.mwccxx) */
+#define RAW(n) if (__mwc_route) return __mwc_cxr[n](x)
 static double cx_none(void) { double x = INFINITY; return x - x; }	/* too big for CLib's sin: an invalid operation, as with FPA */
-static double cx_sin(double x) { if (isfinite(x)) { x = sin(x); return fabs(x) > 1 ? cx_none() : x; } return x - x; }
-static double cx_cos(double x) { if (isfinite(x)) { x = cos(x); return fabs(x) > 1 ? cx_none() : x; } return x - x; }
-static double cx_tan(double x) { if (isfinite(x)) { x = tan(x); return x == -DBL_MAX ? cx_none() : x; } return x - x; }
-static double cx_sqrt(double x) { return isless(x, INFINITY) ? sqrt(x) : x; }
-static double cx_exp(double x) { return isnan(x) ? x : x < 709 ? x > -800 ? exp(x) : 0.0 : (x < 800 ? exp(x - 2) : x * 0x1p1023) * 0x1.D8E64B8D4DDAEp+2; }
+static double cx_sin(double x) { RAW(0); if (isfinite(x)) { x = sin(x); return fabs(x) > 1 ? cx_none() : x; } return x - x; }
+static double cx_cos(double x) { RAW(1); if (isfinite(x)) { x = cos(x); return fabs(x) > 1 ? cx_none() : x; } return x - x; }
+static double cx_tan(double x) { RAW(2); if (isfinite(x)) { x = tan(x); return x == -DBL_MAX ? cx_none() : x; } return x - x; }
+static double cx_sqrt(double x) { RAW(3); return isless(x, INFINITY) ? sqrt(x) : x; }
+static double cx_exp(double x) { RAW(4); return isnan(x) ? x : x < 709 ? x > -800 ? exp(x) : 0.0 : (x < 800 ? exp(x - 2) : x * 0x1p1023) * 0x1.D8E64B8D4DDAEp+2; }
 static double cx_half(double x) { double h = cx_exp(x * 0.5); return 0.5 * h * h; }
-static double cx_cosh(double x) { x = fabs(x); return isnan(x) ? x : x < 700 ? cosh(x) : cx_half(x); }
-static double cx_sinh(double x) { return isnan(x) ? x : fabs(x) < 700 ? sinh(x) : x > 0 ? cx_half(x) : -cx_half(-x); }
-static double cx_tanh(double x) { return isnan(x) ? x : fabs(x) < 30 ? tanh(x) : __copysignd(1.0, x); }
+static double cx_cosh(double x) { RAW(5); x = fabs(x); return isnan(x) ? x : x < 700 ? cosh(x) : cx_half(x); }
+static double cx_sinh(double x) { RAW(6); return isnan(x) ? x : fabs(x) < 700 ? sinh(x) : x > 0 ? cx_half(x) : -cx_half(-x); }
+static double cx_tanh(double x) { RAW(7); return isnan(x) ? x : fabs(x) < 30 ? tanh(x) : __copysignd(1.0, x); }
 static double cx_log1p(double x) { double u = 1 + x; return u == 1 ? x : log(u) - ((u - 1) - x) / u; }
 static double cx_atan2(double y, double x)
 {
@@ -135,11 +146,20 @@ r('extern double __log_cabs(double complex);',NEWF+'static double __log_cabs(dou
 r('r = I*0*cx_sin(2*y);','r = I*(0*cx_sin(2*y));	/* (cc 5.97 stops at an imaginary times a real, unless it is I) */',1)
 s=re.sub(r'(\S+|\([^()]*\)) - I ?\* ?(\w+)',lambda m:f'CMPLX({m[1]}, -{m[2]})' if m[2]!='0' else f'CMPLX({m[1]}, -0.0)',s)
 s=s.replace('return CMPLX(','return CMPLX(')
+r('return cx_cos(y) + I*cx_sin(y); /*','if (__mwc_route) return CMPLX(-cx_cos(y), cx_sin(y));	/* (CLib\'s NaN is negative) */\n        return cx_cos(y) + I*cx_sin(y); /*',1)
 r('/* end of complex.c */','''/* The rest are in s.cxsupport in CLib, for FPA */
 double cabs(double complex z) { return __mwc_hypot(creal(z), cimag(z)); }
-float cabsf(float complex z) { return (float) __mwc_hypot(crealf(z), cimagf(z)); }
-double carg(double complex z) { return cx_atan2(cimag(z), creal(z)); }
-float cargf(float complex z) { return (float) cx_atan2(cimagf(z), crealf(z)); }
+float cabsf(float complex z) { return __mwc_route ? __mwc_hypotf(crealf(z), cimagf(z)) : (float) __mwc_hypot(crealf(z), cimagf(z)); }
+double carg(double complex z)
+{
+    if (__mwc_route) { double v[2]; v[0] = cimag(z); v[1] = creal(z); __mwc_cxx[4](v, 0); return v[0]; }
+    return cx_atan2(cimag(z), creal(z));
+}
+float cargf(float complex z)
+{
+    if (__mwc_route) { double v[2]; v[0] = cimagf(z); v[1] = crealf(z); __mwc_cxx[4](v, 1); return (float) v[0]; }
+    return (float) cx_atan2(cimagf(z), crealf(z));
+}
 double complex cproj(double complex z)
 {
     if (isinf(creal(z)) || isinf(cimag(z))) return INFINITY + I * __copysignd(0.0, cimag(z));
@@ -151,6 +171,7 @@ float complex cprojf(float complex z) { return (float complex) cproj(z); }
 static double __log_cabs(double complex z)
 {
     double x = fabs(creal(z)), y = fabs(cimag(z)), h;
+    if (__mwc_route) { double v[2]; v[0] = x; v[1] = y; __mwc_cxx[2](v, 0); return v[0]; }
     if (isnan(x) || isnan(y)) return isinf(x) || isinf(y) ? INFINITY : x + y;
     if (x < y) { h = x; x = y; y = h; }
     if (x > 0.5 && x < 2) return 0.5 * cx_log1p((x - 1) * (x + 1) + y * y);
@@ -166,6 +187,7 @@ static double __log_cabs(double complex z)
 double complex csqrt(double complex z)
 {
     double x = creal(z), y = cimag(z), a, b, w, k = 1;
+    if (__mwc_route) { double v[2]; v[0] = x; v[1] = y; __mwc_cxx[3](v, 0); return CMPLX(v[0], v[1]); }
     if (y == 0)
     {   if (isnan(x)) return x + I * x;
         if (x < 0) return 0 + I * __copysignd(cx_sqrt(-x), y);
@@ -185,7 +207,11 @@ double complex csqrt(double complex z)
     b = b / w * 0.5 * k; w *= k;
     return x >= 0 ? w + I * __copysignd(b, y) : b + I * __copysignd(w, y);
 }
-float complex csqrtf(float complex z) { return (float complex) csqrt(z); }
+float complex csqrtf(float complex z)
+{
+    if (__mwc_route) { double v[2]; float x, y; v[0] = crealf(z); v[1] = cimagf(z); __mwc_cxx[3](v, 1); x = (float) v[0]; y = (float) v[1]; return CMPLXF(x, y); }
+    return (float complex) csqrt(z);
+}
 
 /* end of complex.c */''',1)
 open(O+'/c/mwccxfn','w',encoding='latin-1').write(s)
@@ -202,4 +228,14 @@ dd('_cxd_cmpi',['ADD     ip, sp, #40','LDMIA   ip, {a3,a4}','MOV     a1, #0','MO
 fn('_cxf_cmp',[top,'BL      |__mwc_cxf_eq|']+end)
 fn('_cxf_cmpr',[top,'MOV     a4, #0','BL      |__mwc_cxf_eq|']+end)
 fn('_cxf_cmpi',[top,'MOV     a4, a3','MOV     a3, #0','BL      |__mwc_cxf_eq|']+end)
+open(O+'/s/mwccxx','w').write('''; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; MWCCLib: made by make/cplx.py. Do not edit.
+; For c.mwccxop and c.mwccxfn: CLib's own sums with complex numbers, which only a program compiled with -DMWC_FPA has
+; (s.mwxfpa). WEAK: 0 in one that hasn't, and nothing calls them there
+        AREA    |C$$data$$MWCcx|, DATA, READONLY
+        EXPORT  |__mwc_cxx|
+|__mwc_cxx|
+'''+''.join(f'        IMPORT  |__mwf_cx_{n}|, WEAK\n        DCD     |__mwf_cx_{n}|\n' for n in 'mul div logabs sqrt pol'.split())+'''        EXPORT  |__mwc_cxr|
+|__mwc_cxr|
+'''+''.join(f'        IMPORT  |{n}|, WEAK\n        DCD     |{n}|\n' for n in '__mwf_d_sin __mwf_d_cos __mwf_d_tan __mwf_d_sqrt __mwf_d_exp _new_cosh _new_sinh _new_tanh'.split())+'        END\n')
 a.append('        END'); open(O+'/s/mwccxcmp','w').write('\n'.join(a)+'\n')

@@ -75,9 +75,13 @@ Each function was given 0, 1, the numbers just either side of 1, small whole num
 
 ## Where -DMWC_FPA isn't CLib to the last bit
 
-Of 509,600 answers, 508,931 were the same. The other 669 were all `fmodf` or `remainderf` with a first number smaller than 1.2e-38, a subnormal. Both builds are wrong there: CLib gives 0, and `-DMWC_FPA` gives about 2.3e-41. The fast build is right.
+In this test, nowhere: all 509,600 answers were the same, even the bits inside a NaN. That's the C 5.97 build in the emulator, with version 0.08. A second test, `test/fpa-exact`, found the same for 120,000 complex answers, and for which of them stop the program.
 
-Complex functions can differ too, in the last digits: see the developer guide.
+These few still differ:
+
+- **`fmod`, `remainder` and their `float` forms, if you keep the answer in a variable first.** It only happens when the first number is a subnormal (for `float`, smaller than 1.2e-38). FPEmulator gives a wrong answer there, and which wrong answer depends on whether the compiler keeps the variable in a register. MWCCLib gives the one you'd get from memory. The fast build is right.
+- **`printf("%a")` and `cproj`.** CLib uses memory or registers there that it never set, so there's nothing to copy. MWCCLib is right in both builds.
+- **`erfcf` of a negative NaN** has the other sign. So can a sum of two NaNs, when the compiler swaps the two numbers round.
 
 ## Rounding
 

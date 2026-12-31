@@ -51,7 +51,49 @@ open(f'{O}/s/mwxcfn','w').write('''; Copyright (c) 2026 Andrew Youll. MIT licenc
         EXPORT  |__mwf_cfn|
 |__mwf_cfn|
 '''+''.join(f'        IMPORT  |{new(n)}|\n        DCD     |{new(n)}|\n' for n in C)+'        END\n')
+for f in 'remainder','remainderf': s=s.replace(f'|__mwf_{f}|',f'|__mwo_{f}|')
 open(f'{O}/s/mwxroute','w').write(s)
+p=f'{O}/s/mwxcfn'; t=open(p).read()
+for f in 'fmod','fmodf': t=t.replace(f'|__mwf_{f}|',f'|__mwo_{f}|')
+open(p,'w').write(t+'')
+ops='_f2d _d2f floor ceil trunc rint floorf ceilf truncf rintf sqrtf _fmul _dmul _fdiv _ddiv _frdiv _drdiv _fadd _dadd _fsub _dsub _frsb _drsb _feq _deq _fneq _dneq _fgr _dgr _fgeq _dgeq _fls _dls _fleq _dleq'.split()
+t='''; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/onelib.py. Do not edit.
+; fmod, remainder and their float forms with -DMWC_FPA. If the first number is a subnormal, __mwf_odd (make/g_miscx.c)
+; looks at what the program does next with the answer, as FPEmulator's depends on it.
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY
+        IMPORT  |__mwf_odd|
+'''
+for f,d in ('fmod',1),('fmodf',0),('remainder',1),('remainderf',0):
+    c=f in('fmod','fmodf'); w=f'__mwo_{f}_at' if c else f'__mwf_{f}'
+    t+=f'''        EXPORT  |__mwo_{f}|
+        IMPORT  |{w}|
+|__mwo_{f}|
+        MOV     ip, r0, LSL #1
+        MOV{"S" if d else " "}    ip, ip, LSR #21
+'''+('' if d else '        CMP     ip, #&380\n')+f'''        {"BEQ" if d else "BLS"}     %FT1
+        LDR     ip, %FT2
+'''+('        LDR     pc, [ip]\n' if c else '        MOV     pc, ip\n')+f'''1       SUB     sp, sp, #8
+        MOV     ip, #{d}
+        STR     ip, [sp, #4]
+        STMFD   sp!, {{r0-r4, lr}}
+        LDR     ip, %FT2
+        MOV     lr, pc
+'''+('        LDR     pc, [ip]\n' if c else '        MOV     pc, ip\n')+f'''        MOV     r2, r1
+        MOV     r1, r0
+        MOV     r0, sp
+        ADR     r3, |__mwo_ops|
+        BL      |__mwf_odd|
+        LDMFD   sp!, {{r0-r4, lr}}
+        ADD     sp, sp, #8
+        MOV     pc, lr
+2       DCD     |{w}|
+'''
+t+='|__mwo_ops|\n'+''.join(f'        IMPORT  |{o}|\n        DCD     |{o}|\n' for o in ops)+'        DCD     1\n        END\n'
+open(f'{O}/s/mwxodd','w').write(t)
+p=f'{O}/s/mwxcfn'; t=open(p).read()
+t=t.replace('        END\n',''.join(f'        IMPORT  |__mwf_{f}|\n        EXPORT  |__mwo_{f}_at|\n|__mwo_{f}_at|\n        DCD     |__mwf_{f}|\n' for f in('fmod','fmodf'))+'        END\n')
+open(p,'w').write(t)
 h='''/* Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE). */
 /* Made by make/onelib.py. Do not edit. */
 /* The FPA routines' own names, for c.mwxmath and c.mwcfpe (before <math.h>, which uses these) */

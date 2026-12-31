@@ -39,7 +39,8 @@
 <text x="356" y="491" font-size="14" fill="#eef4fa" text-anchor="start">Floating-point ones renamed: sin is __clib_sin here, so that</text>
 <text x="356" y="510" font-size="14" fill="#eef4fa" text-anchor="start">sin is MWCCLib's</text>
 <circle cx="346" cy="527" r="2.6" fill="#eef4fa"/>
-<text x="356" y="532" font-size="14" fill="#eef4fa" text-anchor="start">The rest as they were</text>
+<text x="356" y="532" font-size="14" fill="#eef4fa" text-anchor="start">The rest as they were</text><circle cx="346" cy="551" r="2.6" fill="#eef4fa"/>
+<text x="356" y="556" font-size="14" fill="#eef4fa" text-anchor="start">setjmp, longjmp: CLib's on core 0, MWCCLib's on a worker</text>
 <rect x="876" y="142" width="216" height="118" rx="8" fill="#123b42" stroke="#39c6c0" stroke-width="2"/>
 <text x="890" y="170" font-size="17" fill="#eef4fa" text-anchor="start" font-weight="700">Any core</text>
 <text x="890" y="193" font-size="14" fill="#eef4fa" text-anchor="start">Core 0 or MWC's workers:</text>

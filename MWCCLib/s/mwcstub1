@@ -1013,11 +1013,11 @@
         EXPORT  |raise|
 |raise|
         MOV     pc, #0
-        EXPORT  |setjmp|
-|setjmp|
+        EXPORT  |__clib_setjmp|
+|__clib_setjmp|
         MOV     pc, #0
-        EXPORT  |longjmp|
-|longjmp|
+        EXPORT  |__clib_longjmp|
+|__clib_longjmp|
         MOV     pc, #0
         EXPORT  |__clib_acos|
 |__clib_acos|

@@ -1,0 +1,47 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; setjmp and longjmp. CLib's save and load FPA registers, and longjmp also looks in CLib's data and at its
+; stack chunks, so they only work on core 0. There, these go straight on to them. On one of MWC's worker cores, whose
+; stack isn't one of CLib's chunks, these do it. Nothing is lost: a program built with MWCCLib has no floating point in
+; registers of its own from one call to the next. (A longjmp must be on the same thread as its setjmp.)
+; The jmp_buf is as CLib has it: v1-v6, sl, fp, sp, lr.
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY
+        IMPORT  |__clib_setjmp|
+        IMPORT  |__clib_longjmp|
+Mark    *       &F60690FF               ; at the start of each of CLib's chunks, 560 below sl; its size is 12 on
+
+        EXPORT  |setjmp|
+|setjmp|
+        LDR     ip, [sl, #-560]
+        LDR     a2, chunk
+        CMP     ip, a2
+        BNE     %FT1
+        SUB     ip, sl, #560            ; (it could be an old one, in memory used again: is sp in it?)
+        LDR     a2, [ip, #12]
+        SUB     ip, sp, ip
+        CMP     ip, a2
+        BLS     |__clib_setjmp|
+1       STMIA   a1!, {v1-v6, sl, fp}
+        STR     sp, [a1], #4
+        STR     lr, [a1]
+        MOV     a1, #0
+        MOV     pc, lr
+
+        EXPORT  |longjmp|
+|longjmp|
+        LDR     ip, [sl, #-560]
+        LDR     a3, chunk
+        CMP     ip, a3
+        BNE     %FT1
+        SUB     ip, sl, #560
+        LDR     a3, [ip, #12]
+        SUB     ip, sp, ip
+        CMP     ip, a3
+        BLS     |__clib_longjmp|
+1       MOV     ip, a1
+        MOVS    a1, a2
+        MOVEQ   a1, #1                  ; longjmp (env, 0) gives 1
+        LDMIA   ip!, {v1-v6, sl, fp}
+        LDR     sp, [ip], #4
+        LDR     pc, [ip]
+chunk   DCD     Mark
+        END

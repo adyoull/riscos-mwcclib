@@ -13,6 +13,10 @@ static inline void ix (void) { uint32_t r = rd0 (); if (!(r & 16)) wr0 (r | 16);
 #define IS(a) (((uint32_t) (a) << 1) >= 0xFFE00000u)
 #define NN(a, b) (!ISN (a) && !ISN (b))
 #define QS { CK (a); CK (b); }
+/* the NaN that FPEmulator gives: the first that was one, or its own, with a number for the reason */
+static inline D nn (D a, D b) { return (ISN (a) ? a : b) | 0x80000; }
+#define WHY(n) ((D) (uint32_t) ((n) << 29) << 32 | 0x7FF80000u | (n) >> 3)
+static inline D remn (D a, D b) { return ISN (a) || ISN (b) ? nn (a, b) : IS (a) ? WHY (9) : WHY (10); }
 static inline int64_t bits (D a) { int64_t v = (int64_t) (((D) (uint32_t) a & 0x7FFFFFFF) << 32 | (uint32_t) (a >> 32)); return (uint32_t) a >> 31 ? -v : v; }
 /* a float argument comes as a double: the caller's narrowing would overflow, or be small */
 #define NF(a) { uint32_t e_ = (uint32_t) (a) << 1 >> 21; if (__builtin_expect (e_ - 897 >= 1023 + 127 - 897, 0) && e_ < 2047 && (e_ || (a) & ~0x80000000ull)) imp___mwc_slowd (0, a, 0, 4); }
@@ -20,7 +24,7 @@ static inline int64_t bits (D a) { int64_t v = (int64_t) (((D) (uint32_t) a & 0x
 #undef F1
 #undef D2
 #undef F2
-#define D1(n) D X(n) (D a) { CK (a); return out (n (in (a))); }
+#define D1(n) D X(n) (D a) { CK (a); if (ISN (a)) return a | 0x80000; return out (n (in (a))); }
 #define F1(n) F X(n) (D a) { CK (a); NF (a); return fout (n (nin (a))); }
 #define D2(n) D X(n) (D a, D b) { CK (a); CK (b); return out (n (in (a), in (b))); }
 #define F2(n) F X(n) (D a, D b) { CK (a); NF (a); CK (b); NF (b); return fout (n (nin (a), nin (b))); }
@@ -45,9 +49,9 @@ D1 (floor) F1 (floorf) D1 (ceil) F1 (ceilf) D1 (trunc) F1 (truncf) D1 (rint) F1 
 /* as CLib does it, wrong for odd numbers from 2^52 (2^23) to twice that */
 static double rnd5 (double x) { double y; if (x != x || x == 0) return x; y = trunc (fabs (x) + 0.5); return __builtin_signbit (x) ? -y : y; }
 static float rnd5f (float x) { float y; if (x != x || x == 0) return x; y = truncf (fabsf (x) + 0.5f); return __builtin_signbit (x) ? -y : y; }
-D X(round) (D a) { volatile double r; CK (a); HUSH (r = rnd5 (in (a))) return out (r); }
+D X(round) (D a) { volatile double r; CK (a); if (ISN (a)) return a | 0x80000; HUSH (r = rnd5 (in (a))) return out (r); }
 F X(roundf) (D a) { volatile float r; CK (a); NF (a); { volatile float x = nin (a); HUSH (r = rnd5f (x)) } return fout (r); }
-D X(nearbyint) (D a) { volatile double r; HUSH (r = rint (in (a))) return out (r); }
+D X(nearbyint) (D a) { volatile double r; if (ISN (a)) return a | 0x80000; HUSH (r = rint (in (a))) return out (r); }
 F X(nearbyintf) (D a) { volatile float r; CK (a); NF (a); { volatile float x = nin (a); HUSH (r = rintf (x)) } return fout (r); }
 int X(lrint) (D a) { volatile double r; HUSH (r = rint (in (a))) return whole (r, in (a)); }
 int X(lrintf) (D a) { volatile float r, x; NF (a); x = nin (a); HUSH (r = rintf (x)) return whole (r, x); }
@@ -74,11 +78,59 @@ int64_t X(llroundf) (D a) { NF (a); return llneg (nin (a), 1); }
 
 /* FPEmulator's RMF gives back a small first operand as it has it inside, if that's a subnormal */
 #define HE(d) ((uint32_t) (d) << 1 >> 21)
-D X(remainder) (D a, D b) { int q; if (!HE (a) && (a & ~0x80000000ull) && HE (b) >= 3 && HE (b) < 2047) return (D) (((uint32_t) a << 11 | (uint32_t) (a >> 32) >> 21) & 0x7FFFFFFF) << 32 | (((uint32_t) a & 0x80000000u) | 0x3C01); volatile double r; HUSH (r = remquo (in (a), in (b), &q)) if (r != r && (SN (a) || SN (b) || (in (a) == in (a) && in (b) == in (b)))) imp___mwc_fpraise (1); return out (r); }
-F X(remainderf) (D a, D b) { int q; CK (a); NF (a); CK (b); NF (b); { F p = fout (nin (a)), s = fout (nin (b)); if (!(p << 1 >> 24) && (p << 1) && (s << 1 >> 24) >= 3 && (s << 1 >> 24) < 255) return (p & 0x80000000u) | 0x3F81; } volatile float x = nin (a), y = nin (b), r; HUSH (r = remquof (x, y, &q)) if (r != r && (SN (a) || SN (b) || (in (a) == in (a) && in (b) == in (b)))) imp___mwc_fpraise (1); return fout (r); }
+D X(remainder) (D a, D b) { int q; if (!HE (a) && (a & ~0x80000000ull) && HE (b) >= 3 && HE (b) < 2047) return (D) (((uint32_t) a << 11 | (uint32_t) (a >> 32) >> 21) & 0x7FFFFFFF) << 32 | (((uint32_t) a & 0x80000000u) | 0x3C01); volatile double r; HUSH (r = remquo (in (a), in (b), &q)) if (r != r && (SN (a) || SN (b) || (in (a) == in (a) && in (b) == in (b)))) imp___mwc_fpraise (1); return r != r ? remn (a, b) : out (r); }
+F X(remainderf) (D a, D b) { int q; CK (a); NF (a); CK (b); NF (b); { F p = fout (nin (a)), s = fout (nin (b)); if (!(p << 1 >> 24) && (p << 1) && (s << 1 >> 24) >= 3 && (s << 1 >> 24) < 255) return (p & 0x80000000u) | 0x3F81; } volatile float x = nin (a), y = nin (b), r; HUSH (r = remquof (x, y, &q)) if (r != r && (SN (a) || SN (b) || (in (a) == in (a) && in (b) == in (b)))) imp___mwc_fpraise (1); return r != r ? fout ((float) in (ISN (a) || ISN (b) ? nn (a, b) : x - x != 0 ? WHY (9) : WHY (10))) : fout (r); }
+/* What the program does next with that answer. It's right if it's stored, but FPEmulator still has it as it was, so a sum, or a
+   store as the other size, sees something else. cc's code goes straight on to one of the routines in ops, or gets the other
+   number ready first, and the address to go back to says where that code is. From s.mwxodd, which has ops and the frame, w: a, b, r4,
+   where to go back to, -, and 0 for fmodf, 1 for fmod (and the remainders). r0 and r1: the answer. */
+__attribute__ ((target ("arch=armv4"))) void X(odd) (uint32_t *w, uint32_t r0, uint32_t r1, const uint32_t *ops)
+{
+  D a = (D) w[1] << 32 | w[0], b = (D) w[3] << 32 | w[2]; int d = w[7], n, i, at[4], t, wide = 0; uint32_t x, x1 = 0, s, x2, *p = (uint32_t *) (w[5] & ~3u);
+  w[0] = r0; w[1] = r1; s = (uint32_t) a & 0x80000000u;
+  if (d) { if (HE (a) || !(a & ~0x80000000ull) || HE (b) < 3 || HE (b) >= 2047) return; x = (uint32_t) a; x1 = (uint32_t) (a >> 32); }
+  else { if (HE (b) < 0x383 || HE (b) >= 2047) return; t = 926 - HE (a); if (t < 30 || t > 52) return; x = ((uint32_t) a & 0xFFFFF) | 0x100000;
+    x = s | (t >= 32 ? x >> (t - 32) : x << (32 - t) | (uint32_t) (a >> 32) >> t); }	/* (as a float; no VFP here, as there may be none) */
+  at[0] = 1; at[1] = d ? 2 : 0; at[2] = at[3] = 0;		/* where the answer is: 1, its first word; 2, its second */
+  again:
+  for (n = 0;; n++, p++)
+  {
+    uint32_t q = *p, rd = q >> 12 & 15, rn = q >> 16 & 15;
+    if (q >> 24 == 0xEB) break;
+    if (n == 8 || q >> 28 != 14) goto stop;
+    if ((q & 0x0FF00FFF) == 0x02200102 && rd == rn && rd < 4) continue;		/* EOR rd, rd, #1 << 31: a minus sign, for later */
+    if ((q & 0x0FFF0FF0) == 0x01A00000) { t = (q & 15) < 4 ? at[q & 15] : 0; if (rd < 4) at[rd] = t; else if (t || rd == 15) goto stop; }	/* MOV rd, rm */
+    else if (((q & 0x0E100000) == 0x02000000 && (q >> 23 & 3) != 2) || (q & 0x0F700000) == 0x05100000 || (q & 0x0F700000) == 0x05000000)
+    { if ((q & 0x0F100000) == 0x05000000) goto stop; if ((rn < 4 && at[rn]) || rd == 15) goto stop; if (rd < 4) at[rd] = 0; }		/* rd = rn op #n; LDR rd, [rn, #n] */
+    else if ((q & 0x0FE00000) == 0x03A00000 || (q & 0x0FE00000) == 0x03E00000) { if (rd == 15) goto stop; if (rd < 4) at[rd] = 0; }	/* MOV or MVN rd, #n */
+    else goto stop;
+  }
+  { uint32_t to = (uint32_t) (p + 2) + ((int32_t) (*p << 8) >> 6); for (i = 0; ops[i] != 1 && (ops[i] & ~1u) != to; i++); if (ops[i] == 1) goto stop; }
+  t = d || wide ? at[0] == 1 && at[1] == 2 ? 1 : at[2] == 1 && at[3] == 2 ? 2 : 0 : at[0] == 1 ? 1 : at[1] == 1 ? 2 : 0;	/* its first number, or its second */
+  if (!t) goto stop;
+  if (i < 2)
+  {
+    if (n || i != d || wide) goto stop;
+    if (d) { w[0] = s | 0x3C01; w[5] += 4; return; }		/* _d2f: done here, so go back past it */
+    wide = 1; at[0] = 1; at[1] = 2; at[2] = at[3] = 0; p++; goto again;		/* _f2d: what's after that? */
+  }
+  if (i < 11)		/* floor and so on (the float ones have a double given to them): the same */
+  { if (n || (i < 6 ? !d : !wide)) goto stop; if (i == 10 && s) { w[0] = x; return; } w[5] += d ? 4 : 8; return; }	/* (but a square root of a negative is an error) */
+  i -= 11; if ((i & 1) != (d | wide)) goto stop;
+  x2 = d ? 0xFFFFF : 0x7FFFFF;
+  switch (i >> 1)
+  {
+    case 0: w[0] = s; w[1] = 0; return;		/* multiply */
+    case 1: case 2: if (t == (i >> 1)) { imp___mwc_fpraise (2); w[0] = s | (d ? 0x7FF00000 : 0x7F800000); w[1] = 0; return; }	/* divide, and the other way round */
+    case 3: case 4: case 5: w[0] = x; if (d) w[1] = x1; return;		/* add, subtract: the number itself */
+    default: w[0] = s | (wide ? x : x2); if (d) w[1] = ~0u; return;		/* compare: bigger than the other subnormals */
+  }
+  stop:
+  if (wide) { w[0] = s | 0x3F81; w[1] = x << 9 >> 1; w[5] += 4; }		/* _f2d: done here */
+}
 D2 (fmax) F2 (fmaxf) D2 (fmin) F2 (fminf)
 /* past the biggest number is an overflow */
-D X(nextafter) (D a, D b) { D r; CK (a); CK (b); r = out (nextafter (in (a), in (b))); if (__builtin_expect (IS (r), 0) && !IS (a) && !ISN (r)) imp___mwc_fpraise (4 | 32); if (!((uint32_t) r << 1 >> 21) && in (a) != in (b)) imp___mwc_fpraise (24); return r; }
+D X(nextafter) (D a, D b) { D r; CK (a); CK (b); if (!NN (a, b)) return nn (a, b); r = out (nextafter (in (a), in (b))); if (__builtin_expect (IS (r), 0) && !IS (a) && !ISN (r)) imp___mwc_fpraise (4 | 32); if (!((uint32_t) r << 1 >> 21) && in (a) != in (b)) imp___mwc_fpraise (24); return r; }
 F X(nextafterf) (D a, D b) { F r; CK (a); NF (a); CK (b); NF (b); r = fout (nextafterf (nin (a), nin (b))); if (__builtin_expect ((r << 1) == 0xFF000000u, 0) && !IS (a)) imp___mwc_fpraise (4 | 32); if (!(r << 1 >> 24) && nin (a) != nin (b)) imp___mwc_fpraise (24); return r; }
 F X(nexttowardf) (D a, D b)
 {

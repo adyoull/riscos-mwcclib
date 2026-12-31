@@ -15,6 +15,7 @@ cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwcfpe c.mwcfpe
 cc -c -c99 -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.mwxmath c.mwxmath
 objasm -apcs 3/32bit s.mwchuge o.mwchuge
 objasm -apcs 3/32bit s.mwccxcmp o.mwccxcmp
+objasm -apcs 3/32bit/softfp s.mwccxx o.mwccxx
 objasm -apcs 3/32bit s.mwcstart o.mwcstart
 objasm -apcs 3/32bit/fpe3 s.mwcstub1 o.mwcstub1
 objasm -apcs 3/32bit/fpe3 s.mwcstub2 o.mwcstub2
@@ -48,7 +49,9 @@ objasm -apcs 3/32bit s.mwxfpa o.mwxfpa
 objasm -apcs 3/32bit s.mwxfcore o.mwxfcore
 objasm -apcs 3/32bit s.mwxfmisc o.mwxfmisc
 objasm -apcs 3/32bit s.mwxroute o.mwxroute
+objasm -apcs 3/32bit s.mwxodd o.mwxodd
+objasm -apcs 3/32bit s.mwcjmp o.mwcjmp
 objasm -apcs 3/32bit/softfp s.mwxcfn o.mwxcfn
-libfile -c -o o.MWCCLib o.mwcstart o.mwcstub1 o.mwcstub2 o.mwcstub3 o.mwcstub4 o.mwcstub5 o.mwcstub6 o.mwcstub7 o.mwcstub8 o.mwchuge o.mwcnarrow o.mwcmisc99 o.mwctrig99 o.mwcexp99 o.mwcspec99 o.mwccore o.mwcmisc o.mwctrig o.mwcexp o.mwcspec o.mwcdec o.mwcsoft o.mwcfcore o.mwcfmisc o.mwcftrig o.mwcfexp o.mwcfspec o.mwccxfn o.mwccxop o.mwccxcmp o.mwcmore o.mwcinit o.mwcexit o.mwcprintf o.mwcfpprint o.mwcscanf o.mwxroute o.mwxcfn o.mwxcore o.mwxmisc o.mwxsoft o.mwxfpa o.mwxfcore o.mwxfmisc o.mwcfpe o.mwxmath
+libfile -c -o o.MWCCLib o.mwcstart o.mwcjmp o.mwcstub1 o.mwcstub2 o.mwcstub3 o.mwcstub4 o.mwcstub5 o.mwcstub6 o.mwcstub7 o.mwcstub8 o.mwchuge o.mwcnarrow o.mwcmisc99 o.mwctrig99 o.mwcexp99 o.mwcspec99 o.mwccore o.mwcmisc o.mwctrig o.mwcexp o.mwcspec o.mwcdec o.mwcsoft o.mwcfcore o.mwcfmisc o.mwcftrig o.mwcfexp o.mwcfspec o.mwccxfn o.mwccxop o.mwccxcmp o.mwccxx o.mwcmore o.mwcinit o.mwcexit o.mwcprintf o.mwcfpprint o.mwcscanf o.mwxroute o.mwxodd o.mwxcfn o.mwxcore o.mwxmisc o.mwxsoft o.mwxfpa o.mwxfcore o.mwxfmisc o.mwcfpe o.mwxmath
 cc -c -c99 -Otime -apcs 3/32bit -IC: -o o.checkobjs c.checkobjs
 link -aif -o CheckObjs o.checkobjs C:o.stubs

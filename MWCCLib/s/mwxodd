@@ -1,0 +1,177 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; Made by make/onelib.py. Do not edit.
+; fmod, remainder and their float forms with -DMWC_FPA. If the first number is a subnormal, __mwf_odd (make/g_miscx.c)
+; looks at what the program does next with the answer, as FPEmulator's depends on it.
+        AREA    |C$$code$$MWCCLib|, CODE, READONLY
+        IMPORT  |__mwf_odd|
+        EXPORT  |__mwo_fmod|
+        IMPORT  |__mwo_fmod_at|
+|__mwo_fmod|
+        MOV     ip, r0, LSL #1
+        MOVS    ip, ip, LSR #21
+        BEQ     %FT1
+        LDR     ip, %FT2
+        LDR     pc, [ip]
+1       SUB     sp, sp, #8
+        MOV     ip, #1
+        STR     ip, [sp, #4]
+        STMFD   sp!, {r0-r4, lr}
+        LDR     ip, %FT2
+        MOV     lr, pc
+        LDR     pc, [ip]
+        MOV     r2, r1
+        MOV     r1, r0
+        MOV     r0, sp
+        ADR     r3, |__mwo_ops|
+        BL      |__mwf_odd|
+        LDMFD   sp!, {r0-r4, lr}
+        ADD     sp, sp, #8
+        MOV     pc, lr
+2       DCD     |__mwo_fmod_at|
+        EXPORT  |__mwo_fmodf|
+        IMPORT  |__mwo_fmodf_at|
+|__mwo_fmodf|
+        MOV     ip, r0, LSL #1
+        MOV     ip, ip, LSR #21
+        CMP     ip, #&380
+        BLS     %FT1
+        LDR     ip, %FT2
+        LDR     pc, [ip]
+1       SUB     sp, sp, #8
+        MOV     ip, #0
+        STR     ip, [sp, #4]
+        STMFD   sp!, {r0-r4, lr}
+        LDR     ip, %FT2
+        MOV     lr, pc
+        LDR     pc, [ip]
+        MOV     r2, r1
+        MOV     r1, r0
+        MOV     r0, sp
+        ADR     r3, |__mwo_ops|
+        BL      |__mwf_odd|
+        LDMFD   sp!, {r0-r4, lr}
+        ADD     sp, sp, #8
+        MOV     pc, lr
+2       DCD     |__mwo_fmodf_at|
+        EXPORT  |__mwo_remainder|
+        IMPORT  |__mwf_remainder|
+|__mwo_remainder|
+        MOV     ip, r0, LSL #1
+        MOVS    ip, ip, LSR #21
+        BEQ     %FT1
+        LDR     ip, %FT2
+        MOV     pc, ip
+1       SUB     sp, sp, #8
+        MOV     ip, #1
+        STR     ip, [sp, #4]
+        STMFD   sp!, {r0-r4, lr}
+        LDR     ip, %FT2
+        MOV     lr, pc
+        MOV     pc, ip
+        MOV     r2, r1
+        MOV     r1, r0
+        MOV     r0, sp
+        ADR     r3, |__mwo_ops|
+        BL      |__mwf_odd|
+        LDMFD   sp!, {r0-r4, lr}
+        ADD     sp, sp, #8
+        MOV     pc, lr
+2       DCD     |__mwf_remainder|
+        EXPORT  |__mwo_remainderf|
+        IMPORT  |__mwf_remainderf|
+|__mwo_remainderf|
+        MOV     ip, r0, LSL #1
+        MOV     ip, ip, LSR #21
+        CMP     ip, #&380
+        BLS     %FT1
+        LDR     ip, %FT2
+        MOV     pc, ip
+1       SUB     sp, sp, #8
+        MOV     ip, #0
+        STR     ip, [sp, #4]
+        STMFD   sp!, {r0-r4, lr}
+        LDR     ip, %FT2
+        MOV     lr, pc
+        MOV     pc, ip
+        MOV     r2, r1
+        MOV     r1, r0
+        MOV     r0, sp
+        ADR     r3, |__mwo_ops|
+        BL      |__mwf_odd|
+        LDMFD   sp!, {r0-r4, lr}
+        ADD     sp, sp, #8
+        MOV     pc, lr
+2       DCD     |__mwf_remainderf|
+|__mwo_ops|
+        IMPORT  |_f2d|
+        DCD     |_f2d|
+        IMPORT  |_d2f|
+        DCD     |_d2f|
+        IMPORT  |floor|
+        DCD     |floor|
+        IMPORT  |ceil|
+        DCD     |ceil|
+        IMPORT  |trunc|
+        DCD     |trunc|
+        IMPORT  |rint|
+        DCD     |rint|
+        IMPORT  |floorf|
+        DCD     |floorf|
+        IMPORT  |ceilf|
+        DCD     |ceilf|
+        IMPORT  |truncf|
+        DCD     |truncf|
+        IMPORT  |rintf|
+        DCD     |rintf|
+        IMPORT  |sqrtf|
+        DCD     |sqrtf|
+        IMPORT  |_fmul|
+        DCD     |_fmul|
+        IMPORT  |_dmul|
+        DCD     |_dmul|
+        IMPORT  |_fdiv|
+        DCD     |_fdiv|
+        IMPORT  |_ddiv|
+        DCD     |_ddiv|
+        IMPORT  |_frdiv|
+        DCD     |_frdiv|
+        IMPORT  |_drdiv|
+        DCD     |_drdiv|
+        IMPORT  |_fadd|
+        DCD     |_fadd|
+        IMPORT  |_dadd|
+        DCD     |_dadd|
+        IMPORT  |_fsub|
+        DCD     |_fsub|
+        IMPORT  |_dsub|
+        DCD     |_dsub|
+        IMPORT  |_frsb|
+        DCD     |_frsb|
+        IMPORT  |_drsb|
+        DCD     |_drsb|
+        IMPORT  |_feq|
+        DCD     |_feq|
+        IMPORT  |_deq|
+        DCD     |_deq|
+        IMPORT  |_fneq|
+        DCD     |_fneq|
+        IMPORT  |_dneq|
+        DCD     |_dneq|
+        IMPORT  |_fgr|
+        DCD     |_fgr|
+        IMPORT  |_dgr|
+        DCD     |_dgr|
+        IMPORT  |_fgeq|
+        DCD     |_fgeq|
+        IMPORT  |_dgeq|
+        DCD     |_dgeq|
+        IMPORT  |_fls|
+        DCD     |_fls|
+        IMPORT  |_dls|
+        DCD     |_dls|
+        IMPORT  |_fleq|
+        DCD     |_fleq|
+        IMPORT  |_dleq|
+        DCD     |_dleq|
+        DCD     1
+        END

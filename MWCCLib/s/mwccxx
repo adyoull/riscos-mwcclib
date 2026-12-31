@@ -1,0 +1,36 @@
+; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+; MWCCLib: made by make/cplx.py. Do not edit.
+; For c.mwccxop and c.mwccxfn: CLib's own sums with complex numbers, which only a program compiled with -DMWC_FPA has
+; (s.mwxfpa). WEAK: 0 in one that hasn't, and nothing calls them there
+        AREA    |C$$data$$MWCcx|, DATA, READONLY
+        EXPORT  |__mwc_cxx|
+|__mwc_cxx|
+        IMPORT  |__mwf_cx_mul|, WEAK
+        DCD     |__mwf_cx_mul|
+        IMPORT  |__mwf_cx_div|, WEAK
+        DCD     |__mwf_cx_div|
+        IMPORT  |__mwf_cx_logabs|, WEAK
+        DCD     |__mwf_cx_logabs|
+        IMPORT  |__mwf_cx_sqrt|, WEAK
+        DCD     |__mwf_cx_sqrt|
+        IMPORT  |__mwf_cx_pol|, WEAK
+        DCD     |__mwf_cx_pol|
+        EXPORT  |__mwc_cxr|
+|__mwc_cxr|
+        IMPORT  |__mwf_d_sin|, WEAK
+        DCD     |__mwf_d_sin|
+        IMPORT  |__mwf_d_cos|, WEAK
+        DCD     |__mwf_d_cos|
+        IMPORT  |__mwf_d_tan|, WEAK
+        DCD     |__mwf_d_tan|
+        IMPORT  |__mwf_d_sqrt|, WEAK
+        DCD     |__mwf_d_sqrt|
+        IMPORT  |__mwf_d_exp|, WEAK
+        DCD     |__mwf_d_exp|
+        IMPORT  |_new_cosh|, WEAK
+        DCD     |_new_cosh|
+        IMPORT  |_new_sinh|, WEAK
+        DCD     |_new_sinh|
+        IMPORT  |_new_tanh|, WEAK
+        DCD     |_new_tanh|
+        END

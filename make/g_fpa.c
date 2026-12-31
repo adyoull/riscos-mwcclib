@@ -18,8 +18,9 @@ static D fin (u64 r, u32 f) { if (f & F_OF) f |= F_IX; if (f) imp___mwc_fpraise 
 static F finf (u64 r, u32 f) { if (f & F_OF) f |= F_IX; if (f) imp___mwc_fpraise (f); return fbits (r); }
 static u64 narrow (u64 b, u32 *f) { R r; if (ISNAN (b)) return q (b) & ~0x1FFFFFFFull; if (ISINF (b)) return b; r.x = fromd (b); r.st = 0; return tod (r, 1, f); }
 /* a float argument comes as a double: MVFS, errors and all */
-static u64 nar (D a) { u64 b = W (a); u32 f = 0; if (ISSN (b)) f = F_IV; else { b = narrow (b, &f); } if (f) { imp___mwc_fpraise (f); if (f & F_IV) return DNAN; } return b; }
+static u64 nar (D a) { u64 b = W (a); u32 f = 0; if (ISSN (b)) f = F_IV; b = narrow (b, &f); if (f) imp___mwc_fpraise (f); return b; }
 static R mulr (X a, X b) { R r; u32 f = 0; r.x = mul (a, b, ZERO, &f); r.st = !!(f & F_IX); return r; }
+#include "cx.h"
 #define ERN(e,r) { u64 v = r; if (e) imp___mwc_seterr (e); return W (v); }
 D X_(exp) (D a) { int e; ERN (e, c_exp (W (a), &e)) }
 D X_(sin) (D a) { int e; ERN (e, c_sin (W (a), 0, &e)) }
@@ -28,13 +29,13 @@ D X_(tan) (D a) { int e; ERN (e, c_tan (W (a), &e)) }
 D X_(asin) (D a) { int e; ERN (e, c_asin (W (a), 0, &e)) }
 D X_(acos) (D a) { int e; ERN (e, c_asin (W (a), 1, &e)) }
 D X_(pow) (D a, D b) { int e; ERN (e, c_pow (W (a), W (b), &e)) }
-D X_(log) (D a) { int e; u32 f = 0; u64 b = W (a), r; if (ISSN (b)) return fin (DNAN, F_IV); r = c_log (b, 0, &e, &f); if (e) imp___mwc_seterr (e); return fin (r, f); }
-D X_(log10) (D a) { int e; u32 f = 0; u64 b = W (a), r; if (ISSN (b)) return fin (DNAN, F_IV); r = c_log (b, 1, &e, &f); if (e) imp___mwc_seterr (e); return fin (r, f); }
-D X_(atan) (D a) { u32 f = 0; u64 b = W (a), r; if (ISSN (b)) return fin (DNAN, F_IV); r = c_atan (b, &f); return fin (r, f); }
+D X_(log) (D a) { int e; u32 f = 0; u64 b = W (a), r; if (ISSN (b)) return fin (q (b), F_IV); r = c_log (b, 0, &e, &f); if (e) imp___mwc_seterr (e); return fin (r, f); }
+D X_(log10) (D a) { int e; u32 f = 0; u64 b = W (a), r; if (ISSN (b)) return fin (q (b), F_IV); r = c_log (b, 1, &e, &f); if (e) imp___mwc_seterr (e); return fin (r, f); }
+D X_(atan) (D a) { u32 f = 0; u64 b = W (a), r; if (ISSN (b)) return fin (q (b), F_IV); r = c_atan (b, &f); return fin (r, f); }
 D X_(__mwc_xsqrt) (D a)
 {
   u64 b = W (a); R r; u32 f = 0;
-  if (ISSN (b)) return fin (DNAN, F_IV);
+  if (ISSN (b)) return fin (b, F_IV);
   if (ISNAN (b)) return W (q (b));
   if (!(b << 1)) return a;
   if (b >> 63) { imp___mwc_seterr (E_DOM); return W (SGN | DHUGE); }
@@ -45,7 +46,7 @@ D X_(__mwc_xsqrt) (D a)
 static u64 ins (u64 b, int op, int sgl, u32 *f)
 {
   R a; u32 g = 0; int ok = 1; X x;
-  if (ISSN (b)) { *f |= F_IV; return DNAN; }
+  if (ISSN (b)) { *f |= F_IV; return q (b); }
   if (ISNAN (b)) return q (b);
   x = fromd (b);
   if (op < 2) { if (!x.m) { *f |= F_DZ; return SGN | DINF; } if (x.s) ok = 0; else if (ISINF (b)) return b; else a = lgn (x, op, 0, &g); }
@@ -55,14 +56,14 @@ static u64 ins (u64 b, int op, int sgl, u32 *f)
   else if (!x.m && op != 7) return op == 4 ? 0x3FF0000000000000ull : b;
   else if (ISINF (b)) ok = 0;
   else ok = op == 5 ? tanx (x, &a, &g) : op < 5 ? sincos (x, op == 4, &a, &g) : asnacs (x, op == 7, &a, &g);
-  if (!ok) { *f |= F_IV; return DNAN; }
+  if (!ok) { *f |= F_IV; if (op > 4 && op < 8 && !ISINF (b)) return op == 5 ? (b & SGN) | WHY (0x12) : op == 6 ? SGN | WHY (0x14) : WHY (0x14); return op == 9 ? SGN | WHY (0x0B) : WHY (op < 2 ? 0x18 : op > 5 ? 0x15 : (op == 5 ? 0x13 : 0x10 + ISINF (b))); }
   return tod (a, sgl, f);
 }
 #define FI(n,op) F X_(n) (D a) { u32 f = 0; u64 r = ins (nar (a), op, 1, &f); return finf (r, f); }
 FI (logf, 0) FI (log10f, 1) FI (expf, 2) FI (sinf, 3) FI (cosf, 4) FI (tanf, 5) FI (asinf, 6) FI (acosf, 7) FI (atanf, 8) FI (sqrtf, 9)
 /* what CLib's own C calls: the instruction, traps and all */
 #define DI(n,op) D X_(__mwc_d_##n) (D a) { u32 f = 0; u64 r = ins (W (a), op, 0, &f); return fin (r, f); }
-DI (log, 0) DI (exp, 2) DI (sin, 3)
+DI (log, 0) DI (exp, 2) DI (sin, 3) DI (cos, 4) DI (tan, 5) DI (sqrt, 9)
 F X_(powf) (D a, D b) { u32 f = 0; u64 x = nar (a), y = nar (b), r = i_pow (x, y, 1, &f); return finf (r, f); }
 static const X L2E = K (00003FFF, B8AA3B29, 5C17F0BC), LE2 = K (00003FFE, B17217F7, D1CF79AC), THIRD = K (00003FFD, AAAAAAAA, AAAAAAAB);
 static u64 xexp2 (u64 b, int sgl, u32 *f)
@@ -123,7 +124,7 @@ static u64 xlog1p (u64 b, int sgl, u32 *fl)
   x = fromd (b);
   if (cmp (x, mh) <= 0)
     {
-      y = A3 (x, ONE); if (!y.m) { *fl |= F_DZ; return SGN | DINF; } if (y.s) { *fl |= F_IV; return DNAN; }
+      y = A3 (x, ONE); if (!y.m) { *fl |= F_DZ; return SGN | DINF; } if (y.s) { *fl |= F_IV; return WHY (0x18); }
       return tod (lgn (y, 0, 0, f), 0, fl);	/* (D in the float one too) */
     }
   y = A3 (x, ONE); if (!cmp (y, ONE)) { *fl |= g & F_IX; return b; }
@@ -138,17 +139,7 @@ F X_(log1pf) (D a)
 /* POL (x, y): the angle of (x, y) */
 F X_(atan2f) (D ay, D ax)
 {
-  u64 y = nar (ay), x = nar (ax); u32 f = 0, g = 0; X a, b, r; int inf = 0, k = 0, s;
-  if (ISSN (x) || ISSN (y)) return finf (DNAN, F_IV);
-  if (ISNAN (x)) return fbits (q (x));
-  if (ISNAN (y)) return fbits (q (y));
-  if ((x << 1) == (y << 1)) { x = (x & SGN) | 0x3FF0000000000000ull; if (y << 1) y = (y & SGN) | 0x3FF0000000000000ull; }
-  a = fromd (x); b = fromd (y); s = b.s;
-  if (!(y << 1) && !(x >> 63)) return fbits (y);
-  if (a.s) k = 7;
-  a.s = b.s = 0;
-  if (!a.m || ISINF (y)) { inf = 1; r = ONE; } else if (!b.m || ISINF (x)) { r = b; r.m = 0; r.e = 0; if (!k) return finf ((u64) s << 63, F_IX); } else r = divi (b, a, NEAR, &g);
-  { u64 v = tod (atnpol (r, inf, s, k, &g), 1, &f); return finf (v, f); }
+  u64 y = nar (ay), x = nar (ax), v; u32 f = 0; v = xpol (y, x, 1, &f); return finf (v, f);
 }
 /* a sum's answer is infinite or not a number: was it an error? op 1: a / b */
 static u32 why (u64 r, u64 a, u64 b, int op)
@@ -158,6 +149,13 @@ static u32 why (u64 r, u64 a, u64 b, int op)
   if (ISNAN (r)) return F_IV;
   if (ISINF (a) || ISINF (b)) return 0;
   return op && !(b << 1) ? F_DZ : F_OF;
+}
+/* and which one FPEmulator gives: the first that was one already, or one of its own. op 2: a * b */
+static u64 which (u64 a, u64 b, int op)
+{
+  if (ISNAN (a)) return q (a);
+  if (ISNAN (b)) return q (b);
+  return op ? ((a ^ b) & SGN) | WHY (op == 2 ? (ISINF (a) ? 5 : 6) : ISINF (a) ? 8 : 7) : WHY (4);
 }
 static u64 up (F v) { u32 s = v >> 31, e = v >> 23 & 255, m = v & 0x7FFFFF; u64 b = (u64) s << 63; if (e == 255) return b | DINF | (u64) m << 29; if (e) return b | (u64) (e + 896) << 52 | (u64) m << 29; if (m) { int k = clz64 (m); b |= (u64) (63 - k - 149 + 1023) << 52 | (((u64) m << k) & ~SGN) >> 11; } return b; }
 /* a small answer to a product (op 2) or a quotient (1): FPA calls it an underflow if it's rounded twice, first
@@ -176,10 +174,10 @@ D X_(__mwc_slowd) (D r, D a, D b, int op)
   u32 f = 0; u64 v = W (a);
   if (op >= 3) { if (ISSN (v)) f = F_IV; else narrow (v, &f); }
   else if ((W (r) >> 52 & 0x7FF) < 2) { if (op) f = under (v, W (b), op, 0); }
-  else f = why (W (r), v, W (b), op);
+  else { f = why (W (r), v, W (b), op); if (ISNAN (W (r))) { u64 w = which (v, W (b), op); r = W (w); } }
   if (f) imp___mwc_fpraise (op == 4 ? f : f | 32); return r;	/* (32: VFP has noted it already) */
 }
-F X_(__mwc_slowf) (F r, F a, F b, int op) { u32 f = 0; if ((r << 1 >> 24) < 2) { if (op) f = under (up (a), up (b), op, 1); } else f = why (up (r), up (a), up (b), op); if (f) imp___mwc_fpraise (f | 32); return r; }
+F X_(__mwc_slowf) (F r, F a, F b, int op) { u32 f = 0; if ((r << 1 >> 24) < 2) { if (op) f = under (up (a), up (b), op, 1); } else { f = why (up (r), up (a), up (b), op); if (ISNAN (up (r))) r = fbits (which (up (a), up (b), op)); } if (f) imp___mwc_fpraise (f | 32); return r; }
 /* a * b + c, rounded once, and its flags */
 static u64 xfma (u64 a, u64 b, u64 c, int sgl, u32 *fl)
 {
@@ -217,20 +215,20 @@ D X_(fma) (D a_, D b_, D c_)
   u64 a = W (a_), b = W (b_), c = W (c_), r; u32 f = 0; int as = ISNAN (a) || ISINF (a), bs = ISNAN (b) || ISINF (b), cs = ISNAN (c) || ISINF (c);
   if (cs && !as && !bs && a << 1 && b << 1) return W (ISNAN (c) ? q (c) : c);	/* (CLib just gives c) */
   if (cs && ISNAN (c) && !ISSN (c) && !ISNAN (a) && !ISNAN (b)) return c_;
-  if (ISSN (a) || ISSN (b) || ISSN (c)) return fin (DNAN, F_IV);
+  if (ISSN (a) || ISSN (b) || ISSN (c)) return fin (q (ISNAN (a) ? a : ISNAN (b) ? b : c), F_IV);
   if (ISNAN (a) || ISNAN (b)) return W (q (ISNAN (a) ? a : b));
   if (ISNAN (c)) return W (q (c));
-  if (as || bs) { u64 p = ((a ^ b) & SGN) | DINF; if (!(a << 1) || !(b << 1) || (ISINF (c) && c != p)) return fin (DNAN, F_IV); return W (p); }
+  if (as || bs) { u64 p = ((a ^ b) & SGN) | DINF; if (!(a << 1) || !(b << 1)) return fin (which (a, b, 2), F_IV); if (ISINF (c) && c != p) return fin (WHY (4), F_IV); return W (p); }
   if (cs) return c_;
   r = xfma (a, b, c, 0, &f); return fin (r, f);
 }
 F X_(fmaf) (D a_, D b_, D c_)
 {
   u64 a = nar (a_), b = nar (b_), c = nar (c_), r; u32 f = 0; int as = ISNAN (a) || ISINF (a), bs = ISNAN (b) || ISINF (b);
-  if ((ISINF (a) && !(b << 1)) || (ISINF (b) && !(a << 1))) return finf (DNAN, F_IV);
+  if ((ISINF (a) && !(b << 1)) || (ISINF (b) && !(a << 1))) return finf (which (a, b, 2), F_IV);
   if (ISNAN (a) || ISNAN (b)) return fbits (ISNAN (a) ? a : b);
   if (ISNAN (c)) return fbits (c);
-  if (as || bs) { u64 p = ((a ^ b) & SGN) | DINF; if (ISINF (c) && c != p) return finf (DNAN, F_IV); return fbits (p); }
+  if (as || bs) { u64 p = ((a ^ b) & SGN) | DINF; if (ISINF (c) && c != p) return finf (WHY (4), F_IV); return fbits (p); }
   if (ISINF (c)) return fbits (c);
   r = xfma (a, b, c, 1, &f); return finf (r, f);
 }

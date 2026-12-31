@@ -6,6 +6,7 @@ double __mwc_scalbn (double x, int n);
 float __mwc_scalbnf (float x, int n);
 double scalbln (double x, long n) { return __mwc_scalbn (x, (int) n); }
 float scalblnf (float x, long n) { return __mwc_scalbnf (x, (int) n); }
-double nan (const char *s) { word2 w; (void) s; w.hi = 0x7FF80000; w.lo = 0; return *(double *) &w; }
+extern int __mwc_route;		/* 1: -DMWC_FPA (c.mwcinit) */
+double nan (const char *s) { word2 w; (void) s; w.hi = 0x7FF80000; w.lo = __mwc_route ? 0x20000000 : 0;	/* (CLib's: 1 in a float's last place) */ return *(double *) &w; }
 float nanf (const char *s) { int w = 0x7FC00000; (void) s; return *(float *) &w; }
 double difftime (unsigned int t1, unsigned int t0) { return (double) t1 - (double) t0; }

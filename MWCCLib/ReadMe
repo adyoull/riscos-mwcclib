@@ -1,4 +1,4 @@
-MWCCLib 0.07 (30 December 2026)
+MWCCLib 0.08 (31 December 2026)
 Copyright (c) 2026 Andrew Youll. MIT licence, with parts under RISC_OSLib's
 Apache licence, musl's MIT licence, LLVM's Apache licence with exceptions,
 FPEmulator's BSD licence and GCC's libgcc (GPL 3 with its Runtime Library
@@ -164,9 +164,9 @@ What to know
     exp (1e4) is DBL_MAX, C99 ones such as log2 (0) can stop the program, and
     sums don't set <fenv.h>'s flags.
   - Complex numbers: catan and catanh are right without MWC_FPA, and wrong as
-    CLib's are with it (see above). With MWC_FPA the last digits can still
-    differ from FPA's. casinh and catanh lose digits near 0, as CLib's do. cc 5.97 has faults of its own with them and
-    /softfp, and says nothing about most:
+    CLib's are with it (see above). casinh and catanh lose digits near 0, as
+    CLib's do. cc 5.97 has faults of its own with them and /softfp, and says
+    nothing about most:
       -z loses the imaginary part         write z * -1
       x - I*y, x and y real, is x + 0i    write CMPLX (x, -y)
       float complex compares are wrong    cast them to double complex
@@ -174,14 +174,15 @@ What to know
         times a float imaginary is wrong  write CMPLX (0, f) for the imaginary
       imaginary variables                 minus one is 0, and cc stops at a real
                                           times one: keep to CMPLX (0, y)
-    With MWC_FPA, a complex divide with an infinity or NaN in it can also stop
-    the program where CLib's doesn't, if another of its numbers is near 1E308
-    or below 1E-308.
     <tgmath.h> isn't tested.
   - What isn't the same as FPA with MWC_FPA:
-    - the spare bits in a NaN that a function gives back.
-    - fmodf and remainderf of a number smaller than 1.2e-38: CLib
-      gives 0, this about 2.3e-41 (neither is right; the fast ones are).
+    - fmod, remainder, fmodf and remainderf of a subnormal (for a float, a
+      number smaller than 1.2e-38), if the answer goes in a variable first. FPA
+      then gives one of two wrong answers, as cc has the variable in a register
+      or in memory; this gives the second. (Used straight away it's as FPA's,
+      wrong too. The fast ones are right.)
+    - the sign of erfcf of a negative NaN, and which NaN a sum of two gives if
+      cc swaps them round.
     - a signalling NaN in a float: making it a double doesn't stop the program
       (and without VFP, isnan and the like of one do).
     - <fenv.h>'s flags after an error that stopped the program and was caught
@@ -199,8 +200,9 @@ What to know
     mistakes: "%.20g" of 70837978493230531000 loses the three zeros.
   - printf and scanf always use '.', whatever setlocale says.
   - After a failed assert the VFP context isn't given back (a little memory).
-  - In a job: sprintf, sscanf, strtod and the maths are fine. Don't use printf,
-    files or malloc there. errno is one word for all the cores.
+  - In a job: sprintf, sscanf, strtod, the maths, setjmp and longjmp are fine
+    (a longjmp must be to a setjmp in the same job function's call). Don't use
+    printf, files or malloc there. errno is one word for all the cores.
 
 Tested on an ARMX6 (C 5.97) and a Pi 4 (C 5.92), with MWC 1.27 and CLib 6.23.
 The fast way also in RPCEmu as a StrongARM Risc PC with RISC OS 5.31 and

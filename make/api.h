@@ -2,6 +2,7 @@
 /* CLib's functions round those: exp, log..., as its cl_body has them. Doubles are bit patterns. */
 #define DINF 0x7FF0000000000000ull
 #define DNAN 0x7FF8000000000000ull
+#define WHY(n) (DNAN | (u64) (n) << 29)	/* the NaN that FPEmulator makes, with its number for the reason */
 #define DHUGE 0x7FEFFFFFFFFFFFFFull
 #define SGN (1ull << 63)
 enum { E_NONE, E_DOM = 1, E_RANGE = 2 };
@@ -86,16 +87,16 @@ static u64 c_atan (u64 b, u32 *fl)
 static u64 i_pow (u64 a, u64 b, int sgl, u32 *f)
 {
   u32 g = 0; X x, y; int odd = 0, isint, e; R r;
-  if (ISSN (a) || ISSN (b)) { *f |= F_IV; return DNAN; }
+  if (ISSN (a) || ISSN (b)) { *f |= F_IV; return q (ISNAN (a) ? a : b); }
   if (ISNAN (a)) return q (a);
   if (ISNAN (b)) return q (b);
   y = fromd (b); e = y.e - 16383; isint = !ISINF (b) && (!y.m || e >= 63 || (e >= 0 && !(y.m << e << 1))); odd = isint && y.m && e >= 0 && e <= 63 && ((y.m >> (63 - e)) & 1);
   if (isint && !y.m) return 0x3FF0000000000000ull;
   odd &= a >> 63;
   if (!(a << 1)) { if (b >> 63) { *f |= F_DZ; return (u64) odd << 63 | DINF; } return isint ? (u64) odd << 63 : a; }
-  if ((a >> 63) && !isint) { *f |= F_IV; return DNAN; }
+  if ((a >> 63) && !isint) { *f |= F_IV; return WHY (0x19); }
   x = fromd (a & ~SGN);
-  if (!ISINF (a) && !cmp (x, ONE)) { if (ISINF (b)) { *f |= F_IV; return DNAN; } return (u64) odd << 63 | 0x3FF0000000000000ull; }
+  if (!ISINF (a) && !cmp (x, ONE)) { if (ISINF (b)) { *f |= F_IV; return WHY (a >> 63 ? 0x19 : 0x1B); } return (u64) odd << 63 | 0x3FF0000000000000ull; }
   if (odd && (!ISINF (a) || y.e < 16383 + 16)) *f |= F_IX;		/* (its sign changed: FPEmulator says so, even if it's exact) */
   if (ISINF (a) || ISINF (b))
     {

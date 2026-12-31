@@ -57,6 +57,10 @@ float (cimagf) (float complex z) { return cimagf (z); }
 float complex (conjf) (float complex z) { return N (crealf (z), -cimagf (z)); }
 #undef N
 
+/* With -DMWC_FPA: what CLib does, in FPA's extended precision (s.mwxfpa, through s.mwccxx: 0 multiply, 1 divide) */
+extern int __mwc_route; extern void (*const __mwc_cxx[5]) (double *, int);
+#define AS_FPA(n,s,T,a,b,c,d) if (__mwc_route) { double v[4], x, y; v[0] = a; v[1] = b; v[2] = c; v[3] = d; __mwc_cxx[n] (v, s); x = v[0]; y = v[1]; return (T complex) (x + I * y); }
+
 float complex _cxd_to_cxf (double a, double b) { float x = (float) a, y = (float) b; return (float complex) (x + I * y); }
 double complex _cxf_to_cxd (int a, int b) { return (double) W (a) + I * (double) W (b); }
 
@@ -65,7 +69,9 @@ double complex _cxf_to_cxd (int a, int b) { return (double) W (a) + I * (double)
 #define FLAT(x) if (isnan (x)) x = __copysignd (0.0, x)
 double complex _cxd_mul (double a, double b, double c, double d)
 {
-    double ac = a * c, bd = b * d, ad = a * d, bc = b * c, x = ac - bd, y = ad + bc;
+    double ac, bd, ad, bc, x, y;
+    AS_FPA (0, 0, double, c, d, a, b)	/* (cc gives them the other way round from FPA: it matters for which NaN comes out) */
+    ac = a * c; bd = b * d; ad = a * d; bc = b * c; x = ac - bd; y = ad + bc;
     if (x != x && y != y)
     {
         int again = 0;
@@ -91,6 +97,7 @@ static int scale (double *a, double *b)		/* the bigger one to between 1 and 2, i
 double complex _cxd_div (double a, double b, double c, double d)
 {
     double q, x, y, m; int n = 0;
+    AS_FPA (1, 0, double, a, b, c, d)
     if (!(MILD (a) && MILD (b) && MILD (c) && MILD (d))) n = scale (&a, &b) - scale (&c, &d);
     q = c * c + d * d;
     x = a * c + b * d; y = b * c - a * d;
@@ -106,7 +113,7 @@ double complex _cxd_div (double a, double b, double c, double d)
     return x + I * y;
 }
 /* a float's sums can't overflow a double, or lose anything in one */
-float complex _cxf_mul (int a, int b, int c, int d) { return (float complex) _cxd_mul (W (a), W (b), W (c), W (d)); }
-float complex _cxf_div (int a, int b, int c, int d) { return (float complex) _cxd_div (W (a), W (b), W (c), W (d)); }
+float complex _cxf_mul (int a, int b, int c, int d) { AS_FPA (0, 1, float, W (c), W (d), W (a), W (b)) return (float complex) _cxd_mul (W (a), W (b), W (c), W (d)); }
+float complex _cxf_div (int a, int b, int c, int d) { AS_FPA (1, 1, float, W (a), W (b), W (c), W (d)) return (float complex) _cxd_div (W (a), W (b), W (c), W (d)); }
 double complex _cxd_rdv (double a, double b, double c, double d) { return _cxd_div (c, d, a, b); }
-float complex _cxf_rdv (int a, int b, int c, int d) { return (float complex) _cxd_div (W (c), W (d), W (a), W (b)); }
+float complex _cxf_rdv (int a, int b, int c, int d) { return _cxf_div (c, d, a, b); }

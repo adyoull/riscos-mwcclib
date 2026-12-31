@@ -7,7 +7,7 @@ MWCCLib makes `float` and `double` much quicker in C programs built with ROOL's 
 
 With [MWC](https://github.com/adyoull/riscos-mwc), your program can also share floating-point work among the processor's other cores: [worked example 4](docs/DEVELOPER-GUIDE.md#worked-example-4-using-the-worker-cores) shows how. MWCCLib doesn't need MWC.
 
-- **Version:** 0.07 (30 December 2026). [What's changed](CHANGELOG.md).
+- **Version:** 0.08 (31 December 2026). [What's changed](CHANGELOG.md).
 - **Download:** the zip from [the releases page](https://github.com/adyoull/riscos-mwcclib/releases). It keeps the RISC OS file types.
 - **Start here:** [the developer guide](docs/DEVELOPER-GUIDE.md), with a quick start and six worked examples.
 - **Does it work?** [Real programs built with MWCCLib](docs/REAL-PROGRAMS.md): Fireworkz, PipeDream 4, smallpt, GenANN, Lua, cJSON and zlib, with every test.
@@ -58,7 +58,7 @@ Delete all your old object files first: a mixture links without an error and giv
   <img src="docs/images/which.svg" alt="Leave a program alone if it does little floating point, and none on a worker core; use -DMWC_FPA if it needs CLib's own answers; otherwise use Fast">
 </picture>
 
-If your program must give exactly the answers it gave before, or relies on 1/0 stopping it, use FPA compatibility mode: add `-DMWC_FPA`. In complex functions the last digits can still differ. It copies CLib's mistakes too, on purpose.
+If your program must give exactly the answers it gave before, or relies on 1/0 stopping it, use FPA compatibility mode: add `-DMWC_FPA`. It copies CLib's mistakes too, on purpose.
 
 ## How it works
 

@@ -54,9 +54,17 @@
 #define cosh __mwf_cosh
 #define __mwc_coshf __mwf_coshf
 #define coshf __mwf_coshf
+#define __mwc_cx_div __mwf_cx_div
+#define __mwc_cx_logabs __mwf_cx_logabs
+#define __mwc_cx_mul __mwf_cx_mul
+#define __mwc_cx_pol __mwf_cx_pol
+#define __mwc_cx_sqrt __mwf_cx_sqrt
+#define __mwc_d_cos __mwf_d_cos
 #define __mwc_d_exp __mwf_d_exp
 #define __mwc_d_log __mwf_d_log
 #define __mwc_d_sin __mwf_d_sin
+#define __mwc_d_sqrt __mwf_d_sqrt
+#define __mwc_d_tan __mwf_d_tan
 #define __mwc_dtod __mwf_dtod
 #define __mwc_erf __mwf_erf
 #define erf __mwf_erf
@@ -205,6 +213,7 @@
 #define nextafterf __mwf_nextafterf
 #define __mwc_nexttowardf __mwf_nexttowardf
 #define nexttowardf __mwf_nexttowardf
+#define __mwc_odd __mwf_odd
 #define __mwc_pow __mwf_pow
 #define pow __mwf_pow
 #define __mwc_powf __mwf_powf

@@ -12,7 +12,7 @@ MWCCLib makes floating point much quicker in C programs built with ROOL’s DDE.
 
 Use it when your program does real floating-point work, or needs `float` or `double` on a worker core. A program that only uses whole numbers gains nothing from it.
 
-It was tested with Norcroft C 5.92 on a Pi 4 and C 5.97 on an ARMX6. The timed programs were built once, with C 5.97, and the same files were run on both machines. This guide is for version 0.07. The number goes up by 0.01 with every build, and it’s on the first line of the library’s ReadMe.
+It was tested with Norcroft C 5.92 on a Pi 4 and C 5.97 on an ARMX6. The timed programs were built once, with C 5.97, and the same files were run on both machines. This guide is for version 0.08. The number goes up by 0.01 with every build, and it’s on the first line of the library’s ReadMe.
 
 ### Where to start
 
@@ -101,7 +101,7 @@ Start with the fast build. The other one is FPA compatibility mode: add `-DMWC_F
 
 |  | -DMWC_FPA | Fast |
 | --- | --- | --- |
-| Answers | The same as CLib. In complex functions the last digits can differ | Right to the last digit or two |
+| Answers | The same as CLib | Right to the last digit or two |
 | CLib’s mistakes | **Copied on purpose** | Right |
 | 1/0 | Stops the program with SIGFPE | Gives infinity |
 | `log(-1)` | -DBL_MAX, as CLib | NaN |
@@ -161,13 +161,15 @@ Floating-point calls stay inside your program. Everything else, such as `malloc`
 
 MWCCLib exports the same names as CLib, so your source still calls `sin`, `printf` and `strtod`. It has its own copy of CLib’s stubs, made from ROOL’s source, in which the floating-point entries have new names such as `__clib_sin`. That leaves the plain names free for MWCCLib’s own functions.
 
+**`setjmp` and `longjmp`** go to CLib on core 0. CLib’s save FPA registers, so they can’t run on a worker core: there, MWCCLib does the job itself. Your `float` and `double` variables are in ordinary registers or on the stack, so nothing is lost. `_kernel_init` and `_kernel_system` use FPA too, but only ever run on core 0.
+
 Its headers are CLib’s own with a small block added for `/softfp`. A program built the ordinary way with them is unaffected.
 
 |  | CLib (FPA) | -DMWC_FPA | Fast |
 | --- | --- | --- | --- |
 | A double sum | FPA instruction, trapped by FPEmulator | A call to a VFP instruction, with FPA’s errors | A call to a VFP instruction |
 | sin, exp, pow | FPA instructions, trapped | FPA’s own methods on VFP | musl’s methods on VFP |
-| Answers | CLib’s | The same bits as CLib, except for complex functions | Right to the last digit or two |
+| Answers | CLib’s | The same bits as CLib | Right to the last digit or two |
 | 1/0 | Stops the program | Stops the program | Infinity |
 | printf and strtod digits | 17, and the last ones can be wrong | As CLib | Right to 18 digits (printf); strtod exact |
 | On MWC’s worker cores | Stops: no FPEmulator there | Works | Works |
@@ -522,7 +524,8 @@ The answer was the same to the last bit on one core and on four. The CLib build 
 
 ### Rules for the function
 
-- **Fine on a worker:** sums, the maths functions, `sprintf`, `sscanf`, `strtod`, `memcpy` and `strlen`.
+- **Fine on a worker:** sums, the maths functions, `sprintf`, `sscanf`, `strtod`, `memcpy`, `strlen`, `setjmp` and `longjmp`.
+- **A `longjmp` must stay inside one call of your function,** back to a `setjmp` that the same call made. Catch the error there, and give core 0 a value that says so.
 - **Not on a worker:** `printf`, files, `malloc`, `_kernel_swi` and the Wimp.
 - **`errno` is one word for all the cores,** so don’t use it in the function. Check the value instead.
 - **Each item writes its own memory,** or takes a lock with `mwcj_lock`.
@@ -675,12 +678,12 @@ A `double` is two 32-bit words. The DDE keeps the high one first, and VFP wants 
 Keep the CLib build and compare the two programs’ answers as files, not by eye.
 
 1. Build with CLib first, and save its answers: a CSV export, a saved document or printed output.
-2. Build with `-DMWC_FPA` and compare. Ordinary sums and maths should match exactly. Only complex functions should differ, in their last digits. (`fmodf` and `remainderf` can too, but only for numbers smaller than 1.2e-38.)
+2. Build with `-DMWC_FPA` and compare. Every answer should match exactly. [ACCURACY.md](ACCURACY.md#where--dmwc_fpa-isnt-clib-to-the-last-bit) has the few exceptions.
 3. Make the fast build and compare again. Expect differences in the last digit or two, infinities where CLib stopped or gave a huge number, and right answers where CLib has a mistake.
 4. Look into anything else. If step 2 passed and step 3 shows a big difference, check the table of CLib’s mistakes below first.
 5. Print numbers with `%.17g` when you compare. Fewer digits hide small differences.
 
-A difference that’s larger than a last digit in step 2 usually means an object is still compiled for FPA. `MWCCLib:CheckObjs` finds it.
+A difference in step 2 usually means an object is still compiled for FPA. `MWCCLib:CheckObjs` finds it.
 
 Leave clocks and random numbers out of the comparison: they change on every run.
 

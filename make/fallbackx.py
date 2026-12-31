@@ -97,7 +97,8 @@ keep=set(open('build/xmisc.names').read().split()); misc={n:t for n,t in misc.it
 for n in 'isless islessequal isgreater isgreaterequal islessgreater isunordered'.split(): misc[n]=('B','__mwc_t_'+n)
 G=dict(core=core,misc=misc)
 for g,t in G.items():
-    want=set(open(f'build/x{g}.names').read().split()); have={pf(n) for n in t}
+    want=set(open(f'build/x{g}.names').read().split())-{pf('odd')};	# (whole numbers only)
+    have={pf(n) for n in t}
     assert want==have,(g,want^have)
     ext=set(); L=[]
     for n,c in t.items():

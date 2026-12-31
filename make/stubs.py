@@ -17,7 +17,7 @@ def load(f):
         a,at,sz,rl,_=struct.unpack('<5I',H[24+20*i:44+20*i]); d=b'' if at&0x1000 else A[o:o+sz]; o+=len(d)
         areas.append((nm(a),at,sz,d,{x:y for x,y in struct.iter_unpack('<2I',A[o:o+8*rl])})); o+=8*rl
     return sy,areas,struct.unpack('<2I',H[16:24])
-def new(n): return n if plain or n not in FP else '__clib_'+n
+def new(n): return n if plain or n not in FP and n not in ('setjmp','longjmp') else '__clib_'+n	# (those two: s.mwcjmp)
 CC='EQ NE CS CC MI PL VS VC HI LS GE LT GT LE'.split()+['']
 # the copyright lines of the sources that the objects are from
 AC='; Copyright (C) Acorn Computers Ltd., 1988.'; PA='; Copyright 2002 Pace Micro Technology plc'
