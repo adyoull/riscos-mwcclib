@@ -16,3 +16,5 @@ What the programs printed on 30 December 2026, on a Raspberry Pi 4 (`bench-30dec
 | `first-smallpt` | An earlier run of smallpt on the same day |
 
 `bench-30dec-pictures.txt` has the `cksum` of each picture drawn, and of GenANN's trained networks (`w...`). `guide-pi4` and `guide-armx6` have what the developer guide's examples printed; `half` is example 2 with one object left from the CLib build. `clib-mistakes` is `test/clib-mistakes` in the three builds. A few stray bytes that weren't the program's were taken off the front of `guide-pi4/firstA`.
+
+`accuracy/accuracy.txt` is from `test/accuracy`, run on the Pi 4 on 31 December 2026: every figure behind [`docs/ACCURACY.md`](../docs/ACCURACY.md).

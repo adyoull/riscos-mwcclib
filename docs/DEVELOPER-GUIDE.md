@@ -529,6 +529,25 @@ The answer was the same to the last bit on one core and on four. The CLib build 
 - **The stack is 16 KB, of which 15 KB is yours,** and can’t grow. Put big arrays in the struct.
 - **With `-DMWC_FPA`, an error such as 1/0 on a worker makes the whole job fail,** and `mwcj_wait` or `mwcj_poll` gives -1. In the fast build it gives infinity and carries on.
 
+### What’s shared between the cores
+
+Your function can run on every core at the same moment. This is what MWCCLib keeps to one thread, and what it doesn’t:
+
+| | On its own for each thread? | What that means |
+| --- | --- | --- |
+| Sums, maths functions, `sprintf`, `sscanf`, `strtod` | Yes | They use only registers and the thread’s own stack. MWCCLib writes to none of its own memory after it has started |
+| Rounding | Always the same | To the nearest number, on every core, so every core gives the same answer |
+| Flags, as in `fetestexcept` | Yes | A new thread starts with none set. It sees only its own |
+| `feholdexcept` | Yes | Call it in the function itself: calling it in `main` doesn’t cover the workers |
+| `errno` | **No** | A maths function on any core can change it. `atof` puts back the value it found, which can undo another core’s |
+| `rand`, `strtok` | **No** | They’re the Shared C Library’s, and keep one state for the program. Don’t use them |
+
+The library’s own test gave the same answers, to the last bit, on core 0 and on three workers, in both builds.
+
+**What makes a job fail with `-DMWC_FPA`:** a sum that’s invalid (such as 0/0), divides by zero or overflows, and some of C99’s functions, such as `log2(0)`. MWCCLib finds these in software afterwards, and stops that thread. An error on a worker doesn’t raise `SIGFPE` in your program, so check for -1 from `mwcj_wait`. Underflow and inexact answers never stop a job, and nor do C90’s functions, such as `log(-1)` and `exp(1000)`: they set `errno` and give CLib’s value.
+
+These need a machine with VFP, which is every machine that MWC runs on.
+
 [The MWCJobs guide](https://github.com/adyoull/riscos-mwc/blob/main/jobs/MWCJobs/Guide.md) covers locks, SWIs, the poll word and BBC BASIC.
 
 ## Worked example 5: complex numbers, and compiler faults to avoid
@@ -656,7 +675,7 @@ A `double` is two 32-bit words. The DDE keeps the high one first, and VFP wants 
 Keep the CLib build and compare the two programs’ answers as files, not by eye.
 
 1. Build with CLib first, and save its answers: a CSV export, a saved document or printed output.
-2. Build with `-DMWC_FPA` and compare. Ordinary sums and maths should match exactly. Only complex functions should differ, in their last digits.
+2. Build with `-DMWC_FPA` and compare. Ordinary sums and maths should match exactly. Only complex functions should differ, in their last digits. (`fmodf` and `remainderf` can too, but only for numbers smaller than 1.2e-38.)
 3. Make the fast build and compare again. Expect differences in the last digit or two, infinities where CLib stopped or gave a huge number, and right answers where CLib has a mistake.
 4. Look into anything else. If step 2 passed and step 3 shows a big difference, check the table of CLib’s mistakes below first.
 5. Print numbers with `%.17g` when you compare. Fewer digits hide small differences.
@@ -740,6 +759,10 @@ VFP needs the VFPSupport module, which recent RISC OS 5 has in its ROM. If it is
 
 The `ReadMe` says when each one happens. There may be others.
 
+### Accuracy
+
+In the fast build, answers are usually right to the last digit or two. [How accurate MWCCLib is](ACCURACY.md) has the largest error found in each function, beside CLib’s, and what happens at infinity, NaN and the smallest numbers.
+
 ### Limits
 
 - **`printf` and `scanf` always use a full stop** for the decimal point, whatever `setlocale` says.
@@ -755,6 +778,6 @@ The `ReadMe` says when each one happens. There may be others.
 | `examples/guide` | The worked examples in this guide, with `BuildAll` |
 | `examples/smallpt` | A ray tracer on every core |
 | `test`, `results` | The tests, and what they gave. This guide’s timings are in the two folders whose names start with `bench` |
-| `docs` | This guide, and the real programs built and tested with MWCCLib |
+| `docs` | This guide, how accurate MWCCLib is, and the real programs built and tested with it |
 
-MWCCLib is copyright © 2026 Andrew Youll, under the MIT licence. Parts are from ROOL’s RISC_OSLib (Apache), musl (MIT), LLVM (Apache with exceptions) and FPEmulator (BSD). The `LICENSE` files come with the library, and your program should carry them too.
+MWCCLib is copyright © 2026 Andrew Youll, under the MIT licence. Parts are from ROOL’s RISC_OSLib (Apache), musl (MIT), LLVM (Apache with exceptions), FPEmulator (BSD) and GCC’s libgcc (GPL 3 with the Runtime Library Exception). [`PROVENANCE.md`](../PROVENANCE.md) has the versions. The `LICENSE` files come with the library, and your program should carry them too.

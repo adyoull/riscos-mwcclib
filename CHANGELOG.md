@@ -6,6 +6,10 @@ Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
 ## 0.08 (not released yet)
 
 - New: `CheckObjs`, in the `MWCCLib` folder. It names the object files and libraries that still use FPA, so that a mixture is found before you link. The library itself hasn't changed.
+- New: `docs/ACCURACY.md`, with the largest error found in each maths function, and `PROVENANCE.md`, with the version of every source.
+- The guide says what's shared between the cores.
+- Credited: about 1 KB of GCC's libgcc, which is in 0.07 too. Its licence is now `LICENSE-libgcc`.
+- Found: with `-DMWC_FPA`, `fmodf` and `remainderf` don't quite match CLib for numbers smaller than 1.2e-38.
 
 ## 0.07 (30 December 2026)
 

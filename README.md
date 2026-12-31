@@ -89,7 +89,7 @@ Programs must be recompiled. It can't speed up one that you only have as a binar
 | Folder | What it is |
 | --- | --- |
 | `MWCCLib` | The library, ready built, with its headers, source, `ReadMe` and `BuildLib`, and `CheckObjs`, which finds objects that still use FPA |
-| `docs` | The developer guide, and the real programs built with MWCCLib |
+| `docs` | The developer guide, how accurate it is, and the real programs built with MWCCLib |
 | `examples` | The guide's six examples, and smallpt, a ray tracer on every core |
 | `test`, `results` | The tests, and what they gave |
 | `make` | The scripts that make some of the library's source |
@@ -106,5 +106,8 @@ Copyright © 2026 Andrew Youll. MIT licence ([`LICENSE`](LICENSE)). Parts of the
 | musl | [MIT](MWCCLib/LICENSE-musl) |
 | LLVM | [Apache 2.0 with exceptions](MWCCLib/LICENSE-LLVM) |
 | FPEmulator | [BSD](MWCCLib/LICENSE-FPEmulator) |
+| GCC's libgcc (about 1 KB) | [GPL 3](https://www.gnu.org/licenses/gpl-3.0.html) with the [GCC Runtime Library Exception](MWCCLib/LICENSE-libgcc) |
+
+[`PROVENANCE.md`](PROVENANCE.md) says which version of each, and which files it's in.
 
 smallpt ([MIT](examples/smallpt/LICENSE)) and GenANN ([zlib](test/genann-kit/LICENSE-GenANN)) are here only as an example and a test. The iris data in GenANN's folder is by R. A. Fisher, from the [UCI Machine Learning Repository](https://doi.org/10.24432/C56C76) (CC BY 4.0).

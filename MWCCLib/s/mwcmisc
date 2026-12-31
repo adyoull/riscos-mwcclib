@@ -1,5 +1,5 @@
 ; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
-; Made by make/build.py from make/g_misc.c and musl's maths functions (MIT, see LICENSE-musl). Do not edit.
+; Made by make/build.py from make/g_misc.c and musl's maths functions (MIT, see LICENSE-musl), with __aeabi_l2d and __adddf3 from GCC's libgcc (see LICENSE-libgcc). Do not edit.
         AREA    |C$$code$$MWCCLib|, CODE, READONLY, ALIGN=3
         ARM
         EXPORT  |__mwc___fpclassifyd|

@@ -1,0 +1,248 @@
+Largest error in ulp, 3,000 ordinary questions and 3,000 over the whole range. "refused": no answer, or a wrong infinity or huge number
+exp        double CLib      ordinary 0.5       whole 0.498     refused 2    not exact 0    edges 32 of 37  e.g. (4503599627370497.0,) gave 1.7976931348623157e+308, not inf
+exp        double -DMWC_FPA ordinary 0.5       whole 0.498     refused 2    not exact 0    edges 32 of 37  e.g. (4503599627370497.0,) gave 1.7976931348623157e+308, not inf
+exp        double Fast      ordinary 0.502     whole 0.498     refused 0    not exact 0    edges 37 of 37
+exp        float  CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+exp        float  -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+exp        float  Fast      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+exp2       double CLib      ordinary 0.519     whole 0.531     refused 0    not exact 0    edges 37 of 37
+exp2       double -DMWC_FPA ordinary 0.519     whole 0.531     refused 0    not exact 0    edges 37 of 37
+exp2       double Fast      ordinary 0.502     whole 0.491     refused 0    not exact 0    edges 37 of 37
+exp2       float  CLib      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+exp2       float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+exp2       float  Fast      ordinary 0.5       whole 0.501     refused 0    not exact 0    edges 37 of 37
+expm1      double CLib      ordinary 0.514     whole 0.5       refused 0    not exact 0    edges 37 of 37
+expm1      double -DMWC_FPA ordinary 0.514     whole 0.5       refused 0    not exact 0    edges 37 of 37
+expm1      double Fast      ordinary 0.729     whole 0.631     refused 0    not exact 0    edges 37 of 37
+expm1      float  CLib      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+expm1      float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+expm1      float  Fast      ordinary 0.736     whole 0.671     refused 0    not exact 0    edges 37 of 37
+log        double CLib      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 18 of 37  e.g. (0.0,) gave -1.7976931348623157e+308, not -inf
+log        double -DMWC_FPA ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 18 of 37  e.g. (0.0,) gave -1.7976931348623157e+308, not -inf
+log        double Fast      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+log        float  CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log        float  -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log        float  Fast      ordinary 0.649     whole 0.5       refused 0    not exact 0    edges 37 of 37
+log2       double CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log2       double -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log2       double Fast      ordinary 0.501     whole 0.5       refused 0    not exact 0    edges 37 of 37
+log2       float  CLib      ordinary 0.5       whole 5.87e+07  refused 0    not exact 0    edges 30 of 37  e.g. (1.401298464324817e-45,) gave -1045.0, not -149.0
+log2       float  -DMWC_FPA ordinary 0.5       whole 5.87e+07  refused 0    not exact 0    edges 30 of 37  e.g. (1.401298464324817e-45,) gave -1045.0, not -149.0
+log2       float  Fast      ordinary 0.679     whole 0.5       refused 0    not exact 0    edges 37 of 37
+log10      double CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 18 of 37  e.g. (0.0,) gave -1.7976931348623157e+308, not -inf
+log10      double -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 18 of 37  e.g. (0.0,) gave -1.7976931348623157e+308, not -inf
+log10      double Fast      ordinary 0.516     whole 0.5       refused 0    not exact 0    edges 37 of 37
+log10      float  CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log10      float  -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log10      float  Fast      ordinary 0.748     whole 0.612     refused 0    not exact 0    edges 37 of 37
+log1p      double CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log1p      double -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+log1p      double Fast      ordinary 0.744     whole 0.509     refused 0    not exact 0    edges 37 of 37
+log1p      float  CLib      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+log1p      float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+log1p      float  Fast      ordinary 0.75      whole 0.587     refused 0    not exact 0    edges 37 of 37
+sin        double CLib      ordinary 0.501     whole 1.74      refused 1413 not exact 0    edges 27 of 37  e.g. (4503599627370497.0,) gave -1.7976931348623157e+308, not 0.06377812111975718
+sin        double -DMWC_FPA ordinary 0.501     whole 1.74      refused 1413 not exact 0    edges 27 of 37  e.g. (4503599627370497.0,) gave -1.7976931348623157e+308, not 0.06377812111975718
+sin        double Fast      ordinary 0.759     whole 0.645     refused 0    not exact 0    edges 37 of 37
+sin        float  CLib      ordinary 0.5       whole 0.499     refused 1018 not exact 0    edges 33 of 37  e.g. (9.999999680285692e+37,) gave nan, not 0.9891644716262817
+sin        float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 1018 not exact 0    edges 33 of 37  e.g. (9.999999680285692e+37,) gave nan, not 0.9891644716262817
+sin        float  Fast      ordinary 0.501     whole 0.501     refused 0    not exact 0    edges 37 of 37
+cos        double CLib      ordinary 3.23      whole 1.98e+06  refused 1456 not exact 0    edges 27 of 37  e.g. (4503599627370497.0,) gave -1.7976931348623157e+308, not -0.9979641031953171
+cos        double -DMWC_FPA ordinary 3.23      whole 1.98e+06  refused 1456 not exact 0    edges 27 of 37  e.g. (4503599627370497.0,) gave -1.7976931348623157e+308, not -0.9979641031953171
+cos        double Fast      ordinary 0.674     whole 0.653     refused 0    not exact 0    edges 37 of 37
+cos        float  CLib      ordinary 0.5       whole 0.499     refused 1003 not exact 0    edges 33 of 37  e.g. (9.999999680285692e+37,) gave nan, not 0.14681167900562286
+cos        float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 1003 not exact 0    edges 33 of 37  e.g. (9.999999680285692e+37,) gave nan, not 0.14681167900562286
+cos        float  Fast      ordinary 0.501     whole 0.5       refused 0    not exact 0    edges 37 of 37
+tan        double CLib      ordinary 0.5       whole 9.64      refused 1446 not exact 0    edges 27 of 37  e.g. (4503599627370497.0,) gave -1.7976931348623157e+308, not -0.06390823168443646
+tan        double -DMWC_FPA ordinary 0.5       whole 9.64      refused 1446 not exact 0    edges 27 of 37  e.g. (4503599627370497.0,) gave -1.7976931348623157e+308, not -0.06390823168443646
+tan        double Fast      ordinary 0.746     whole 0.68      refused 0    not exact 0    edges 37 of 37
+tan        float  CLib      ordinary 0.5       whole 0.499     refused 1044 not exact 0    edges 33 of 37  e.g. (9.999999680285692e+37,) gave nan, not 6.737641334533691
+tan        float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 1044 not exact 0    edges 33 of 37  e.g. (9.999999680285692e+37,) gave nan, not 6.737641334533691
+tan        float  Fast      ordinary 0.799     whole 0.769     refused 0    not exact 0    edges 37 of 37
+asin       double CLib      ordinary 0.5       whole 0.496     refused 0    not exact 0    edges 15 of 37  e.g. (1.0000000000000002,) gave -1.7976931348623157e+308, not nan
+asin       double -DMWC_FPA ordinary 0.5       whole 0.496     refused 0    not exact 0    edges 15 of 37  e.g. (1.0000000000000002,) gave -1.7976931348623157e+308, not nan
+asin       double Fast      ordinary 0.742     whole 0.496     refused 0    not exact 0    edges 37 of 37
+asin       float  CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+asin       float  -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+asin       float  Fast      ordinary 0.644     whole 0.559     refused 0    not exact 0    edges 37 of 37
+acos       double CLib      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 15 of 37  e.g. (1.0000000000000002,) gave -1.7976931348623157e+308, not nan
+acos       double -DMWC_FPA ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 15 of 37  e.g. (1.0000000000000002,) gave -1.7976931348623157e+308, not nan
+acos       double Fast      ordinary 0.804     whole 0.499     refused 0    not exact 0    edges 37 of 37
+acos       float  CLib      ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+acos       float  -DMWC_FPA ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+acos       float  Fast      ordinary 0.712     whole 0.754     refused 0    not exact 0    edges 37 of 37
+atan       double CLib      ordinary 0.5       whole 0.497     refused 0    not exact 0    edges 37 of 37
+atan       double -DMWC_FPA ordinary 0.5       whole 0.497     refused 0    not exact 0    edges 37 of 37
+atan       double Fast      ordinary 0.661     whole 0.52      refused 0    not exact 0    edges 37 of 37
+atan       float  CLib      ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+atan       float  -DMWC_FPA ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+atan       float  Fast      ordinary 0.76      whole 0.633     refused 0    not exact 0    edges 37 of 37
+sinh       double CLib      ordinary 1.44      whole 0.917     refused 0    not exact 0    edges 29 of 37  e.g. (4503599627370497.0,) gave 1.7976931348623157e+308, not inf
+sinh       double -DMWC_FPA ordinary 1.44      whole 0.917     refused 0    not exact 0    edges 29 of 37  e.g. (4503599627370497.0,) gave 1.7976931348623157e+308, not inf
+sinh       double Fast      ordinary 1.34      whole 1.2       refused 0    not exact 0    edges 37 of 37
+sinh       float  CLib      ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+sinh       float  -DMWC_FPA ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+sinh       float  Fast      ordinary 1.72      whole 1.05      refused 0    not exact 0    edges 37 of 37
+cosh       double CLib      ordinary 1.39      whole 0.964     refused 2    not exact 0    edges 29 of 37  e.g. (4503599627370497.0,) gave 1.7976931348623157e+308, not inf
+cosh       double -DMWC_FPA ordinary 1.39      whole 0.964     refused 2    not exact 0    edges 29 of 37  e.g. (4503599627370497.0,) gave 1.7976931348623157e+308, not inf
+cosh       double Fast      ordinary 0.988     whole 0.599     refused 0    not exact 0    edges 37 of 37
+cosh       float  CLib      ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+cosh       float  -DMWC_FPA ordinary 0.5       whole 0.498     refused 0    not exact 0    edges 37 of 37
+cosh       float  Fast      ordinary 0.952     whole 0.883     refused 0    not exact 0    edges 37 of 37
+tanh       double CLib      ordinary 1.18      whole 0.49      refused 0    not exact 0    edges 37 of 37
+tanh       double -DMWC_FPA ordinary 1.18      whole 0.49      refused 0    not exact 0    edges 37 of 37
+tanh       double Fast      ordinary 1.85      whole 1.12      refused 0    not exact 0    edges 37 of 37
+tanh       float  CLib      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+tanh       float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 37 of 37
+tanh       float  Fast      ordinary 1.81      whole 1.23      refused 0    not exact 0    edges 37 of 37
+asinh      double CLib      ordinary 1.3       whole 0.982     refused 0    not exact 0    edges 37 of 37
+asinh      double -DMWC_FPA ordinary 1.3       whole 0.982     refused 0    not exact 0    edges 37 of 37
+asinh      double Fast      ordinary 1.3       whole 0.982     refused 0    not exact 0    edges 37 of 37
+asinh      float  CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+asinh      float  -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+asinh      float  Fast      ordinary 1.37      whole 0.998     refused 0    not exact 0    edges 37 of 37
+acosh      double CLib      ordinary 2.09      whole 2.26      refused 0    not exact 0    edges 37 of 37
+acosh      double -DMWC_FPA ordinary 2.09      whole 2.26      refused 0    not exact 0    edges 37 of 37
+acosh      double Fast      ordinary 1.37      whole 0.982     refused 0    not exact 0    edges 37 of 37
+acosh      float  CLib      ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 37 of 37
+acosh      float  -DMWC_FPA ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 37 of 37
+acosh      float  Fast      ordinary 1.3       whole 1.09      refused 0    not exact 0    edges 37 of 37
+atanh      double CLib      ordinary 1.65      whole 1.25      refused 0    not exact 0    edges 37 of 37
+atanh      double -DMWC_FPA ordinary 1.65      whole 1.25      refused 0    not exact 0    edges 37 of 37
+atanh      double Fast      ordinary 1.47      whole 0.906     refused 0    not exact 0    edges 37 of 37
+atanh      float  CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+atanh      float  -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 37 of 37
+atanh      float  Fast      ordinary 1.45      whole 1.38      refused 0    not exact 0    edges 37 of 37
+sqrt       double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 20 of 37  e.g. (-5e-324,) gave -1.7976931348623157e+308, not nan
+sqrt       double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 20 of 37  e.g. (-5e-324,) gave -1.7976931348623157e+308, not nan
+sqrt       double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+sqrt       float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+sqrt       float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+sqrt       float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+cbrt       double CLib      ordinary 0.5       whole 0.696     refused 0    not exact 0    edges 37 of 37
+cbrt       double -DMWC_FPA ordinary 0.5       whole 0.696     refused 0    not exact 0    edges 37 of 37
+cbrt       double Fast      ordinary 0.663     whole 0.659     refused 0    not exact 0    edges 37 of 37
+cbrt       float  CLib      ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 37 of 37
+cbrt       float  -DMWC_FPA ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 37 of 37
+cbrt       float  Fast      ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 37 of 37
+erf        double CLib      ordinary 7.16      whole 9e+15     refused 0    not exact 0    edges 31 of 37  e.g. (5e-324,) gave 0.0, not 5e-324
+erf        double -DMWC_FPA ordinary 7.16      whole 9e+15     refused 0    not exact 0    edges 31 of 37  e.g. (5e-324,) gave 0.0, not 5e-324
+erf        double Fast      ordinary 0.818     whole 0.65      refused 0    not exact 0    edges 37 of 37
+erf        float  CLib      ordinary 0.93      whole 0.675     refused 0    not exact 0    edges 37 of 37
+erf        float  -DMWC_FPA ordinary 0.93      whole 0.675     refused 0    not exact 0    edges 37 of 37
+erf        float  Fast      ordinary 0.754     whole 0.691     refused 0    not exact 0    edges 37 of 37
+erfc       double CLib      ordinary 250       whole 16.9      refused 0    not exact 0    edges 35 of 37  e.g. (0.9999999999999999,) gave 0.15729920705028488, not 0.1572992070502852
+erfc       double -DMWC_FPA ordinary 250       whole 16.9      refused 0    not exact 0    edges 35 of 37  e.g. (0.9999999999999999,) gave 0.15729920705028488, not 0.1572992070502852
+erfc       double Fast      ordinary 1.72      whole 0.588     refused 0    not exact 0    edges 37 of 37
+erfc       float  CLib      ordinary 1.99      whole 1.98      refused 0    not exact 0    edges 37 of 37
+erfc       float  -DMWC_FPA ordinary 1.99      whole 1.98      refused 0    not exact 0    edges 37 of 37
+erfc       float  Fast      ordinary 2.39      whole 1.41      refused 0    not exact 0    edges 37 of 37
+tgamma     double CLib      ordinary 6.57e+06  whole 3.72e+06  refused 0    not exact 0    edges 28 of 37  e.g. (0.9999999999999999,) gave 0.6156287263534486, not 1.0
+tgamma     double -DMWC_FPA ordinary 6.57e+06  whole 3.72e+06  refused 0    not exact 0    edges 28 of 37  e.g. (0.9999999999999999,) gave 0.6156287263534486, not 1.0
+tgamma     double Fast      ordinary 6.76      whole 3.97      refused 0    not exact 0    edges 37 of 37
+tgamma     float  CLib      ordinary 1.61e+07  whole 49        refused 0    not exact 0    edges 37 of 37
+tgamma     float  -DMWC_FPA ordinary 1.61e+07  whole 49        refused 0    not exact 0    edges 37 of 37
+tgamma     float  Fast      ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 37 of 37
+lgamma     double CLib      ordinary 2.61e+06  whole 1.55e+04  refused 88   not exact 0    edges 23 of 37  e.g. (5e-324,) gave inf, not 744.4400719213812
+lgamma     double -DMWC_FPA ordinary 2.61e+06  whole 1.55e+04  refused 88   not exact 0    edges 23 of 37  e.g. (5e-324,) gave inf, not 744.4400719213812
+lgamma     double Fast      ordinary 144       whole 1.49      refused 0    not exact 0    edges 37 of 37
+lgamma     float  CLib      ordinary 2.14e+03  whole 178       refused 0    not exact 0    edges 35 of 37  e.g. (0.9999999403953552,) gave -2.2412405265015423e-11, not 3.4404738613602603e-08
+lgamma     float  -DMWC_FPA ordinary 2.14e+03  whole 178       refused 0    not exact 0    edges 35 of 37  e.g. (0.9999999403953552,) gave -2.2412405265015423e-11, not 3.4404738613602603e-08
+lgamma     float  Fast      ordinary 226       whole 30.1      refused 0    not exact 0    edges 37 of 37
+ceil       double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+ceil       double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+ceil       double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+ceil       float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+ceil       float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+ceil       float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+floor      double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+floor      double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+floor      double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+floor      float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+floor      float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+floor      float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+trunc      double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+trunc      double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+trunc      double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+trunc      float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+trunc      float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+trunc      float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+round      double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 35 of 37  e.g. (4503599627370497.0,) gave 4503599627370498.0, not 4503599627370497.0
+round      double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 35 of 37  e.g. (4503599627370497.0,) gave 4503599627370498.0, not 4503599627370497.0
+round      double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+round      float  CLib      ordinary 0         whole 0         refused 0    not exact 4    edges 35 of 37  e.g. (8388609.0,) gave 8388610.0, not 8388609.0
+round      float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 4    edges 35 of 37  e.g. (8388609.0,) gave 8388610.0, not 8388609.0
+round      float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+rint       double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+rint       double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+rint       double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+rint       float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+rint       float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+rint       float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 37 of 37
+pow        double CLib      ordinary 0.514     whole 0.663     refused 751  not exact 0    edges 800 of 1369  e.g. (0.0, nan) gave -1.7976931348623157e+308, not nan
+pow        double -DMWC_FPA ordinary 0.514     whole 0.663     refused 751  not exact 0    edges 800 of 1369  e.g. (0.0, nan) gave -1.7976931348623157e+308, not nan
+pow        double Fast      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 1369 of 1369
+pow        float  CLib      ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 1305 of 1369  e.g. (1.0, inf) gave nan, not 1.0
+pow        float  -DMWC_FPA ordinary 0.5       whole 0.499     refused 0    not exact 0    edges 1305 of 1369  e.g. (1.0, inf) gave nan, not 1.0
+pow        float  Fast      ordinary 0.501     whole 0.499     refused 0    not exact 0    edges 1369 of 1369
+atan2      double CLib      ordinary 1.29      whole 1.41e+16  refused 0    not exact 0    edges 1319 of 1369  e.g. (0.0, 0.0) gave -1.7976931348623157e+308, not 0.0
+atan2      double -DMWC_FPA ordinary 1.29      whole 1.41e+16  refused 0    not exact 0    edges 1319 of 1369  e.g. (0.0, 0.0) gave -1.7976931348623157e+308, not 0.0
+atan2      double Fast      ordinary 1.17      whole 0.943     refused 0    not exact 0    edges 1369 of 1369
+atan2      float  CLib      ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 1369 of 1369
+atan2      float  -DMWC_FPA ordinary 0.5       whole 0.5       refused 0    not exact 0    edges 1369 of 1369
+atan2      float  Fast      ordinary 1.35      whole 0.902     refused 0    not exact 0    edges 1369 of 1369
+hypot      double CLib      ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 1369 of 1369
+hypot      double -DMWC_FPA ordinary 0.499     whole 0.5       refused 0    not exact 0    edges 1369 of 1369
+hypot      double Fast      ordinary 0.837     whole 0.765     refused 0    not exact 0    edges 1369 of 1369
+hypot      float  CLib      ordinary 0.5       whole 0.497     refused 0    not exact 0    edges 1369 of 1369
+hypot      float  -DMWC_FPA ordinary 0.5       whole 0.497     refused 0    not exact 0    edges 1369 of 1369
+hypot      float  Fast      ordinary 0.814     whole 0.8       refused 0    not exact 0    edges 1369 of 1369
+fmod       double CLib      ordinary 0         whole 0         refused 0    not exact 76   edges 1121 of 1369  e.g. (0.0, 0.0) gave -1.7976931348623157e+308, not nan
+fmod       double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 76   edges 1121 of 1369  e.g. (0.0, 0.0) gave -1.7976931348623157e+308, not nan
+fmod       double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+fmod       float  CLib      ordinary 0         whole 0         refused 0    not exact 241  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 0.0, not 1.401298464324817e-45
+fmod       float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 241  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 2.278090913452855e-41, not 1.401298464324817e-45
+fmod       float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+remainder  double CLib      ordinary 0         whole 0         refused 0    not exact 66   edges 1265 of 1369  e.g. (5e-324, 0.9999999999999999) gave 3.25959773450175e-310, not 5e-324
+remainder  double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 66   edges 1265 of 1369  e.g. (5e-324, 0.9999999999999999) gave 3.25959773450175e-310, not 5e-324
+remainder  double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+remainder  float  CLib      ordinary 0         whole 0         refused 0    not exact 220  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 0.0, not 1.401298464324817e-45
+remainder  float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 220  edges 1265 of 1369  e.g. (1.401298464324817e-45, 0.9999999403953552) gave 2.278090913452855e-41, not 1.401298464324817e-45
+remainder  float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+fdim       double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+fdim       double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+fdim       double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+fdim       float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+fdim       float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+fdim       float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
++          double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
++          double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
++          double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
++          float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
++          float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
++          float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+-          double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+-          double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+-          double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+-          float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+-          float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+-          float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+*          double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+*          double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+*          double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+*          float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+*          float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+*          float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+/          double CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+/          double -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+/          double Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+/          float  CLib      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+/          float  -DMWC_FPA ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+/          float  Fast      ordinary 0         whole 0         refused 0    not exact 0    edges 1369 of 1369
+-DMWC_FPA differs from CLib: fmod float, 345 answers, first operand up to 1.17549e-38
+-DMWC_FPA differs from CLib: remainder float, 324 answers, first operand up to 1.17549e-38
+-DMWC_FPA and CLib: 509600 answers, 508931 the same
+CLib: edges right 28151 of 29600
+-DMWC_FPA: edges right 28151 of 29600
+Fast: edges right 29600 of 29600
+lgamma, Fast, double, positive only: ordinary 1.75 at 10.816167911293874

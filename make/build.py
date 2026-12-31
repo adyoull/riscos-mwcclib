@@ -73,7 +73,7 @@ for g in 'core misc trig exp spec dec soft'.split():
         if n.startswith('X_'): lab.setdefault(a,[]).append(n[2:])
         if n.startswith('imp_'): imp[a]=n[4:]
     pf=lambda n: n if n.startswith('_') and not n.startswith('__') or n.startswith('__mwc') else '__mwc_'+n
-    L=['; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).',f'; Made by make/build.py from make/g_{g}.c'+('' if g in('core','dec') else ' and LLVM\'s soft floating point (Apache 2.0 with LLVM exceptions, see LICENSE-LLVM)' if g=='soft' else ' and musl\'s maths functions (MIT, see LICENSE-musl)')+'. Do not edit.',
+    L=['; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).',f'; Made by make/build.py from make/g_{g}.c'+('' if g in('core','dec') else ' and LLVM\'s soft floating point (Apache 2.0 with LLVM exceptions, see LICENSE-LLVM)' if g=='soft' else ' and musl\'s maths functions (MIT, see LICENSE-musl)')+(', with __aeabi_l2d and __adddf3 from GCC\'s libgcc (see LICENSE-libgcc)' if g=='misc' else '')+'. Do not edit.',
        "        AREA    |C$$code$$MWCCLib|, CODE, READONLY, ALIGN=3",'        ARM']
     names=sorted(pf(n) for v in lab.values() for n in v); L+=[f'        EXPORT  |{n}|' for n in names]; L+=[f'        IMPORT  |{n}|' for n in sorted(set(imp.values()))]
     if big: L+=['        IMPORT  |__rt_stkovf_split_big|']

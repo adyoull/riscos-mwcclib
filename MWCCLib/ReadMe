@@ -1,8 +1,8 @@
 MWCCLib 0.07 (30 December 2026)
 Copyright (c) 2026 Andrew Youll. MIT licence, with parts under RISC_OSLib's
-Apache licence, musl's MIT licence, LLVM's Apache licence with exceptions and
-FPEmulator's BSD licence
-(the LICENSE files).
+Apache licence, musl's MIT licence, LLVM's Apache licence with exceptions,
+FPEmulator's BSD licence and GCC's libgcc (GPL 3 with its Runtime Library
+Exception) (the LICENSE files).
 
 float and double for DDE C programs without FPA, so that they work on MWC's
 worker cores as well as core 0. It takes the place of C:o.stubs. The Shared C
@@ -180,6 +180,8 @@ What to know
     <tgmath.h> isn't tested.
   - What isn't the same as FPA with MWC_FPA:
     - the spare bits in a NaN that a function gives back.
+    - fmodf and remainderf of a number smaller than 1.2e-38: CLib
+      gives 0, this about 2.3e-41 (neither is right; the fast ones are).
     - a signalling NaN in a float: making it a double doesn't stop the program
       (and without VFP, isnan and the like of one do).
     - <fenv.h>'s flags after an error that stopped the program and was caught

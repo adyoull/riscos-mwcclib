@@ -1,0 +1,8 @@
+| Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
+| Builds acc three ways: needs cc, link and C$Path set, and MWCCLib$Path
+cc -c -c99 -apcs 3/32bit -IC: -o o.accA c.acc { > log.ccA }
+cc -c -c99 -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -DMWC_FPA -o o.accP c.acc { > log.ccP }
+cc -c -c99 -Otime -zpz0 -apcs 3/32bit/softfp -jMWCCLib:,C: -o o.accF c.acc { > log.ccF }
+link -aif -o accA o.accA C:o.stubs { > log.lA }
+link -aif -o accP o.accP MWCCLib:o.MWCCLib { > log.lP }
+link -aif -o accF o.accF MWCCLib:o.MWCCLib { > log.lF }
