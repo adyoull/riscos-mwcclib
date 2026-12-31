@@ -52,11 +52,9 @@ open(f'{O}/s/mwxcfn','w').write('''; Copyright (c) 2026 Andrew Youll. MIT licenc
 |__mwf_cfn|
 '''+''.join(f'        IMPORT  |{new(n)}|\n        DCD     |{new(n)}|\n' for n in C)+'        END\n')
 for f in 'remainder','remainderf': s=s.replace(f'|__mwf_{f}|',f'|__mwo_{f}|')
+for f in 'fmod','fmodf': s=s.replace(f'        DCD     |__mwc_{f}|, |__mwf_cfn| + {4*C.index("__mwc_"+f)+1}\n',f'        IMPORT  |__mwo_{f}|\n        DCD     |__mwc_{f}|, |__mwo_{f}|\n')
 open(f'{O}/s/mwxroute','w').write(s)
-p=f'{O}/s/mwxcfn'; t=open(p).read()
-for f in 'fmod','fmodf': t=t.replace(f'|__mwf_{f}|',f'|__mwo_{f}|')
-open(p,'w').write(t+'')
-ops='_f2d _d2f floor ceil trunc rint floorf ceilf truncf rintf sqrtf _fmul _dmul _fdiv _ddiv _frdiv _drdiv _fadd _dadd _fsub _dsub _frsb _drsb _feq _deq _fneq _dneq _fgr _dgr _fgeq _dgeq _fls _dls _fleq _dleq'.split()
+ops='_f2d _d2f floor ceil trunc rint floorf ceilf truncf rintf fabsf sinf _fmul _fdiv _frdiv _fadd _fsub _frsb _feq _fneq _fgr _fgeq _fls _fleq _fneg _dmul _ddiv _drdiv _dadd _dsub _drsb _deq _dneq _dgr _dgeq _dls _dleq _dneg'.split()
 t='''; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
 ; Made by make/onelib.py. Do not edit.
 ; fmod, remainder and their float forms with -DMWC_FPA. If the first number is a subnormal, __mwf_odd (make/g_miscx.c)

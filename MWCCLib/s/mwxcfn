@@ -38,10 +38,10 @@
         DCD     |__mwf_fdim|
         IMPORT  |__mwf_fdimf|
         DCD     |__mwf_fdimf|
-        IMPORT  |__mwo_fmod|
-        DCD     |__mwo_fmod|
-        IMPORT  |__mwo_fmodf|
-        DCD     |__mwo_fmodf|
+        IMPORT  |__mwf_fmod|
+        DCD     |__mwf_fmod|
+        IMPORT  |__mwf_fmodf|
+        DCD     |__mwf_fmodf|
         IMPORT  |__mwf_frexp|
         DCD     |__mwf_frexp|
         IMPORT  |__mwf_frexpf|

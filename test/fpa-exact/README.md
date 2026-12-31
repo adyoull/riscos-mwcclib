@@ -9,9 +9,9 @@ Each program writes down the answers to the same questions. Build it once the or
 | `cxflags.c` | The error flags and `errno` after each | The same |
 | `cxstop.c` | Which of them stop the program, and the error | The same: 16,091 stop |
 | `nan.c` | The bits of 3,940 NaNs | 3 differ: `erfcf` of a negative NaN has the other sign |
-| `fmodtiny.c` | `fmod` and `remainder` of subnormals, used in many ways | The same, but for an answer kept in a variable first, and the error number of a square root |
+| `fmodtiny.c` | `fmod` and `remainder` of subnormals, used in many ways | The same if the answer is stored, printed, rounded or given to a function. Sums done straight on it can differ |
 
-These were run in the QEMU emulator, built with C 5.97, with VFP. `cxacc`, `cxflags` and `fmodtiny` gave the same with VFP turned off (`*Set MWCCLib$FPA 1`). For the real functions, see [`test/accuracy`](../accuracy/README.md).
+These were run in the QEMU emulator, built with C 5.97, with VFP. `cxacc` and `cxflags` were run on an ARMX6 too, with the same answers. `cxacc`, `cxflags` and `fmodtiny` gave the same with VFP turned off (`*Set MWCCLib$FPA 1`). For the real functions, see [`test/accuracy`](../accuracy/README.md).
 
 Put the program in a `c` directory without its `.c`, then:
 

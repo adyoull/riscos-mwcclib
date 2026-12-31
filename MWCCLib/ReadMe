@@ -176,13 +176,14 @@ What to know
                                           times one: keep to CMPLX (0, y)
     <tgmath.h> isn't tested.
   - What isn't the same as FPA with MWC_FPA:
-    - fmod, remainder, fmodf and remainderf of a subnormal (for a float, a
-      number smaller than 1.2e-38), if the answer goes in a variable first. FPA
-      then gives one of two wrong answers, as cc has the variable in a register
-      or in memory; this gives the second. (Used straight away it's as FPA's,
-      wrong too. The fast ones are right.)
-    - the sign of erfcf of a negative NaN, and which NaN a sum of two gives if
-      cc swaps them round.
+    - a sum done with the answer of fmod, remainder, fmodf or remainderf of a
+      subnormal (for a float, a number smaller than 1.2e-38). FPA's answer is
+      wrong there, and what a sum makes of it depends on the other number and
+      on where cc keeps it. A divide can stop the program in one and not the
+      other. (Stored, printed or given to a function, it's as FPA's, wrong too,
+      but not always in a file compiled with -g. The fast ones are right.)
+    - the bits in a few NaNs: the sign of erfcf's of a negative NaN, and of some
+      from cpow and complex multiplies, and which NaN a sum of two gives.
     - a signalling NaN in a float: making it a double doesn't stop the program
       (and without VFP, isnan and the like of one do).
     - <fenv.h>'s flags after an error that stopped the program and was caught

@@ -175,9 +175,11 @@
         IMPORT  |__mwf_fminf|
         DCD     |__mwc_fminf|, |__mwf_fminf|
         IMPORT  |__mwc_fmod|
-        DCD     |__mwc_fmod|, |__mwf_cfn| + 69
+        IMPORT  |__mwo_fmod|
+        DCD     |__mwc_fmod|, |__mwo_fmod|
         IMPORT  |__mwc_fmodf|
-        DCD     |__mwc_fmodf|, |__mwf_cfn| + 73
+        IMPORT  |__mwo_fmodf|
+        DCD     |__mwc_fmodf|, |__mwo_fmodf|
         IMPORT  |__mwc_frexp|
         DCD     |__mwc_frexp|, |__mwf_cfn| + 77
         IMPORT  |__mwc_frexpf|

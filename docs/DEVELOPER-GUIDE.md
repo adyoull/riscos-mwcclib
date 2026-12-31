@@ -101,13 +101,13 @@ Start with the fast build. The other one is FPA compatibility mode: add `-DMWC_F
 
 |  | -DMWC_FPA | Fast |
 | --- | --- | --- |
-| Answers | The same as CLib | Right to the last digit or two |
+| Answers | The same as CLib, with a few rare exceptions | Right to the last digit or two |
 | CLib’s mistakes | **Copied on purpose** | Right |
 | 1/0 | Stops the program with SIGFPE | Gives infinity |
 | `log(-1)` | -DBL_MAX, as CLib | NaN |
 | `HUGE_VAL` | DBL_MAX, as CLib | Infinity |
 | `errno` | Set | Set |
-| Size | Adds 95 KB to 130 KB more than Fast: about 95 KB in the same examples | Adds about 45 KB to 105 KB in this guide’s worked examples |
+| Size | Adds 110 KB to 125 KB more than Fast in the same examples | Adds about 45 KB to 105 KB in this guide’s worked examples |
 
 SIGFPE is C’s signal for a floating-point error. DBL_MAX is the largest `double`, about 1.8E308.
 
@@ -169,7 +169,7 @@ Its headers are CLib’s own with a small block added for `/softfp`. A program b
 | --- | --- | --- | --- |
 | A double sum | FPA instruction, trapped by FPEmulator | A call to a VFP instruction, with FPA’s errors | A call to a VFP instruction |
 | sin, exp, pow | FPA instructions, trapped | FPA’s own methods on VFP | musl’s methods on VFP |
-| Answers | CLib’s | The same bits as CLib | Right to the last digit or two |
+| Answers | CLib’s | The same bits as CLib, with a few rare exceptions | Right to the last digit or two |
 | 1/0 | Stops the program | Stops the program | Infinity |
 | printf and strtod digits | 17, and the last ones can be wrong | As CLib | Right to 18 digits (printf); strtod exact |
 | On MWC’s worker cores | Stops: no FPEmulator there | Works | Works |
@@ -678,7 +678,7 @@ A `double` is two 32-bit words. The DDE keeps the high one first, and VFP wants 
 Keep the CLib build and compare the two programs’ answers as files, not by eye.
 
 1. Build with CLib first, and save its answers: a CSV export, a saved document or printed output.
-2. Build with `-DMWC_FPA` and compare. Every answer should match exactly. [ACCURACY.md](ACCURACY.md#where--dmwc_fpa-isnt-clib-to-the-last-bit) has the few exceptions.
+2. Build with `-DMWC_FPA` and compare. Ordinary answers should match exactly. [ACCURACY.md](ACCURACY.md#where--dmwc_fpa-isnt-clib-to-the-last-bit) has the few exceptions.
 3. Make the fast build and compare again. Expect differences in the last digit or two, infinities where CLib stopped or gave a huge number, and right answers where CLib has a mistake.
 4. Look into anything else. If step 2 passed and step 3 shows a big difference, check the table of CLib’s mistakes below first.
 5. Print numbers with `%.17g` when you compare. Fewer digits hide small differences.

@@ -5,10 +5,10 @@ Every build of the library adds 0.01 to the version. 0.99 is followed by 1.00.
 
 ## 0.08 (not released yet)
 
-- **`-DMWC_FPA` is closer to CLib.** In the tests, these now give CLib's own answers to the last bit:
+- **`-DMWC_FPA` is closer to CLib.** In the tests, these now give CLib's own answers:
   - Complex numbers. In 0.07, about one answer in ten differed in its last digits, or had the other infinity or NaN. A complex sum now stops the program only where CLib's does.
-  - `fmod`, `remainder` and their `float` forms, when the first number is a subnormal and the answer is used straight away.
-  - The bits inside a NaN, which FPA uses to say what went wrong.
+  - `fmod`, `remainder` and their `float` forms with a subnormal as the first number, when the answer is stored, printed, rounded or given to a function. A sum done straight on the answer can still differ.
+  - The bits inside a NaN, which FPA uses to say what went wrong, in all but a few cases.
 - **`setjmp` and `longjmp` work on MWC's worker cores.** On core 0 they're still CLib's.
 - The fast build's answers haven't changed.
 - The library is about 20 KB bigger. Complex sums with `-DMWC_FPA` are slower than in 0.07, though still much quicker than CLib's.

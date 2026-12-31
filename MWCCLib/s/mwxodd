@@ -123,55 +123,61 @@
         DCD     |truncf|
         IMPORT  |rintf|
         DCD     |rintf|
-        IMPORT  |sqrtf|
-        DCD     |sqrtf|
+        IMPORT  |fabsf|
+        DCD     |fabsf|
+        IMPORT  |sinf|
+        DCD     |sinf|
         IMPORT  |_fmul|
         DCD     |_fmul|
-        IMPORT  |_dmul|
-        DCD     |_dmul|
         IMPORT  |_fdiv|
         DCD     |_fdiv|
-        IMPORT  |_ddiv|
-        DCD     |_ddiv|
         IMPORT  |_frdiv|
         DCD     |_frdiv|
-        IMPORT  |_drdiv|
-        DCD     |_drdiv|
         IMPORT  |_fadd|
         DCD     |_fadd|
-        IMPORT  |_dadd|
-        DCD     |_dadd|
         IMPORT  |_fsub|
         DCD     |_fsub|
-        IMPORT  |_dsub|
-        DCD     |_dsub|
         IMPORT  |_frsb|
         DCD     |_frsb|
-        IMPORT  |_drsb|
-        DCD     |_drsb|
         IMPORT  |_feq|
         DCD     |_feq|
-        IMPORT  |_deq|
-        DCD     |_deq|
         IMPORT  |_fneq|
         DCD     |_fneq|
-        IMPORT  |_dneq|
-        DCD     |_dneq|
         IMPORT  |_fgr|
         DCD     |_fgr|
-        IMPORT  |_dgr|
-        DCD     |_dgr|
         IMPORT  |_fgeq|
         DCD     |_fgeq|
-        IMPORT  |_dgeq|
-        DCD     |_dgeq|
         IMPORT  |_fls|
         DCD     |_fls|
-        IMPORT  |_dls|
-        DCD     |_dls|
         IMPORT  |_fleq|
         DCD     |_fleq|
+        IMPORT  |_fneg|
+        DCD     |_fneg|
+        IMPORT  |_dmul|
+        DCD     |_dmul|
+        IMPORT  |_ddiv|
+        DCD     |_ddiv|
+        IMPORT  |_drdiv|
+        DCD     |_drdiv|
+        IMPORT  |_dadd|
+        DCD     |_dadd|
+        IMPORT  |_dsub|
+        DCD     |_dsub|
+        IMPORT  |_drsb|
+        DCD     |_drsb|
+        IMPORT  |_deq|
+        DCD     |_deq|
+        IMPORT  |_dneq|
+        DCD     |_dneq|
+        IMPORT  |_dgr|
+        DCD     |_dgr|
+        IMPORT  |_dgeq|
+        DCD     |_dgeq|
+        IMPORT  |_dls|
+        DCD     |_dls|
         IMPORT  |_dleq|
         DCD     |_dleq|
+        IMPORT  |_dneg|
+        DCD     |_dneg|
         DCD     1
         END
