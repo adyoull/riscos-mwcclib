@@ -54,7 +54,7 @@ open(f'{O}/s/mwxcfn','w').write('''; Copyright (c) 2026 Andrew Youll. MIT licenc
 for f in 'remainder','remainderf': s=s.replace(f'|__mwf_{f}|',f'|__mwo_{f}|')
 for f in 'fmod','fmodf': s=s.replace(f'        DCD     |__mwc_{f}|, |__mwf_cfn| + {4*C.index("__mwc_"+f)+1}\n',f'        IMPORT  |__mwo_{f}|\n        DCD     |__mwc_{f}|, |__mwo_{f}|\n')
 open(f'{O}/s/mwxroute','w').write(s)
-ops='_f2d _d2f floor ceil trunc rint floorf ceilf truncf rintf fabsf sinf _fmul _fdiv _frdiv _fadd _fsub _frsb _feq _fneq _fgr _fgeq _fls _fleq _fneg _dmul _ddiv _drdiv _dadd _dsub _drsb _deq _dneq _dgr _dgeq _dls _dleq _dneg'.split()
+ops='_f2d _d2f floor ceil trunc rint floorf ceilf truncf rintf fabsf sinf atanf sqrt sin cos tan asin acos atan exp log log10 pow sqrtf cosf tanf asinf acosf expf logf log10f powf _fmul _fdiv _frdiv _fadd _fsub _frsb _feq _fneq _fgr _fgeq _fls _fleq _fneg _dmul _ddiv _drdiv _dadd _dsub _drsb _deq _dneq _dgr _dgeq _dls _dleq _dneg'.split()
 t='''; Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
 ; Made by make/onelib.py. Do not edit.
 ; fmod, remainder and their float forms with -DMWC_FPA. If the first number is a subnormal, __mwf_odd (make/g_miscx.c)
@@ -87,7 +87,7 @@ for f,d in ('fmod',1),('fmodf',0),('remainder',1),('remainderf',0):
         MOV     pc, lr
 2       DCD     |{w}|
 '''
-t+='|__mwo_ops|\n'+''.join(f'        IMPORT  |{o}|\n        DCD     |{o}|\n' for o in ops)+'        DCD     1\n        END\n'
+t+='|__mwo_ops|\n'+''.join(f'        IMPORT  |{o}|{"" if o[0]=="_" else ", WEAK"}\n        DCD     |{o}|\n' for o in ops)+'        DCD     1\n        END\n'
 open(f'{O}/s/mwxodd','w').write(t)
 p=f'{O}/s/mwxcfn'; t=open(p).read()
 t=t.replace('        END\n',''.join(f'        IMPORT  |__mwf_{f}|\n        EXPORT  |__mwo_{f}_at|\n|__mwo_{f}_at|\n        DCD     |__mwf_{f}|\n' for f in('fmod','fmodf'))+'        END\n')

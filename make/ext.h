@@ -106,17 +106,28 @@ static X divi (X a, X b, int rm, u32 *f)
 }
 static X sqrtx (X a, int rm, u32 *f)
 {
-  u64 hi = a.m, lo = 0, r = 0, q = 0; u32 i, top = 0; s32 e = a.e - 16383;	/* a bit at a time; the remainder is top:r */
+  u64 hi = a.m, lo = 0, r = 0, m, l; u32 i, s1 = 0, q = 0, rem, low; s32 e = a.e - 16383; s64 h;
   if (!hi) return a;
   if (e & 1) e--; else { lo = hi << 63; hi >>= 1; }
-  for (i = 0; i < 64; i++)
+  /* the top 32 bits of the root, from hi, a bit at a time: hi = s1 * s1 + r */
+  for (i = 0; i < 32; i++)
     {
-      u64 t = (q << 2) | 1; u32 tt = (u32) (q >> 62);
-      top = (top << 2) | (u32) (r >> 62); r = (r << 2) | (hi >> 62); hi = (hi << 2) | (lo >> 62); lo <<= 2;
-      q <<= 1;
-      if (top > tt || (top == tt && r >= t)) { top -= tt + (r < t); r -= t; q |= 1; }
+      u64 t = ((u64) s1 << 2) | 1;
+      r = (r << 2) | (hi >> 62); hi <<= 2; s1 <<= 1;
+      if (r >= t) { r -= t; s1 |= 1; }
     }
-  return pack (0, e / 2 + 16383, q, top || r > q ? (1ull << 63) | 1 : r != 0, rm, f);
+  /* the other 32: (r:lo's top word) / (2 * s1), at most 2 too big */
+  rem = r >> 1;
+  if (rem >= s1) q = 0xFFFFFFFFu;
+  else
+    for (low = (u32) r << 31 | (u32) (lo >> 32) >> 1, i = 0; i < 32; i++)
+      { u32 c = rem >> 31; rem = (rem << 1) | (low >> 31); low <<= 1; q <<= 1; if (c || rem >= s1) { rem -= s1; q |= 1; } }
+  /* what's left: h:l = r:lo - 2 * s1 * q * 2^32 - q * q */
+  m = mul32 (s1, q); l = lo - (m << 33); h = (s64) (r - (m >> 31) - (lo < m << 33));
+  m = mul32 (q, q); h -= l < m; l -= m;
+  m = ((u64) s1 << 32) | q;
+  while (h < 0) { u64 t; m--; t = (m << 1) | 1; l += t; h += (s64) (m >> 63) + (l < t); }
+  return pack (0, e / 2 + 16383, m, h || l > m ? (1ull << 63) | 1 : l != 0, rm, f);
 }
 static int cmp (X a, X b)	/* -1, 0, 1 */
 {

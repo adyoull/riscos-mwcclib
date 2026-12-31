@@ -107,26 +107,68 @@
         DCD     |_f2d|
         IMPORT  |_d2f|
         DCD     |_d2f|
-        IMPORT  |floor|
+        IMPORT  |floor|, WEAK
         DCD     |floor|
-        IMPORT  |ceil|
+        IMPORT  |ceil|, WEAK
         DCD     |ceil|
-        IMPORT  |trunc|
+        IMPORT  |trunc|, WEAK
         DCD     |trunc|
-        IMPORT  |rint|
+        IMPORT  |rint|, WEAK
         DCD     |rint|
-        IMPORT  |floorf|
+        IMPORT  |floorf|, WEAK
         DCD     |floorf|
-        IMPORT  |ceilf|
+        IMPORT  |ceilf|, WEAK
         DCD     |ceilf|
-        IMPORT  |truncf|
+        IMPORT  |truncf|, WEAK
         DCD     |truncf|
-        IMPORT  |rintf|
+        IMPORT  |rintf|, WEAK
         DCD     |rintf|
-        IMPORT  |fabsf|
+        IMPORT  |fabsf|, WEAK
         DCD     |fabsf|
-        IMPORT  |sinf|
+        IMPORT  |sinf|, WEAK
         DCD     |sinf|
+        IMPORT  |atanf|, WEAK
+        DCD     |atanf|
+        IMPORT  |sqrt|, WEAK
+        DCD     |sqrt|
+        IMPORT  |sin|, WEAK
+        DCD     |sin|
+        IMPORT  |cos|, WEAK
+        DCD     |cos|
+        IMPORT  |tan|, WEAK
+        DCD     |tan|
+        IMPORT  |asin|, WEAK
+        DCD     |asin|
+        IMPORT  |acos|, WEAK
+        DCD     |acos|
+        IMPORT  |atan|, WEAK
+        DCD     |atan|
+        IMPORT  |exp|, WEAK
+        DCD     |exp|
+        IMPORT  |log|, WEAK
+        DCD     |log|
+        IMPORT  |log10|, WEAK
+        DCD     |log10|
+        IMPORT  |pow|, WEAK
+        DCD     |pow|
+        IMPORT  |sqrtf|, WEAK
+        DCD     |sqrtf|
+        IMPORT  |cosf|, WEAK
+        DCD     |cosf|
+        IMPORT  |tanf|, WEAK
+        DCD     |tanf|
+        IMPORT  |asinf|, WEAK
+        DCD     |asinf|
+        IMPORT  |acosf|, WEAK
+        DCD     |acosf|
+        IMPORT  |expf|, WEAK
+        DCD     |expf|
+        IMPORT  |logf|, WEAK
+        DCD     |logf|
+        IMPORT  |log10f|, WEAK
+        DCD     |log10f|
+        IMPORT  |powf|, WEAK
+        DCD     |powf|
         IMPORT  |_fmul|
         DCD     |_fmul|
         IMPORT  |_fdiv|

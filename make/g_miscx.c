@@ -81,9 +81,9 @@ int64_t X(llroundf) (D a) { NF (a); return llneg (nin (a), 1); }
 D X(remainder) (D a, D b) { int q; if (!HE (a) && (a & ~0x80000000ull) && HE (b) >= 3 && HE (b) < 2047) return (D) (((uint32_t) a << 11 | (uint32_t) (a >> 32) >> 21) & 0x7FFFFFFF) << 32 | (((uint32_t) a & 0x80000000u) | 0x3C01); volatile double r; HUSH (r = remquo (in (a), in (b), &q)) if (r != r && (SN (a) || SN (b) || (in (a) == in (a) && in (b) == in (b)))) imp___mwc_fpraise (1); return r != r ? remn (a, b) : out (r); }
 F X(remainderf) (D a, D b) { int q; CK (a); NF (a); CK (b); NF (b); { F p = fout (nin (a)), s = fout (nin (b)); if (!(p << 1 >> 24) && (p << 1) && (s << 1 >> 24) >= 3 && (s << 1 >> 24) < 255) return (p & 0x80000000u) | 0x3F81; } volatile float x = nin (a), y = nin (b), r; HUSH (r = remquof (x, y, &q)) if (r != r && (SN (a) || SN (b) || (in (a) == in (a) && in (b) == in (b)))) imp___mwc_fpraise (1); return r != r ? fout ((float) in (ISN (a) || ISN (b) ? nn (a, b) : x - x != 0 ? WHY (9) : WHY (10))) : fout (r); }
 /* That answer is right once it's stored, but FPEmulator still has it as it was. So making it the other size, which is a store too,
-   gives something else. cc has a call to _f2d or _d2f straight after ours for that, so this looks there, does it, and goes
-   back past it. The same for floor and so on, which leave it as it is. If a sum comes next, FPA's answer depends on the
-   other number too: that's left alone, and isn't always as FPA's.
+   gives something else. cc has a call to _f2d or _d2f straight after ours for that. If what comes after shows that the answer's
+   stored or given to a function, this does it, and goes back past it. The same for floor and so on, which leave it as it is. In
+   a sum, FPA's answer depends on the other number too: that's left alone, and isn't always as FPA's.
    From s.mwxodd, which has ops and the frame, w: a, b, r4, where to go back to, -, and 0 for the float ones, 1 for the double ones. r0 and r1: the answer.
    No VFP here, and nothing after ARMv4, as there may be none. */
 static __attribute__ ((target ("arch=armv4"), always_inline)) inline int next (const uint32_t *p, const uint32_t *ops)	/* which of ops a BL is to; -1: none */
@@ -94,34 +94,44 @@ static __attribute__ ((target ("arch=armv4"), always_inline)) inline int next (c
   for (i = 0; ops[i] != 1; i++) if (ops[i] == to) return i;
   return -1;
 }
-static __attribute__ ((target ("arch=armv4"), always_inline)) inline int sums (const uint32_t *p, const uint32_t *ops)	/* is there a sum soon after? */
+/* What happens to the answer (in r0, and r1 if it's a double) from p on? 1: it's stored; 2: it's given to a function, or handed
+   back to who called this one; 0: something else, or a sum or one of <math.h>'s that FPA has an instruction for */
+static __attribute__ ((target ("arch=armv4"), noinline)) int use (const uint32_t *p, const uint32_t *ops, int d)
 {
   int n;
-  for (n = 1; n < 10; n++)
+  for (n = 0; n < 10; n++, p++)
   {
-    if (next (p + n, ops) > 11) return 1;
-    if ((p[n] & 0x0E000000) == 0x0A000000 || (p[n] & 0x0C00F000) == 0x0400F000 || (p[n] & 0x0C00F000) == 0xF000 || (p[n] & 0x0E108000) == 0x08108000) break;	/* it goes somewhere else */
+    uint32_t q = *p, rd = q >> 12 & 15, rm = q & 15;
+    if (q >> 28 != 14) return 0;
+    if (q >> 24 == 0xEB) return next (p, ops) >= 0 ? 0 : 2;
+    if (q >> 24 == 0xEA || (q & 0x0E108000) == 0x08108000 || (q & 0x0FFFFFFF) == 0x01A0F00E) return 2;	/* B; LDM with pc; MOV pc, lr */
+    if ((q & 0x0C500000) == 0x04000000) { if (rd == 0) return 1; }		/* STR rd */
+    else if ((q & 0x0E100000) == 0x08000000) { if (q & 1) return 1; }		/* STM */
+    else if ((q & 0x0FFF0FF0) == 0x01A00000) { if (rd == 15 || rd < 2 || (rm <= d && rd > 3)) return 0; }	/* MOV rd, rm: kept for later? */
+    else if ((q & 0x0C500000) == 0x04100000 || (q & 0x0E000000) == 0x02000000) { if (rd == 15 || rd <= (uint32_t) d) return 0; }	/* LDR rd; rd = rn op #n */
+    else return 0;
   }
   return 0;
 }
 __attribute__ ((target ("arch=armv4"))) void X(odd) (uint32_t *w, uint32_t r0, uint32_t r1, const uint32_t *ops)
 {
-  D a = (D) w[1] << 32 | w[0], b = (D) w[3] << 32 | w[2]; int d = w[7], i, n, t; uint32_t x, s = (uint32_t) a & 0x80000000u; const uint32_t *p = (const uint32_t *) (w[5] & ~3u);
+  D a = (D) w[1] << 32 | w[0], b = (D) w[3] << 32 | w[2]; int d = w[7], i, t; uint32_t x, s = (uint32_t) a & 0x80000000u; const uint32_t *p = (const uint32_t *) (w[5] & ~3u);
   w[0] = r0; w[1] = r1; i = next (p, ops);
   if (d)
   {
     if (HE (a) || !(a & ~0x80000000ull) || HE (b) < 3 || HE (b) >= 2047) return;
-    if (i == 1) { if (sums (p, ops)) return; w[0] = s | 0x3C01; } else if (i < 2 || i > 5) return;		/* _d2f; floor, ceil, trunc, rint */
-    w[5] += 4; return;
+    if (i == 1) { if (use (p + 1, ops, 0) == 1) { w[0] = s | 0x3C01; w[5] += 4; } }		/* _d2f */
+    else if (i >= 2 && i <= 5) { if (use (p + 1, ops, 1)) w[5] += 4; }		/* floor, ceil, trunc, rint */
+    return;
   }
   if (i || HE (b) < 0x383 || HE (b) >= 2047) return;
   t = 926 - HE (a); if (t < 30 || t > 52) return;		/* x: a as a float */
   x = ((uint32_t) a & 0xFFFFF) | 0x100000; x = t >= 32 ? x >> (t - 32) : x << (32 - t) | (uint32_t) (a >> 32) >> t;
   i = next (p + 1, ops);
-  if (i >= 6 && i <= 10) { if (i == 10) w[0] = r0 & 0x7FFFFFFF; w[5] += 8; return; }		/* floorf, ceilf, truncf, rintf, fabsf */
-  if (i == 11) { w[0] = s | x; return; }		/* sinf sees the number itself */
-  if ((i < 2 || i > 5) && sums (p, ops)) return;
-  w[0] = s | 0x3F81; w[1] = x << 8; w[5] += i >= 2 && i <= 5 ? 8 : 4;
+  if (i == 11 || i == 12) { w[0] = s | x; return; }		/* sinf and atanf see the number itself */
+  if (i >= 6 && i <= 10) { if (use (p + 2, ops, 0) == 1) { if (i == 10) w[0] = r0 & 0x7FFFFFFF; w[5] += 8; } return; }		/* floorf, ceilf, truncf, rintf, fabsf */
+  if (i >= 2 && i <= 5) { if (use (p + 2, ops, 1)) { w[0] = s | 0x3F81; w[1] = x << 8; w[5] += 8; } return; }
+  if (use (p + 1, ops, 1)) { w[0] = s | 0x3F81; w[1] = x << 8; w[5] += 4; }
 }
 D2 (fmax) F2 (fmaxf) D2 (fmin) F2 (fminf)
 /* past the biggest number is an overflow */

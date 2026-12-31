@@ -5,7 +5,7 @@
 
 **CLib is a little closer in everyday maths.** FPA works in more digits than a `double` has, so many of CLib's answers are the nearest number there is. MWCCLib's are usually the nearest or the next one, and at most two away in everyday functions. CLib is far worse in `tgamma`, `lgamma` and `erfc`.
 
-**In FPA compatibility mode, answers are CLib's own,** apart from one tiny case described below.
+**In FPA compatibility mode, answers are CLib's own,** apart from the few rare cases described below.
 
 ## Ordinary numbers
 
@@ -79,7 +79,7 @@ In this test, nowhere: all 509,600 answers were the same, even the bits inside a
 
 These few still differ:
 
-- **A sum done with the answer of `fmod`, `remainder` or their `float` forms,** when the first number was a subnormal (for `float`, smaller than 1.2e-38). FPEmulator's answer there is wrong, and what a sum makes of it depends on the other number and on where the compiler keeps the answer. A divide can also stop the program in one build and not the other. Of 1,200 such uses made up at random, 346 differed. The fast build is right.
+- **`fmod`, `remainder` and their `float` forms, when the first number is a subnormal** (for `float`, smaller than 1.2e-38). FPEmulator's answer there is wrong, and what the program sees depends on what it does with it next, and on where the compiler keeps it. MWCCLib gives the same when the answer is simply stored or printed. In a sum, or with a cast to `float`, it can differ, and a divide can stop the program in one build and not the other. In a test of 3,300 such uses made up at random, about 950 differed. The fast build is right.
 - **`printf("%a")` and `cproj`.** CLib uses memory or registers there that it never set, so there's nothing to copy. MWCCLib is right in both builds.
 - **The bits inside a few NaNs.** `erfcf` of a negative NaN has the other sign, and so can `cpow`, a complex multiply, and a sum of two NaNs.
 

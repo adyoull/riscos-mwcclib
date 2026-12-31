@@ -7,7 +7,7 @@ Here, **CLib (FPA)** means the ordinary build: linked with `C:o.stubs`, so its m
 
 | Program | What it is | Where it ran | Outcome |
 | --- | --- | --- | --- |
-| [Fireworkz](#fireworkz) | A document processor and spreadsheet, 221 C files | Pi 4 and ARMX6 | With `-DMWC_FPA`, CLib’s answers, except in some complex functions. Three makefile lines changed |
+| [Fireworkz](#fireworkz) | A document processor and spreadsheet, 221 C files | Pi 4 and ARMX6 | With `-DMWC_FPA`, CLib’s answers, except in some complex functions (version 0.07; 0.08 is closer). Three makefile lines changed |
 | [PipeDream 4](#pipedream-4) | A spreadsheet | ARMX6 | With `-DMWC_FPA`, the same saved files as CLib’s, apart from the clock and random numbers |
 | [smallpt](#smallpt-on-every-core) | A ray tracer | Pi 4 and ARMX6 | The same picture. On a Pi 4, 36 times quicker, or 146 times on four cores |
 | [GenANN](#genann) | A neural network library | Pi 4 and ARMX6 | All 521,556 of its own tests pass. On a Pi 4, 24 times quicker |
