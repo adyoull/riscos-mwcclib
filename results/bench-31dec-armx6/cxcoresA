@@ -1,0 +1,8 @@
+worker cores: 3
+multiply: 1000000 on core 0 3.25 s
+divide: 1000000 on core 0 4.58 s
+csqrt: 200000 on core 0 1.02 s
+clog: 200000 on core 0 2.96 s
+cexp: 200000 on core 0 5.44 s
+casin: 200000 on core 0 4.45 s
+

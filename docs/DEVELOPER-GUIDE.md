@@ -178,7 +178,7 @@ Its headers are CLib’s own with a small block added for `/softfp`. A program b
 
 ## Performance
 
-The four charts read the same way. Each dot is a time, and further left is quicker. CLib (FPA) is the ordinary build; `-DMWC_FPA` and Fast are the two builds with MWCCLib. The columns give the same times, with how many times quicker than CLib each one was. Where `-DMWC_FPA` and Fast took nearly the same time, `-DMWC_FPA` is the ring round the Fast dot.
+The six charts read the same way. Each dot is a time, and further left is quicker. CLib (FPA) is the ordinary build; `-DMWC_FPA` and Fast are the two builds with MWCCLib. The columns give the same times, with how many times quicker than CLib each one was. Where `-DMWC_FPA` and Fast took nearly the same time, `-DMWC_FPA` is the ring round the Fast dot. Where CLib and `-DMWC_FPA` did, CLib is the ring.
 
 **The two machines ran at different clock speeds:** the Pi 4 at 1800 MHz and the ARMX6 at 852 MHz, the ARMX6’s read before and after the runs, and the Pi 4’s on the evening before. That’s one reason why the ARMX6’s times are longer. The other is its older processor, a Cortex-A9 against the Pi 4’s Cortex-A72. Compare the builds on one machine, not one machine with the other.
 
@@ -235,10 +235,37 @@ A few calls aren’t quicker than CLib’s:
 
 - **`sprintf` with `%g` or `%.15g`** is slower in the fast build on the ARMX6, because it works out every digit exactly.
 - **`sqrtf`** is slower with `-DMWC_FPA`, on both machines.
-- **`csqrt` and dividing complex numbers** take about as long as CLib’s with `-DMWC_FPA` on the ARMX6.
+- **`csqrt` and dividing complex numbers** take about as long as CLib’s with `-DMWC_FPA` on one core of the ARMX6. On four cores they’re over 4 times quicker: see the next section.
 - **`sprintf` with `%d`** takes the same time on the ARMX6, and is no slower on the Pi 4.
 
 Only `sprintf` with `%g` is in the charts. The times for `sqrtf` and `sprintf` are in [Real programs built with MWCCLib](REAL-PROGRAMS.md#single-functions). To time them yourself, use `speed` in the `test` folder.
+
+### Complex numbers, on one core and four
+
+With `-DMWC_FPA`, complex numbers follow CLib’s own steps, some in FPA’s extended precision, which takes time. That’s why they gain less than ordinary sums. But they work on MWC’s worker cores, and CLib’s can’t.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chart-complex-pi4-dark.svg">
+  <img src="images/chart-complex-pi4.svg" alt="On a Pi 4, complex numbers with -DMWC_FPA on four cores are 6 to 37 times quicker than CLib">
+</picture>
+
+*Timed on a Pi 4, 31 December 2026.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chart-complex-armx6-dark.svg">
+  <img src="images/chart-complex-armx6.svg" alt="On an ARMX6, complex numbers with -DMWC_FPA on four cores are 4 to 15 times quicker than CLib">
+</picture>
+
+*Timed on an ARMX6, 31 December 2026.*
+
+The times for `csqrt`, `clog`, `cexp` and `casin` include one small sum, such as adding 2.
+
+- **Four cores do about four times as much,** in both builds, and the answers were the same to the last bit as on one core.
+- **One sum on its own is no quicker.** The gain comes from having many to do, and sharing them out as in [worked example 4](#worked-example-4-using-the-worker-cores).
+- **If you don’t need CLib’s exact answers, use the fast build.** On one core it’s as quick as `-DMWC_FPA` on four, or quicker.
+- **In version 0.07,** multiplying and dividing with `-DMWC_FPA` took about a tenth of the time they do now, but some answers weren’t CLib’s.
+
+To time them yourself, use `cxcores.c` in the `test` folder. It needs `mwcjobs`, from worked example 4.
 
 ## The worked examples
 

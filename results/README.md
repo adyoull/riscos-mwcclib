@@ -20,6 +20,8 @@ What the programs printed on 30 December 2026, on a Raspberry Pi 4 (`bench-30dec
 | File | Program |
 | --- | --- |
 | `csA`, `csP`, `csF` | `test/cxspeed.c`, complex sums. `csA` was run with fewer of each: on the ARMX6 100 times fewer, so it's only good to 1,000 ns, or 5,000 ns for the last four; on the Pi 4 ten times fewer, so 100 ns, or 500 ns |
+| `cs07P`, `cs08P` | `test/cxspeed.c` with `-DMWC_FPA`, linked with 0.07 and with 0.08, one after the other |
+| `cxcoresA`, `cxcoresP`, `cxcoresF` | `test/cxcores.c`: complex sums on core 0, then on four cores. `cxcoresA` was run as `cxcoresA 2 C`, and `cxcoresF` was compiled with `-DTIMES=10` |
 | `cltestF`, `cltestP` | 64 functions on core 0 and on the three workers: the same answers |
 | `sjtestF`, `sjtestP` | `test/setjmp` |
 | `guide` | The developer guide's examples, built with 0.08. Example 3's CLib and `-DMWC_FPA` output isn't here, as the error it makes on purpose also ended the saving to a file |

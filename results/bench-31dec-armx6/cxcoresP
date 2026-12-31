@@ -1,0 +1,8 @@
+worker cores: 3
+multiply: 2000000 on core 0 3.53 s, every core 0.88 s, the same bits
+divide: 2000000 on core 0 8.97 s, every core 2.25 s, the same bits
+csqrt: 400000 on core 0 1.78 s, every core 0.44 s, the same bits
+clog: 400000 on core 0 2.73 s, every core 0.68 s, the same bits
+cexp: 400000 on core 0 3.48 s, every core 0.87 s, the same bits
+casin: 400000 on core 0 2.29 s, every core 0.58 s, the same bits
+
