@@ -89,4 +89,4 @@ Answers are always rounded to the nearest number. `fesetround` can't change that
 
 ## How it was tested
 
-`test/accuracy` has the program, and `results/accuracy/accuracy.txt` has every figure. It was run on a Raspberry Pi 4 on 31 December 2026, built with C 5.92, and in the QEMU emulator, built with C 5.97. The answers were the same to the last bit in all three builds. The exact answers were worked out with mpmath, to at least 200 bits.
+`test/accuracy` has the program, and `results/accuracy/accuracy.txt` has every figure. The two builds with MWCCLib 0.08, made with C 5.97, were run on a Raspberry Pi 4, on an ARMX6 and in the QEMU emulator on 31 December 2026, and gave the same answers everywhere. CLib's were run in the emulator and, earlier that day, on the Pi 4, built with C 5.92: the same again. The exact answers were worked out with mpmath, to at least 200 bits.
